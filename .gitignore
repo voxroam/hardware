@@ -1,0 +1,6 @@
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+fp-info-cache
+*.bak
+_autosave-*
