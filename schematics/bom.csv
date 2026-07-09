@@ -1,0 +1,11 @@
+ref,item,key_spec,stage,qty_per_node,approx_unit_usd,example_source
+1,ESP32-S3-DevKitC-1,N16R8 16MB flash / 8MB PSRAM USB-C,A,1,10,Espressif/AliExpress/Mouser
+2,INMP441 I2S MEMS mic module,I2S digital 1.8-3.3V omni,A,1,3,AliExpress/Amazon
+3,MAX98357A I2S amp module,I2S class-D 3.2W 4ohm 5V,A,1,3,Adafruit-3006/generic
+4,Speaker,8ohm 2W ~40mm (or 32ohm helmet),A,1,2,generic
+5,Tactile push button (PTT),6mm through-hole,A,1,0.2,generic
+6,Perfboard,~5x7cm 2.54mm pitch,A,1,1.5,generic
+7,Jumper wires M-M+M-F,2.54mm Dupont,A,1,2,generic
+8,USB-C cable (data),S3 power+flash,A,1,2,generic
+9,ESP32-DevKitC ESP32-WROOM-32E,38-pin micro-USB BT-Classic,B,1,8,Espressif/AliExpress
+10,Micro-USB cable (data),WROOM power+flash,B,1,1.5,generic

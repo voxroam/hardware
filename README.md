@@ -16,10 +16,21 @@ SoC.
 ## Layout
 
 ```
-schematics/   # KiCad schematics + PDF exports
-pcb/          # KiCad PCB layout, gerbers
+schematics/   # BOM, wiring tables, connection diagram (KiCad to follow)
+  BOM.md            # per-node parts list, staged, with sources + prices
+  bom.csv           # import-friendly ordering list
+  wiring.md         # authoritative pin-by-pin connections
+  node-wiring.svg   # connection diagram
+pcb/          # KiCad PCB layout, gerbers (later — after protoboard validation)
 enclosure/    # 3D-printable helmet mounts (STL/STEP)
 ```
+
+## First build
+
+Prototype node: **ESP32-S3 dev boards + INMP441/MAX98357A modules on protoboard, USB bench
+power.** See [`schematics/BOM.md`](schematics/BOM.md) to order and
+[`schematics/wiring.md`](schematics/wiring.md) to assemble. One node per helmet; build ≥ 2
+to test a link. A custom PCB comes after the protoboard design is validated.
 
 ## Prototype building blocks (ESP32-S3 track)
 

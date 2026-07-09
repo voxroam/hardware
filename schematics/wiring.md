@@ -1,0 +1,172 @@
+# Wiring — Prototype Node (ESP32-S3 track)
+
+Pin-by-pin connections for one node. Dev-board build, USB bench power. Two stages (A =
+intercom core, B = consumer link). See `BOM.md` for parts.
+
+> **Correction vs. the original PDF spec.** The original mapping had mic and amp on two
+> independent I2S ports and only a priority GPIO between the two MCUs — with **no path for
+> the WROOM's Bluetooth audio to reach the speaker**. This design fixes that: mic + amp
+> share **one full-duplex I2S port (I2S0)**, freeing **I2S1** to receive a digital audio
+> bridge from the WROOM. Pin numbers below are the authoritative set.
+
+## Why two MCUs
+
+- **ESP32-S3** — mesh (ESP-NOW) + all audio (mic capture, AEC/mix, speaker out). BLE only,
+  no Bluetooth Classic.
+- **ESP32-WROOM-32E** — Bluetooth **Classic** A2DP/HFP sink for phone / music / nav. It
+  cannot run on the S3 (S3 has no BT Classic). It streams received audio to the S3 over
+  I2S and raises a priority line so the S3 ducks intercom during nav/calls.
+
+---
+
+## Stage A — intercom core
+
+### I2S0 (ESP32-S3, master, full-duplex, 16 kHz) — mic + speaker
+
+Shared bit clock and word-select drive both the mic (data in) and the amp (data out).
+
+| S3 pin | Net | INMP441 | MAX98357A |
+|---|---|---|---|
+| GPIO42 | I2S0 BCLK | SCK | BCLK |
+| GPIO41 | I2S0 WS (LRCLK) | WS | LRC |
+| GPIO21 | I2S0 DATA-IN (from mic) | SD | — |
+| GPIO14 | I2S0 DATA-OUT (to amp) | — | DIN |
+| GPIO11 | Amp enable / channel | — | SD_MODE |
+
+**Module power / config pins:**
+
+| Signal | Connect to | Note |
+|---|---|---|
+| INMP441 VDD | S3 **3V3** | 3.3 V logic |
+| INMP441 GND | GND | |
+| INMP441 L/R | **GND** | selects Left slot; mic data lands in the left channel |
+| MAX98357A VIN | S3 **5V** (VBUS) | 5 V for full output power |
+| MAX98357A GND | GND | |
+| MAX98357A GAIN | leave floating | = 9 dB default |
+| MAX98357A SD_MODE | S3 **GPIO11** | high (3.3 V) → amp ON + Left channel; low → shutdown |
+| Speaker + / − | MAX98357A speaker terminals | 8 Ω (bench) or 32 Ω (helmet) |
+
+> `SD_MODE` doubles as enable **and** channel select by voltage: >1.4 V = ON/Left,
+> <0.16 V = shutdown. Driving it from GPIO11 gives firmware amp on/off (pop suppression,
+> idle power) while selecting the Left slot — matching the mic's Left-slot data.
+
+### PTT button
+
+| S3 pin | Net | To |
+|---|---|---|
+| GPIO6 | PTT (input, internal pull-up, active-low) | button → GND |
+
+### Status LED
+
+Onboard RGB LED on **GPIO48** (ESP32-S3-DevKitC-1). No wiring needed.
+
+### Power (bench)
+
+USB-C into the S3 DevKitC powers and flashes it. The 5 V pin (VBUS) feeds the amp; 3V3
+feeds the mic.
+
+---
+
+## Stage B — consumer link (add after Stage A works)
+
+### Digital audio bridge: WROOM (I2S master out) → S3 I2S1 (slave in)
+
+The WROOM decodes Bluetooth audio and streams it to the S3, which resamples (44.1 kHz →
+16 kHz), mixes it (ducked on priority) with intercom, and plays it through the amp.
+
+| WROOM pin | Net | → S3 pin (I2S1 in) |
+|---|---|---|
+| GPIO26 | I2S BCLK | GPIO2 |
+| GPIO25 | I2S WS (LRCLK) | GPIO4 |
+| GPIO27 | I2S DATA (DOUT) | GPIO5 |
+
+### Priority line
+
+| WROOM pin | Net | → S3 pin |
+|---|---|---|
+| GPIO22 | Priority (output, **active-LOW**) | GPIO10 (input, internal pull-up) |
+
+### Common ground — mandatory
+
+| WROOM GND | ↔ | S3 GND |
+
+Tie the two boards' grounds together with a dedicated wire. Do **not** rely on both USB
+cables sharing the host PC ground — the I2S bridge and priority line need a solid common
+reference.
+
+### Power (bench)
+
+Micro-USB into the WROOM DevKitC powers and flashes it, independent of the S3's USB.
+
+---
+
+## Full pin map (ESP32-S3)
+
+| GPIO | Function | Dir | Stage |
+|---|---|---|---|
+| 42 | I2S0 BCLK (mic+amp) | out | A |
+| 41 | I2S0 WS (mic+amp) | out | A |
+| 21 | I2S0 data-in (mic) | in | A |
+| 14 | I2S0 data-out (amp) | out | A |
+| 11 | Amp SD_MODE enable | out | A |
+| 6 | PTT button | in (pull-up) | A |
+| 48 | Onboard RGB status LED | out | A |
+| 2 | I2S1 BCLK (from WROOM) | in | B |
+| 4 | I2S1 WS (from WROOM) | in | B |
+| 5 | I2S1 data-in (from WROOM) | in | B |
+| 10 | Priority in (from WROOM) | in (pull-up) | B |
+
+All chosen pins avoid the S3's strapping (0/3/45/46), flash/PSRAM (26–37), USB (19/20), and
+UART0 (43/44) pins, and are valid on the N16R8 module.
+
+## Full pin map (ESP32-WROOM-32E)
+
+| GPIO | Function | Dir | Stage |
+|---|---|---|---|
+| 26 | I2S BCLK out | out | B |
+| 25 | I2S WS out | out | B |
+| 27 | I2S data out | out | B |
+| 22 | Priority out (active-LOW) | out | B |
+
+---
+
+## Connection diagram
+
+```mermaid
+graph LR
+  subgraph S3["ESP32-S3  (mesh + audio)"]
+    direction TB
+    S3i2s0["I2S0 (full-duplex 16k)"]
+    S3i2s1["I2S1 (in)"]
+    S3prio["GPIO10 prio-in"]
+    S3ptt["GPIO6 PTT"]
+  end
+  subgraph WR["ESP32-WROOM-32E  (BT Classic)"]
+    direction TB
+    WRi2s["I2S out"]
+    WRprio["GPIO22 prio-out"]
+  end
+  MIC["INMP441 mic"]
+  AMP["MAX98357A amp"]
+  SPK["Speaker"]
+  BTN["PTT button"]
+  PHONE(["Phone / GPS\n(Bluetooth)"])
+
+  MIC -- "BCLK/WS/SD" --> S3i2s0
+  S3i2s0 -- "BCLK/WS/DIN + SD_MODE" --> AMP
+  AMP --> SPK
+  BTN --> S3ptt
+  PHONE -. "A2DP/HFP" .-> WR
+  WRi2s -- "BCLK/WS/DATA" --> S3i2s1
+  WRprio -- "active-LOW" --> S3prio
+  S3 -. "common GND" .- WR
+```
+
+## Assembly order
+
+1. Stage A: wire mic + amp on I2S0, amp enable, PTT, speaker. Power S3 by USB.
+2. Bring up audio loopback (mic → speaker) in firmware to confirm I2S + AEC path.
+3. Second node identical; confirm mesh voice link between two nodes.
+4. Stage B: add WROOM, the I2S bridge, priority line, and **common ground**. Power WROOM by
+   its own USB.
+5. Confirm phone audio bridges to the speaker and ducks on nav/call priority.
