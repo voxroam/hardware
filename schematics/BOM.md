@@ -26,8 +26,8 @@ power path). Battery subsystem is a later BOM.
 | 6 | Perfboard / protoboard | ~5×7 cm, 2.54 mm pitch | A | 1 | 1.5 | generic |
 | 7 | Jumper wires | M-M + M-F, 2.54 mm Dupont | A | 1 set | 2 | generic |
 | 8 | USB-C cable (data) | for S3 power + flashing | A | 1 | 2 | generic |
-| 9 | **ESP32-DevKitC** (ESP32-WROOM-32E) | 38-pin, micro-USB, **BT Classic** | B | 1 | 8 | Espressif / AliExpress |
-| 10 | Micro-USB cable (data) | for WROOM power + flashing | B | 1 | 1.5 | generic |
+| 9 | **ESP32-WROOM-32 DevKit** | 38-pin, CP2102, USB-C, 4 MB flash, **BT Classic** | B | 1 | 8 | AliExpress / generic |
+| 10 | USB-C cable (data) | for WROOM power + flashing | B | 1 | 1.5 | generic |
 
 **Stage A subtotal ≈ $24/node · Stage B adds ≈ $10/node · full node ≈ $34 · pair ≈ $68.**
 Prices are indicative (module-grade parts vary widely; local marketplaces are often cheaper
@@ -36,7 +36,7 @@ than Mouser/DigiKey, which carry the authentic ESP32 boards).
 ## Notes that affect what you order
 
 - **Two different ESP32 chips on purpose.** The ESP32-S3 has **no Bluetooth Classic** (BLE
-  only), so it cannot be an A2DP/HFP sink. The classic **ESP32-WROOM-32E** handles the
+  only), so it cannot be an A2DP/HFP sink. The classic **ESP32-WROOM-32** handles the
   phone/music link. This split is intentional (see `wiring.md`), not redundancy.
 - **Get module boards with headers** (INMP441/MAX98357A come as small breakouts). If they
   ship with loose header strips, solder them, or buy pre-soldered.
@@ -48,5 +48,11 @@ than Mouser/DigiKey, which carry the authentic ESP32 boards).
   want range testing, buy the **U.FL/IPEX** module variant + an external 2.4 GHz antenna.
 - **No level shifters, no pull-up resistors needed** — everything is 3.3 V logic and uses
   the ESP32 internal pull-ups.
+- **Mesh strategy is firmware-only — it does not affect this BOM.** The minimal bring-up
+  broadcast link and the full self-healing TDMA mesh are both code on the S3's built-in radio
+  (ESP-NOW); neither adds a component, wire, or GPIO. Progressing from bring-up scaffolding to
+  the full mesh is a re-flash, not a re-wire or re-purchase. The N16R8 already has the
+  flash/PSRAM headroom for the full mesh + audio + AEC. (Only exception: if you later
+  prioritize range testing, the U.FL antenna variant above is a board swap, not a rewiring.)
 
 See `bom.csv` for an import-friendly list and `wiring.md` for the pin-by-pin connections.

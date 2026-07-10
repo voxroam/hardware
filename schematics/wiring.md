@@ -56,9 +56,47 @@ Shared bit clock and word-select drive both the mic (data in) and the amp (data 
 |---|---|---|
 | GPIO6 | PTT (input, internal pull-up, active-low) | button → GND |
 
+> **PTT is dev-primary, production-optional.** In the prototype it's the deterministic mic
+> gate for bringing up the capture → Opus encode → mesh → decode → speaker path. Production
+> is **full-duplex open-mic** (the reason AEC/AGC/NS are mandatory), so PTT is not the primary
+> way to talk — it demotes to an optional privacy / priority-override / VAD-fallback control.
+> Whatever gate is used, the node's transmit state is explicit and signalled, never silently
+> defaulted.
+>
+> **Long-press → provisioning.** A deliberate long-press enters the SoftAP captive-portal
+> config mode used to set the binding phrase (see `firmware/security.md` → Provisioning).
+> This is **manual-only** (no auto-timeout into config), takes the node off the voice mesh
+> while active, and must show a **distinct LED state** (AP/config ≠ searching ≠ joined). The
+> long-press gesture is clearly separated from any short-press/hold talk-gate use so it
+> cannot be triggered accidentally at speed.
+
 ### Status LED
 
-Onboard RGB LED on **GPIO48** (ESP32-S3-DevKitC-1). No wiring needed.
+Onboard RGB LED on **GPIO48** (ESP32-S3-DevKitC-1). No wiring needed. It is the node's
+external state indicator — every distinct node/membership state has a distinct signal, so no
+state is silently defaulted.
+
+| State | Meaning | Color | Pattern | Rider action |
+|---|---|---|---|---|
+| Unconfigured | no binding phrase in NVS | red | slow blink (0.5 Hz) | provision (long-press → portal) |
+| Provisioning | SoftAP portal active, **off-mesh** | blue | breathing | join AP, set phrase |
+| Searching | configured but not linked (initial acquire **or** lost sync) | amber | blink (2 Hz) | get in range; if it persists right after home setup, suspect a phrase **typo** |
+| Joined | authenticated, seated in a slot, clock-synced | green | solid | none — linked |
+| Group full | join refused — all slots (max 8) taken | magenta | fast blink (4 Hz) | a member must leave, or wait |
+| Fault | init / codec / hardware error | red | solid | diagnose (bench) |
+
+Distinguish states by **pattern as well as color** — color alone fails for color-blind users
+and the red states must not be confused. Transmit/on-air (mic gated to the mesh) is a
+separate axis; if shown, use a brief white flash overlaid on **Joined**, not a membership
+color (optional, secondary).
+
+> **The LED is a bench / setup / provisioning diagnostic — not a while-riding indicator.**
+> GPIO48 is on the board, inside the enclosure; a moving rider cannot see it. The
+> safety-relevant membership transitions — **joined**, **lost link** (Joined → Searching),
+> and **group full** — must therefore also be delivered as **audio cues** (tone or TTS in the
+> earpiece) in production, since that is the only channel a rider actually receives at speed.
+> The audio-cue set is an open firmware item; the LED table above is authoritative for
+> bench/setup.
 
 ### Power (bench)
 
@@ -96,7 +134,7 @@ reference.
 
 ### Power (bench)
 
-Micro-USB into the WROOM DevKitC powers and flashes it, independent of the S3's USB.
+USB-C into the WROOM DevKit powers and flashes it, independent of the S3's USB.
 
 ---
 

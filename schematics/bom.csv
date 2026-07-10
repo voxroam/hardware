@@ -7,5 +7,5 @@ ref,item,key_spec,stage,qty_per_node,approx_unit_usd,example_source
 6,Perfboard,~5x7cm 2.54mm pitch,A,1,1.5,generic
 7,Jumper wires M-M+M-F,2.54mm Dupont,A,1,2,generic
 8,USB-C cable (data),S3 power+flash,A,1,2,generic
-9,ESP32-DevKitC ESP32-WROOM-32E,38-pin micro-USB BT-Classic,B,1,8,Espressif/AliExpress
-10,Micro-USB cable (data),WROOM power+flash,B,1,1.5,generic
+9,ESP32-WROOM-32 DevKit,38-pin CP2102 USB-C 4MB-flash BT-Classic,B,1,8,AliExpress/generic
+10,USB-C cable (data),WROOM power+flash,B,1,1.5,generic
