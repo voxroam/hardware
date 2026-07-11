@@ -3,7 +3,7 @@ ref,item,key_spec,stage,qty_per_node,approx_unit_usd,example_source
 2,2.4GHz U.FL/IPEX antenna,mandatory for WROOM-1U (no PCB antenna) 2.4GHz not 5.8GHz,A,1,1.5,generic/FPV-ELRS
 3,INMP441 I2S MEMS mic module,I2S digital 1.8-3.3V omni,A,1,3,AliExpress/Amazon
 4,MAX98357A I2S amp module,I2S class-D 3.2W 4ohm 5V,A,1,3,Adafruit-3006/generic
-5,Speaker,8ohm 2W ~40mm (or 32ohm helmet),A,1,2,generic
+5,Speaker,8ohm 3W ~40mm; 1/node bench 2/node parallel=4ohm both-ears production,A,1,2,generic/helmet-driver
 6,Tactile push button (PTT),6mm through-hole,A,1,0.2,generic
 7,Perfboard,~5x7cm 2.54mm pitch,A,1,1.5,generic
 8,Jumper wires M-M+M-F,2.54mm Dupont,A,1,2,generic

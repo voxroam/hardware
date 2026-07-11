@@ -44,7 +44,7 @@ Shared bit clock and word-select drive both the mic (data in) and the amp (data 
 | MAX98357A GND | GND | |
 | MAX98357A GAIN | leave floating | = 9 dB default |
 | MAX98357A SD_MODE | S3 **GPIO11** | high (3.3 V) → amp ON + Left channel; low → shutdown |
-| Speaker + / − | MAX98357A speaker terminals | 8 Ω (bench) or 32 Ω (helmet) |
+| Speaker + / − | MAX98357A speaker terminals | 8 Ω; one for bench, two in **parallel** (= 4 Ω) for both ears in production — see `BOM.md` |
 
 > `SD_MODE` doubles as enable **and** channel select by voltage: >1.4 V = ON/Left,
 > <0.16 V = shutdown. Driving it from GPIO11 gives firmware amp on/off (pop suppression,

@@ -22,7 +22,7 @@ power path). Battery subsystem is a later BOM.
 | 2 | **2.4 GHz U.FL/IPEX antenna** | mandatory for the WROOM-1U — it has no PCB antenna; **2.4 GHz, not 5.8 GHz** | A | 1 | 1.5 | generic / FPV supply (ELRS-type) |
 | 3 | **INMP441** I2S MEMS mic module | I2S digital, 1.8–3.3 V, omni | A | 1 | 3 | AliExpress / Amazon |
 | 4 | **MAX98357A** I2S amp module | I2S class-D, 3.2 W @4Ω/5V | A | 1 | 3 | Adafruit #3006 / generic |
-| 5 | **Speaker** | 8 Ω 2 W, ~40 mm (or 32 Ω helmet speaker) | A | 1 | 2 | generic; helmet speaker for final |
+| 5 | **Speaker** (8 Ω 3 W, ~40 mm) | **1/node for bench**; **2/node wired parallel (= 4 Ω)** for both ears in production | A | 1 (2 prod) | 2 | generic; helmet driver for final fit |
 | 6 | Tactile push button (PTT) | 6 mm through-hole | A | 1 | 0.2 | generic |
 | 7 | Perfboard / protoboard | ~5×7 cm, 2.54 mm pitch | A | 1 | 1.5 | generic |
 | 8 | Jumper wires | M-M + M-F, 2.54 mm Dupont | A | 1 set | 2 | generic |
@@ -43,8 +43,13 @@ than Mouser/DigiKey, which carry the authentic ESP32 boards).
   ship with loose header strips, solder them, or buy pre-soldered.
 - **MAX98357A powered at 5 V** for full output — the S3 DevKitC exposes a 5 V (VBUS) pin
   when USB-powered. Its logic inputs are driven at 3.3 V from the S3 (fine).
-- **Speaker impedance:** 8 Ω gives loudest bench output. Final helmet speakers are commonly
-  32 Ω — the MAX98357A drives those too, at lower power (adequate close to the ear).
+- **Speaker: 8 Ω, both ears in parallel.** One 8 Ω speaker per node for bench debugging
+  (fewer variables while bringing up the audio path + AEC). Production drives **both ears from
+  the single mono MAX98357A** by wiring **two 8 Ω speakers in parallel = 4 Ω** — the amp's
+  minimum rated load and its loudest output. **Do not** parallel a third or go below 4 Ω. Each
+  speaker then sees ~1.6 W (3.2 W split two ways), so the 3 W rating leaves headroom. A 32 Ω
+  helmet driver is the right final form factor but too quiet when paralleled on this amp
+  (16 Ω) — using 32 Ω for both ears means revisiting the amp topology.
 - **Antenna is mandatory on this board.** The chosen S3 variant is the **WROOM-1U (U.FL/IPEX)**
   module, which has **no PCB antenna** — the U.FL connector is the only RF path. Without a
   2.4 GHz antenna attached, ESP-NOW range is centimeters. Use a **2.4 GHz** U.FL/IPEX antenna
