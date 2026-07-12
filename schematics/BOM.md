@@ -12,7 +12,14 @@ Build is staged so you can validate the intercom link before adding the consumer
   and priority line. Buy the parts now; assemble after Stage A works.
 
 No battery/charging parts here — both boards run from USB on the bench (per the chosen
-power path). Battery subsystem is a later BOM.
+power path). Battery, charge and protection are in the [production BOM](BOM-production.md).
+
+**Related BOMs:**
+- [`BOM-alt-analog.md`](BOM-alt-analog.md) — analog-mic variant (codec + electret) that
+  enables a remoteable, swappable boom-mic harness. Same firmware; changes only the mic
+  front-end. Choose digital (this file) vs. analog **before** PCB layout.
+- [`BOM-production.md`](BOM-production.md) — custom-PCB node with bare modules + 1S battery,
+  charger, protection (PCM) and fuel gauge. Build after the prototype validates the link.
 
 ## Parts (per node)
 

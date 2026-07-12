@@ -21,7 +21,11 @@ schematics/   # BOM, wiring tables, connection diagram (KiCad to follow)
   bom.csv           # import-friendly ordering list
   wiring.md         # authoritative pin-by-pin connections
   node-wiring.svg   # connection diagram
-pcb/          # KiCad PCB layout, gerbers (later — after protoboard validation)
+pcb/          # board-level schematic designs (net-by-net + layout constraints)
+  README.md         # shared common-platform spec (compute, power/BEC, RF, stackup)
+  board-digital.md  # digital front-end board (INMP441 + MAX98357A)
+  board-analog.md   # analog front-end board (ES8388 + electret)
+  # KiCad project + gerbers: later, after protoboard validation
 enclosure/    # 3D-printable helmet mounts (STL/STEP)
 ```
 
@@ -30,7 +34,10 @@ enclosure/    # 3D-printable helmet mounts (STL/STEP)
 Prototype node: **ESP32-S3 dev boards + INMP441/MAX98357A modules on protoboard, USB bench
 power.** See [`schematics/BOM.md`](schematics/BOM.md) to order and
 [`schematics/wiring.md`](schematics/wiring.md) to assemble. One node per helmet; build ≥ 2
-to test a link. A custom PCB comes after the protoboard design is validated.
+to test a link. A custom PCB with battery/charge/protection comes after the protoboard design
+is validated — see [`schematics/BOM-production.md`](schematics/BOM-production.md). For the
+COTS-style remote boom-mic harness, see the analog-mic variant
+[`schematics/BOM-alt-analog.md`](schematics/BOM-alt-analog.md).
 
 ## Prototype building blocks (ESP32-S3 track)
 
