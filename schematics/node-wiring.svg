@@ -62,8 +62,8 @@
     <path d="M160 372 V416"/>                      <!-- amp output → speaker (SPK+/−), stacked directly below -->
     <path d="M250 538 H360 V356 H410"/>            <!-- ptt → GPIO6 PTT row -->
   </g>
-  <text x="300" y="196" font-size="11" fill="#2a4d80">BCLK/WS/SD</text>
-  <text x="300" y="288" font-size="11" fill="#2a4d80">BCLK/WS/DIN + EN</text>
+  <text x="300" y="196" font-size="11" fill="#2a4d80">BCLK/WS/SD→DIN</text>
+  <text x="282" y="288" font-size="11" fill="#2a4d80">BCLK/WS/DOUT→DIN + EN</text>
   <text x="170" y="400" font-size="11" fill="#5b6b7b">SPK+/−</text>
   <text x="300" y="530" font-size="11" fill="#2a4d80">active-low</text>
 
