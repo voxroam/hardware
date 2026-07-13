@@ -22,9 +22,10 @@ schematics/   # BOMs, wiring tables, Mermaid connection diagrams (KiCad to follo
   BOM-devkitc-analog.md             # DevKitC + ES8388 codec + electret boom mic
   BOM-xiao-digital.md               # compact Seeed XIAO ESP32-S3 + INMP441 digital mic
   BOM-production.md                 # custom PCB + 1S battery/charge/protection (post-validation)
-  wiring-devkitc-digital.md         # pin-by-pin per variant; embeds an inline Mermaid
-  wiring-devkitc-analog.md          #   connection diagram (renders on GitHub)
+  wiring-devkitc-digital.md         # pin-by-pin per variant
+  wiring-devkitc-analog.md
   wiring-xiao-digital.md
+  node-wiring-*.svg                 # matching pin-to-pin schematic per variant (renders on GitHub)
   bom-*.csv                         # import-friendly ordering lists per variant
 pcb/          # board-level schematic designs (net-by-net + layout constraints)
   README.md         # shared common-platform spec (compute, power/BEC, RF, stackup)

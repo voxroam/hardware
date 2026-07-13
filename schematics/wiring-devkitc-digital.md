@@ -172,38 +172,7 @@ UART0 (43/44) pins, and are valid on the N16R8 module.
 
 Stage A = intercom core, Stage B = consumer link.
 
-```mermaid
-graph LR
-  subgraph S3["ESP32-S3 DevKitC (WROOM-1U) — mesh + audio + AEC"]
-    direction TB
-    S3i2s0["I2S0 full-duplex 16k<br/>BCLK 42 · WS 41 · DIN 21 · DOUT 14"]
-    S3en["GPIO11 amp SD_MODE"]
-    S3ptt["GPIO6 PTT"]
-    S3led["GPIO48 RGB status LED"]
-    S3i2s1["I2S1 in<br/>BCLK 2 · WS 4 · DIN 5"]
-    S3prio["GPIO10 prio-in"]
-  end
-  subgraph WR["ESP32-WROOM-32E — BT Classic"]
-    direction TB
-    WRi2s["I2S out<br/>BCLK 26 · WS 25 · DATA 27"]
-    WRprio["GPIO22 prio-out (active-LOW)"]
-  end
-  MIC["INMP441 mic<br/>L/R -> GND"]
-  AMP["MAX98357A amp<br/>VIN 5V"]
-  SPK["Speaker 8Ω (2×∥=4Ω prod)"]
-  BTN["PTT button -> GND"]
-  PHONE(["Phone / GPS<br/>(Bluetooth)"])
-
-  MIC -- "SCK/WS/SD" --> S3i2s0
-  S3i2s0 -- "BCLK/WS/DIN" --> AMP
-  S3en --> AMP
-  AMP --> SPK
-  BTN --> S3ptt
-  PHONE -. "A2DP/HFP" .-> WR
-  WRi2s -- "BCLK/WS/DATA" --> S3i2s1
-  WRprio -- "active-LOW" --> S3prio
-  S3 -. "common GND" .- WR
-```
+![DevKitC digital node — pin-to-pin wiring](node-wiring-devkitc-digital.svg)
 
 ## Assembly order
 

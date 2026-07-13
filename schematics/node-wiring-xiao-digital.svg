@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect x="0" y="0" width="1120" height="800" fill="#ffffff"/>
+  <text x="560" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Open Mesh Intercom — XIAO ESP32-S3 Node Wiring (digital mic)</text>
+  <text x="560" y="56" text-anchor="middle" font-size="12" fill="#5b6b7b">Compact boards, USB bench power.  Blue = Stage A (intercom core)   ·   Orange = Stage B (consumer link: QT Py ESP32 Pico)   ·   signals right, power left, one line per signal</text>
+
+  <!-- XIAO ESP32-S3 -->
+  <rect x="490" y="150" width="250" height="400" rx="8" fill="#eef3fb" stroke="#2a4d80" stroke-width="2"/>
+  <text x="615" y="178" text-anchor="middle" font-weight="bold" fill="#1f2d3d">XIAO ESP32-S3</text>
+  <text x="615" y="196" text-anchor="middle" font-size="11" fill="#5b6b7b">mesh (ESP-NOW) + audio + AEC</text>
+  <text x="500" y="239" fill="#2a4d80">D8/GPIO7  I2S0 BCLK/SCK</text>
+  <text x="500" y="266" fill="#2a4d80">D9/GPIO8  I2S0 WS/LRC</text>
+  <text x="500" y="293" fill="#2a4d80">D10/GPIO9  I2S0 DIN</text>
+  <text x="500" y="331" fill="#2a4d80">D7/GPIO44  I2S0 DOUT</text>
+  <text x="500" y="358" fill="#2a4d80">D6/GPIO43  amp EN</text>
+  <text x="500" y="404" fill="#2a4d80">D0/GPIO1  PTT</text>
+  <text x="512" y="449" fill="#8a3b0b">3V3</text>
+  <text x="512" y="476" fill="#8a3b0b">5V</text>
+  <text x="512" y="503" fill="#2a4d80">GND</text>
+  <!-- XIAO right pins (orange) -->
+  <text x="730" y="284" text-anchor="end" fill="#b5651d">I2S1  D1/D3/D4</text>
+  <text x="730" y="311" text-anchor="end" fill="#b5651d">D5/GPIO6  prio-in</text>
+  <text x="730" y="338" text-anchor="end" fill="#b5651d">GND</text>
+  <!-- XIAO power flags on left edge -->
+  <path d="M490 445 H470" stroke="#8a3b0b" stroke-width="2" fill="none"/>
+  <text x="466" y="449" text-anchor="end" font-size="11" fill="#8a3b0b">3V3</text>
+  <path d="M490 472 H470" stroke="#8a3b0b" stroke-width="2" fill="none"/>
+  <text x="466" y="476" text-anchor="end" font-size="11" fill="#8a3b0b">5V</text>
+  <path d="M490 499 H472" stroke="#2a4d80" stroke-width="2" fill="none"/>
+  <path d="M472 499 V506 M465 506 H479 M468 509 H476 M470 512 H474" stroke="#2a4d80" stroke-width="1.6" fill="none"/>
+
+  <!-- INMP441 -->
+  <rect x="90" y="150" width="185" height="155" rx="8" fill="#eef3fb" stroke="#2a4d80" stroke-width="2"/>
+  <text x="182" y="178" text-anchor="middle" font-weight="bold" fill="#1f2d3d">INMP441</text>
+  <text x="182" y="196" text-anchor="middle" font-size="11" fill="#5b6b7b">I2S MEMS mic</text>
+  <text x="265" y="239" text-anchor="end" fill="#2a4d80">SCK</text>
+  <text x="265" y="266" text-anchor="end" fill="#2a4d80">WS</text>
+  <text x="265" y="293" text-anchor="end" fill="#2a4d80">SD</text>
+  <text x="100" y="239" fill="#8a3b0b">VDD</text>
+  <text x="100" y="266" fill="#2a4d80">GND</text>
+  <text x="100" y="293" fill="#2a4d80">L/R</text>
+
+  <!-- MAX98357A -->
+  <rect x="90" y="360" width="185" height="175" rx="8" fill="#eef3fb" stroke="#2a4d80" stroke-width="2"/>
+  <text x="182" y="388" text-anchor="middle" font-weight="bold" fill="#1f2d3d">MAX98357A</text>
+  <text x="182" y="406" text-anchor="middle" font-size="11" fill="#5b6b7b">I2S class-D amp</text>
+  <text x="265" y="445" text-anchor="end" fill="#2a4d80">BCLK</text>
+  <text x="265" y="472" text-anchor="end" fill="#2a4d80">LRC</text>
+  <text x="265" y="499" text-anchor="end" fill="#2a4d80">DIN</text>
+  <text x="265" y="526" text-anchor="end" fill="#2a4d80">SD_MODE</text>
+  <text x="100" y="445" fill="#8a3b0b">Vin</text>
+  <text x="100" y="472" fill="#2a4d80">GND</text>
+
+  <!-- Speaker -->
+  <rect x="90" y="585" width="185" height="50" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
+  <text x="182" y="615" text-anchor="middle" font-weight="bold" fill="#1f2d3d">Speaker 8Ω</text>
+
+  <!-- PTT -->
+  <rect x="90" y="685" width="185" height="48" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
+  <text x="182" y="714" text-anchor="middle" font-weight="bold" fill="#1f2d3d">PTT button → GND</text>
+
+  <!-- Phone -->
+  <rect x="880" y="120" width="170" height="70" rx="10" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
+  <text x="965" y="150" text-anchor="middle" font-weight="bold" fill="#1f2d3d">Phone / GPS</text>
+  <text x="965" y="170" text-anchor="middle" font-size="11" fill="#5b6b7b">Bluetooth</text>
+
+  <!-- QT Py ESP32 Pico -->
+  <rect x="860" y="270" width="200" height="220" rx="8" fill="#fdf1e6" stroke="#b5651d" stroke-width="2"/>
+  <text x="960" y="296" text-anchor="middle" font-weight="bold" fill="#1f2d3d">QT Py ESP32 Pico</text>
+  <text x="960" y="313" text-anchor="middle" font-size="11" fill="#5b6b7b">Bluetooth Classic A2DP/HFP</text>
+  <text x="870" y="352" fill="#b5651d">A0/GPIO26  I2S BCLK</text>
+  <text x="870" y="374" fill="#b5651d">A1/GPIO25  I2S WS</text>
+  <text x="870" y="396" fill="#b5651d">A2/GPIO27  I2S DATA</text>
+  <text x="870" y="424" fill="#b5651d">MO/GPIO13  prio-out (LOW)</text>
+  <text x="870" y="446" fill="#b5651d">GND</text>
+
+  <!-- Stage A signals (blue): one line per signal, pin→pin, hops over the amp clock taps -->
+  <g stroke="#2a4d80" stroke-width="2" fill="none">
+    <path d="M275 235 H490"/>                                             <!-- mic SCK → I2S0 BCLK/SCK -->
+    <path d="M275 262 H304 a6 6 0 0 1 12 0 H490"/>                        <!-- mic WS  → I2S0 WS; hop -->
+    <path d="M275 289 H304 a6 6 0 0 1 12 0 H324 a6 6 0 0 1 12 0 H490"/>   <!-- mic SD  → I2S0 DIN; 2 hops -->
+    <path d="M275 445 H310 V235"/>          <!-- amp BCLK → tap shared BCLK -->
+    <path d="M275 472 H330 V262"/>          <!-- amp LRC  → tap shared WS -->
+    <path d="M275 499 H360 V331 H490"/>     <!-- amp DIN  ← I2S0 DOUT -->
+    <path d="M275 526 H380 V358 H490"/>     <!-- amp SD_MODE ← amp EN -->
+    <path d="M130 535 V585"/>               <!-- amp output → speaker -->
+    <path d="M275 709 H430 V404 H490"/>     <!-- PTT -->
+  </g>
+  <circle cx="310" cy="235" r="3.6" fill="#2a4d80"/>
+  <circle cx="330" cy="262" r="3.6" fill="#2a4d80"/>
+  <text x="138" y="565" font-size="11" fill="#5b6b7b">SPK+/−</text>
+  <text x="300" y="701" font-size="11" fill="#2a4d80">active-low</text>
+  <text x="285" y="220" font-size="10" fill="#5b6b7b">● shared BCLK/WS (mic + amp)</text>
+
+  <!-- Stage A power (left side): flags + explicit L/R→GND tie -->
+  <g stroke-width="2" fill="none">
+    <path d="M90 235 H60" stroke="#8a3b0b"/>                 <!-- mic VDD → 3V3 -->
+    <path d="M90 262 H66" stroke="#2a4d80"/>                 <!-- mic GND -->
+    <path d="M90 289 H78 V266" stroke="#2a4d80"/>            <!-- mic L/R → GND (tie) -->
+    <path d="M90 445 H60" stroke="#8a3b0b"/>                 <!-- amp Vin → 5V -->
+    <path d="M90 472 H66" stroke="#2a4d80"/>                 <!-- amp GND -->
+  </g>
+  <text x="56" y="239" text-anchor="end" font-size="11" fill="#8a3b0b">3V3</text>
+  <text x="56" y="449" text-anchor="end" font-size="11" fill="#8a3b0b">5V</text>
+  <circle cx="78" cy="266" r="3.2" fill="#2a4d80"/>
+  <!-- mic + amp GND earth symbols -->
+  <path d="M66 262 V269 M59 269 H73 M62 272 H70 M64 275 H68" stroke="#2a4d80" stroke-width="1.6" fill="none"/>
+  <path d="M66 472 V479 M59 479 H73 M62 482 H70 M64 485 H68" stroke="#2a4d80" stroke-width="1.6" fill="none"/>
+
+  <!-- Stage B connections (orange, dashed) -->
+  <g stroke="#b5651d" stroke-width="2" fill="none" stroke-dasharray="6 4">
+    <path d="M860 352 H800 V284 H740"/>   <!-- I2S audio bridge -->
+    <path d="M860 424 H790 V311 H740"/>   <!-- priority -->
+    <path d="M860 446 H780 V338 H740"/>   <!-- gnd -->
+    <path d="M965 190 V270"/>             <!-- phone to QT Py -->
+  </g>
+  <text x="746" y="278" font-size="11" fill="#b5651d">I2S audio bridge</text>
+  <text x="746" y="305" font-size="11" fill="#b5651d">priority</text>
+  <text x="972" y="232" font-size="11" fill="#5b6b7b">A2DP/HFP</text>
+
+  <text x="560" y="765" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">QT Py audio reaches the speaker via the I2S bridge (I2S1); mic + amp share full-duplex I2S0. The XIAO and QT Py must share GND — the common reference for the digital bridge.</text>
+  <text x="560" y="783" text-anchor="middle" font-size="11" fill="#5b6b7b">● junction · a line hopping over another is not connected · 3V3 · 5V · ⏚GND flags of the same name are one net (mic, amp and XIAO share these rails) · Pin map: wiring-xiao-digital.md</text>
+</svg>

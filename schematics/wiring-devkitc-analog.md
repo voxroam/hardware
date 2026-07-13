@@ -137,31 +137,7 @@ default.
 
 Only the Stage A audio front-end differs from the digital build; Stage B (WROOM) is unchanged.
 
-```mermaid
-graph LR
-  subgraph S3["ESP32-S3 DevKitC (WROOM-1U) — mesh + audio"]
-    direction TB
-    I2S0["I2S0 MCLK/BCLK/WS/DOUT/DIN<br/>13 · 42 · 41 · 14 · 21"]
-    I2C["I2C SCL/SDA · 9 / 8"]
-    AMPEN["GPIO11 amp mute"]
-    I2S1["I2S1 in (from WROOM)"]
-  end
-  CODEC["ES8388 codec<br/>mic bias + PGA + ADC/DAC"]
-  MIC["electret mic (boom)"]
-  OUT["output amp (SE, Opt A/B)"]
-  SPK["2× speaker 16–32Ω"]
-  TRRS(["4-pole TRRS harness"])
-
-  I2S0 --> CODEC
-  I2C --> CODEC
-  MIC -- "analog + MICBIAS" --> CODEC
-  CODEC -- "L/R line/HP out" --> OUT
-  AMPEN --> OUT
-  OUT --> TRRS
-  MIC -. "on same TRRS" .- TRRS
-  TRRS --> SPK
-  I2S1 -. "WROOM bridge (unchanged)" .-> S3
-```
+![DevKitC analog (ES8388 codec) node — pin-to-pin wiring](node-wiring-devkitc-analog.svg)
 
 ## Assembly order
 

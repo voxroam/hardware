@@ -126,38 +126,7 @@ hardware-AEC codec on this board.
 
 Stage A = intercom core, Stage B = consumer link. All 11 header pins used (D2/GPIO3 spare).
 
-```mermaid
-graph LR
-  subgraph X["Seeed XIAO ESP32-S3 — mesh + audio + AEC (BLE only)"]
-    direction TB
-    Xi2s0["I2S0 full-duplex 16k<br/>BCLK D8/7 · WS D9/8<br/>DIN D10/9 · DOUT D7/44"]
-    Xen["D6/43 amp SD_MODE"]
-    Xptt["D0/1 PTT"]
-    Xled["GPIO21 onboard LED (single-color)"]
-    Xi2s1["I2S1 in (from QT Py)<br/>BCLK D1/2 · WS D3/4 · DIN D4/5"]
-    Xprio["D5/6 prio-in"]
-  end
-  subgraph WR["QT Py ESP32 Pico — BT Classic (still required)"]
-    direction TB
-    WRi2s["I2S out<br/>BCLK 26 · WS 25 · DATA 27"]
-    WRprio["GPIO13/MO prio-out (active-LOW)"]
-  end
-  MIC["INMP441 mic<br/>L/R -> GND"]
-  AMP["MAX98357A amp<br/>VIN 5V"]
-  SPK["Speaker 8Ω (2×∥=4Ω prod)"]
-  BTN["PTT button -> GND"]
-  PHONE(["Phone / GPS<br/>(Bluetooth)"])
-
-  MIC -- "SCK/WS/SD" --> Xi2s0
-  Xi2s0 -- "BCLK/WS/DIN" --> AMP
-  Xen --> AMP
-  AMP --> SPK
-  BTN --> Xptt
-  PHONE -. "A2DP/HFP" .-> WR
-  WRi2s -- "BCLK/WS/DATA" --> Xi2s1
-  WRprio -- "active-LOW" --> Xprio
-  X -. "common GND" .- WR
-```
+![XIAO ESP32-S3 digital node — pin-to-pin wiring](node-wiring-xiao-digital.svg)
 
 ## Assembly order
 
