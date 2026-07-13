@@ -1,6 +1,6 @@
 # BOM — Production Node (custom PCB, battery, charge + protection)
 
-Successor to the [prototype BOM](BOM.md). The prototype runs from **USB bench power on dev
+Successor to the [prototype BOM](BOM-devkitc-digital.md). The prototype runs from **USB bench power on dev
 boards**; production is a **custom PCB with bare modules and a battery subsystem.** This is a
 substantial jump, not a re-solder: the dev boards gave you regulation, USB-serial, reset/boot
 and decoupling for free — production designs all of that, plus charge, protection and power
@@ -133,9 +133,9 @@ that buck *is* the BEC** in RC terms.
 ## Audio + harness
 
 Carries over from whichever front-end you chose:
-- **Digital-mic (prototype path):** INMP441 + MAX98357A, mic on-module — see [`BOM.md`](BOM.md).
+- **Digital-mic (prototype path):** INMP441 + MAX98357A, mic on-module — see [`BOM-devkitc-digital.md`](BOM-devkitc-digital.md).
 - **Analog-mic (remote boom, COTS-style harness):** ES8388 codec + electret + TRRS — see
-  [`BOM-alt-analog.md`](BOM-alt-analog.md). Choose **before** PCB layout; they route
+  [`BOM-devkitc-analog.md`](BOM-devkitc-analog.md). Choose **before** PCB layout; they route
   differently.
 
 ## Enclosure / environmental (out of electronics scope, tracked here)

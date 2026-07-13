@@ -1,7 +1,7 @@
-# Wiring — Prototype Node (ESP32-S3 track)
+# Wiring — Prototype Node · DevKitC/WROOM-1U · digital mic
 
 Pin-by-pin connections for one node. Dev-board build, USB bench power. Two stages (A =
-intercom core, B = consumer link). See `BOM.md` for parts.
+intercom core, B = consumer link). See `BOM-devkitc-digital.md` for parts.
 
 > **Correction vs. the original PDF spec.** The original mapping had mic and amp on two
 > independent I2S ports and only a priority GPIO between the two MCUs — with **no path for
@@ -44,7 +44,7 @@ Shared bit clock and word-select drive both the mic (data in) and the amp (data 
 | MAX98357A GND | GND | |
 | MAX98357A GAIN | leave floating | = 9 dB default |
 | MAX98357A SD_MODE | S3 **GPIO11** | high (3.3 V) → amp ON + Left channel; low → shutdown |
-| Speaker + / − | MAX98357A speaker terminals | 8 Ω; one for bench, two in **parallel** (= 4 Ω) for both ears in production — see `BOM.md` |
+| Speaker + / − | MAX98357A speaker terminals | 8 Ω; one for bench, two in **parallel** (= 4 Ω) for both ears in production — see `BOM-devkitc-digital.md` |
 
 > `SD_MODE` doubles as enable **and** channel select by voltage: >1.4 V = ON/Left,
 > <0.16 V = shutdown. Driving it from GPIO11 gives firmware amp on/off (pop suppression,
@@ -170,28 +170,33 @@ UART0 (43/44) pins, and are valid on the N16R8 module.
 
 ## Connection diagram
 
+Stage A = intercom core, Stage B = consumer link.
+
 ```mermaid
 graph LR
-  subgraph S3["ESP32-S3  (mesh + audio)"]
+  subgraph S3["ESP32-S3 DevKitC (WROOM-1U) — mesh + audio + AEC"]
     direction TB
-    S3i2s0["I2S0 (full-duplex 16k)"]
-    S3i2s1["I2S1 (in)"]
-    S3prio["GPIO10 prio-in"]
+    S3i2s0["I2S0 full-duplex 16k<br/>BCLK 42 · WS 41 · DIN 21 · DOUT 14"]
+    S3en["GPIO11 amp SD_MODE"]
     S3ptt["GPIO6 PTT"]
+    S3led["GPIO48 RGB status LED"]
+    S3i2s1["I2S1 in<br/>BCLK 2 · WS 4 · DIN 5"]
+    S3prio["GPIO10 prio-in"]
   end
-  subgraph WR["ESP32-WROOM-32E  (BT Classic)"]
+  subgraph WR["ESP32-WROOM-32E — BT Classic"]
     direction TB
-    WRi2s["I2S out"]
-    WRprio["GPIO22 prio-out"]
+    WRi2s["I2S out<br/>BCLK 26 · WS 25 · DATA 27"]
+    WRprio["GPIO22 prio-out (active-LOW)"]
   end
-  MIC["INMP441 mic"]
-  AMP["MAX98357A amp"]
-  SPK["Speaker"]
-  BTN["PTT button"]
-  PHONE(["Phone / GPS\n(Bluetooth)"])
+  MIC["INMP441 mic<br/>L/R -> GND"]
+  AMP["MAX98357A amp<br/>VIN 5V"]
+  SPK["Speaker 8Ω (2×∥=4Ω prod)"]
+  BTN["PTT button -> GND"]
+  PHONE(["Phone / GPS<br/>(Bluetooth)"])
 
-  MIC -- "BCLK/WS/SD" --> S3i2s0
-  S3i2s0 -- "BCLK/WS/DIN + SD_MODE" --> AMP
+  MIC -- "SCK/WS/SD" --> S3i2s0
+  S3i2s0 -- "BCLK/WS/DIN" --> AMP
+  S3en --> AMP
   AMP --> SPK
   BTN --> S3ptt
   PHONE -. "A2DP/HFP" .-> WR

@@ -10,8 +10,8 @@ discipline near the radios.
 notes** only. Schematic-level, not Gerbers (see README scope note).
 
 Front-end logic + register/init detail:
-[`../schematics/wiring-alt-analog.md`](../schematics/wiring-alt-analog.md). Parts:
-[`../schematics/BOM-alt-analog.md`](../schematics/BOM-alt-analog.md).
+[`../schematics/wiring-devkitc-analog.md`](../schematics/wiring-devkitc-analog.md). Parts:
+[`../schematics/BOM-devkitc-analog.md`](../schematics/BOM-devkitc-analog.md).
 
 ---
 
@@ -48,7 +48,7 @@ I2C is **shared with the fuel gauge** (README) — one bus, 4.7 kΩ pull-ups, di
 | L_OUT / R_OUT | LOUT1/ROUT1 (opt A) **or** LOUT2/ROUT2 (opt B/C) | → A2 → harness |
 | power | AVDD/DVDD/PVDD/HPVDD | +3V3, per-rail 0.1 µF + 10 µF; AGND/DGND star |
 
-### Output stage A2 — picks the connector (SPL-gated, see BOM-alt-analog)
+### Output stage A2 — picks the connector (SPL-gated, see BOM-devkitc-analog)
 
 | Option | Stage | Speakers | Connector | Note |
 |---|---|---|---|---|

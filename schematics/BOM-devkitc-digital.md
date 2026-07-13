@@ -1,4 +1,4 @@
-# BOM — Prototype Node (ESP32-S3 track, dev boards, USB bench power)
+# BOM — Prototype Node · DevKitC/WROOM-1U · digital mic (INMP441) — reference build
 
 One **node** = one helmet. A working intercom needs **≥ 2 nodes**. Quantities below are
 **per node**; double for a pair.
@@ -14,8 +14,11 @@ Build is staged so you can validate the intercom link before adding the consumer
 No battery/charging parts here — both boards run from USB on the bench (per the chosen
 power path). Battery, charge and protection are in the [production BOM](BOM-production.md).
 
-**Related BOMs:**
-- [`BOM-alt-analog.md`](BOM-alt-analog.md) — analog-mic variant (codec + electret) that
+**Related BOMs** (this is the reference prototype — DevKitC board, digital mic):
+- [`BOM-xiao-digital.md`](BOM-xiao-digital.md) — same digital front-end on the compact **Seeed
+  XIAO ESP32-S3** instead of the DevKitC. Replaces the S3 only (the WROOM consumer link stays);
+  smaller board + onboard LiPo charging, but the pin budget goes full. Board swap, same firmware.
+- [`BOM-devkitc-analog.md`](BOM-devkitc-analog.md) — analog-mic variant (codec + electret) that
   enables a remoteable, swappable boom-mic harness. Same firmware; changes only the mic
   front-end. Choose digital (this file) vs. analog **before** PCB layout.
 - [`BOM-production.md`](BOM-production.md) — custom-PCB node with bare modules + 1S battery,
@@ -45,7 +48,7 @@ than Mouser/DigiKey, which carry the authentic ESP32 boards).
 
 - **Two different ESP32 chips on purpose.** The ESP32-S3 has **no Bluetooth Classic** (BLE
   only), so it cannot be an A2DP/HFP sink. The classic **ESP32-WROOM-32** handles the
-  phone/music link. This split is intentional (see `wiring.md`), not redundancy.
+  phone/music link. This split is intentional (see `wiring-devkitc-digital.md`), not redundancy.
 - **Get module boards with headers** (INMP441/MAX98357A come as small breakouts). If they
   ship with loose header strips, solder them, or buy pre-soldered.
 - **MAX98357A powered at 5 V** for full output — the S3 DevKitC exposes a 5 V (VBUS) pin
@@ -71,4 +74,4 @@ than Mouser/DigiKey, which carry the authentic ESP32 boards).
   flash/PSRAM headroom for the full mesh + audio + AEC, and the U.FL antenna already supports
   range testing — no board swap ever needed.
 
-See `bom.csv` for an import-friendly list and `wiring.md` for the pin-by-pin connections.
+See `bom-devkitc-digital.csv` for an import-friendly list and `wiring-devkitc-digital.md` for the pin-by-pin connections.
