@@ -1,8 +1,8 @@
-# Wiring (alternate) — Analog-mic node (ES8388 codec, remote-boom harness)
+# Wiring — Prototype Node · DevKitC/WROOM-1U · analog mic (ES8388 codec)
 
-Counterpart to [`wiring.md`](wiring.md) for the [analog-mic BOM](BOM-alt-analog.md). **Only
+Counterpart to [`wiring-devkitc-digital.md`](wiring-devkitc-digital.md) for the [analog-mic BOM](BOM-devkitc-analog.md). **Only
 the Stage A audio front-end changes.** Stage B (WROOM Bluetooth bridge on I2S1, priority line,
-common ground) is **identical to `wiring.md`** — the WROOM still streams into I2S1; nothing
+common ground) is **identical to `wiring-devkitc-digital.md`** — the WROOM still streams into I2S1; nothing
 below touches it.
 
 ## What's different
@@ -93,7 +93,7 @@ reason a 4-pole plug suffices.
 
 ### PTT, LED, bench power
 
-Unchanged from [`wiring.md`](wiring.md): PTT on GPIO6, onboard RGB LED on GPIO48, USB-C bench
+Unchanged from [`wiring-devkitc-digital.md`](wiring-devkitc-digital.md): PTT on GPIO6, onboard RGB LED on GPIO48, USB-C bench
 power (3V3 to codec, VBUS only if an output amp needs 5 V).
 
 ---
@@ -101,13 +101,13 @@ power (3V3 to codec, VBUS only if an output amp needs 5 V).
 ## Stage B — consumer link
 
 **No change.** WROOM → S3 I2S1 bridge (GPIO2/4/5), priority line (WROOM GPIO22 → S3 GPIO10),
-and the mandatory common ground are exactly as in [`wiring.md`](wiring.md) → Stage B. The
+and the mandatory common ground are exactly as in [`wiring-devkitc-digital.md`](wiring-devkitc-digital.md) → Stage B. The
 S3 mixes the WROOM stream with intercom and plays it through the ES8388 DAC instead of the
 MAX98357A — routing only, no wiring difference on the WROOM side.
 
 ---
 
-## S3 pin map — delta vs. `wiring.md`
+## S3 pin map — delta vs. `wiring-devkitc-digital.md`
 
 | GPIO | Function | Dir | Change |
 |---|---|---|---|
@@ -135,31 +135,9 @@ default.
 
 ## Connection diagram
 
-```mermaid
-graph LR
-  subgraph S3["ESP32-S3 (mesh + audio)"]
-    direction TB
-    I2S0["I2S0 (MCLK/BCLK/WS/DOUT/DIN)"]
-    I2C["I2C (SCL/SDA)"]
-    AMPEN["GPIO11 amp mute"]
-    I2S1["I2S1 in (from WROOM)"]
-  end
-  CODEC["ES8388 codec"]
-  MIC["electret mic (boom)"]
-  OUT["output amp (SE, Opt A/B)"]
-  SPK["2× speaker 16–32Ω"]
-  TRRS(["4-pole TRRS harness"])
+Only the Stage A audio front-end differs from the digital build; Stage B (WROOM) is unchanged.
 
-  I2S0 --> CODEC
-  I2C --> CODEC
-  MIC -- "analog + MICBIAS" --> CODEC
-  CODEC -- "L/R line/HP out" --> OUT
-  AMPEN --> OUT
-  OUT --> TRRS
-  MIC -. "on same TRRS" .- TRRS
-  TRRS --> SPK
-  I2S1 -. "WROOM bridge (unchanged)" .-> S3
-```
+![DevKitC analog (ES8388 codec) node — pin-to-pin wiring](node-wiring-devkitc-analog.svg)
 
 ## Assembly order
 
@@ -168,7 +146,7 @@ graph LR
 3. Wire MICBIAS + electret into LINPUT1; wire the chosen output stage (A/B/C) to the harness.
 4. Loopback (mic → speaker) to confirm the analog path + AEC.
 5. Second node identical; confirm 2-node mesh voice.
-6. Stage B (WROOM) exactly as `wiring.md`.
+6. Stage B (WROOM) exactly as `wiring-devkitc-digital.md`.
 
 ## Open items
 

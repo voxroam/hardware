@@ -16,11 +16,17 @@ SoC.
 ## Layout
 
 ```
-schematics/   # BOM, wiring tables, connection diagram (KiCad to follow)
-  BOM.md            # per-node parts list, staged, with sources + prices
-  bom.csv           # import-friendly ordering list
-  wiring.md         # authoritative pin-by-pin connections
-  node-wiring.svg   # connection diagram
+schematics/   # BOMs, wiring tables, Mermaid connection diagrams (KiCad to follow)
+  # Prototype variants named <board>-<mic-front-end>; each has a BOM + wiring + diagram:
+  BOM-devkitc-digital.md            # reference: ESP32-S3-DevKitC (WROOM-1U) + INMP441 digital mic
+  BOM-devkitc-analog.md             # DevKitC + ES8388 codec + electret boom mic
+  BOM-xiao-digital.md               # compact Seeed XIAO ESP32-S3 + INMP441 digital mic
+  BOM-production.md                 # custom PCB + 1S battery/charge/protection (post-validation)
+  wiring-devkitc-digital.md         # pin-by-pin per variant
+  wiring-devkitc-analog.md
+  wiring-xiao-digital.md
+  node-wiring-*.svg                 # matching pin-to-pin schematic per variant (renders on GitHub)
+  bom-*.csv                         # import-friendly ordering lists per variant
 pcb/          # board-level schematic designs (net-by-net + layout constraints)
   README.md         # shared common-platform spec (compute, power/BEC, RF, stackup)
   board-digital.md  # digital front-end board (INMP441 + MAX98357A)
@@ -32,12 +38,15 @@ enclosure/    # 3D-printable helmet mounts (STL/STEP)
 ## First build
 
 Prototype node: **ESP32-S3 dev boards + INMP441/MAX98357A modules on protoboard, USB bench
-power.** See [`schematics/BOM.md`](schematics/BOM.md) to order and
-[`schematics/wiring.md`](schematics/wiring.md) to assemble. One node per helmet; build ≥ 2
+power.** See [`schematics/BOM-devkitc-digital.md`](schematics/BOM-devkitc-digital.md) to order and
+[`schematics/wiring-devkitc-digital.md`](schematics/wiring-devkitc-digital.md) to assemble. One node per helmet; build ≥ 2
 to test a link. A custom PCB with battery/charge/protection comes after the protoboard design
 is validated — see [`schematics/BOM-production.md`](schematics/BOM-production.md). For the
 COTS-style remote boom-mic harness, see the analog-mic variant
-[`schematics/BOM-alt-analog.md`](schematics/BOM-alt-analog.md).
+[`schematics/BOM-devkitc-analog.md`](schematics/BOM-devkitc-analog.md). For a compact board
+(Seeed XIAO ESP32-S3, onboard LiPo charging) with the same digital front-end, see
+[`schematics/BOM-xiao-digital.md`](schematics/BOM-xiao-digital.md) — it replaces the S3 only; the
+WROOM consumer link still applies.
 
 ## Prototype building blocks (ESP32-S3 track)
 

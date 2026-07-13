@@ -1,0 +1,12 @@
+ref,item,key_spec,stage,qty_per_node,approx_unit_usd,example_source
+1,Seeed XIAO ESP32-S3 (not Sense),ESP32-S3R8 8MB-PSRAM 8MB-flash USB-C U.FL onboard-1S-LiPo-charge,A,1,7.5,Seeed/authorized-reseller
+2,2.4GHz U.FL antenna,ships-with-XIAO low-gain FPC-1.16dBi/rod-2.81dBi 2.4GHz-not-5.8 use-helmet-T-dipole-for-range,A,1,0,included
+3,INMP441 I2S MEMS mic module,I2S digital 1.8-3.3V omni,A,1,3,AliExpress/Amazon
+4,MAX98357A I2S amp module,I2S class-D 3.2W 4ohm 5V,A,1,3,Adafruit-3006/generic
+5,Speaker,8ohm 3W ~40mm; 1/node bench 2/node parallel=4ohm production,A,1,2,generic/helmet-driver
+6,Tactile push button (PTT),6mm through-hole,A,1,0.2,generic
+7,Perfboard,~5x7cm 2.54mm pitch,A,1,1.5,generic
+8,Jumper wires M-M+M-F,2.54mm Dupont,A,1,2,generic
+9,USB-C cable (data),XIAO power+flash native-USB,A,1,2,generic
+10,Adafruit QT Py ESP32 Pico,ESP32-PICO BT-Classic+BLE XIAO-footprint-21.8x17.8mm onboard-antenna I2S-any-pin consumer-link,B,1,13,Adafruit-5395
+11,USB-C cable (data),QT-Py power+flash,B,1,1.5,generic

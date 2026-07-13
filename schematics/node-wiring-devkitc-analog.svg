@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect x="0" y="0" width="1180" height="820" fill="#ffffff"/>
+  <text x="590" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Open Mesh Intercom — DevKitC Node Wiring (analog mic, ES8388 codec)</text>
+  <text x="590" y="56" text-anchor="middle" font-size="12" fill="#5b6b7b">Only Stage A changes vs. the digital build: mic + speakers are analog, via the ES8388 codec.  Blue = Stage A   ·   Orange = Stage B (consumer link)   ·   Brown = power</text>
+
+  <!-- ===== Analog I/O devices (far left) ===== -->
+  <!-- electret mic -->
+  <rect x="40" y="195" width="175" height="44" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
+  <text x="127" y="221" text-anchor="middle" font-weight="bold" fill="#1f2d3d">electret mic (boom)</text>
+  <!-- output amp -->
+  <rect x="40" y="290" width="175" height="52" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
+  <text x="127" y="312" text-anchor="middle" font-weight="bold" fill="#1f2d3d">output amp</text>
+  <text x="127" y="330" text-anchor="middle" font-size="11" fill="#5b6b7b">SE, Opt A/B (or none)</text>
+  <!-- TRRS -->
+  <rect x="40" y="400" width="175" height="44" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
+  <text x="127" y="426" text-anchor="middle" font-weight="bold" fill="#1f2d3d">4-pole TRRS harness</text>
+  <!-- speakers -->
+  <rect x="40" y="505" width="82" height="44" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
+  <text x="81" y="531" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2d3d">SPK L</text>
+  <rect x="133" y="505" width="82" height="44" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
+  <text x="174" y="531" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2d3d">SPK R</text>
+  <text x="127" y="566" text-anchor="middle" font-size="11" fill="#5b6b7b">16–32 Ω, one per ear</text>
+  <!-- PTT -->
+  <rect x="560" y="635" width="200" height="40" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
+  <text x="660" y="660" text-anchor="middle" font-weight="bold" fill="#1f2d3d">PTT button → GND</text>
+
+  <!-- ===== ES8388 codec (middle) ===== -->
+  <rect x="300" y="150" width="205" height="330" rx="8" fill="#eef3fb" stroke="#2a4d80" stroke-width="2"/>
+  <text x="402" y="178" text-anchor="middle" font-weight="bold" fill="#1f2d3d">ES8388</text>
+  <text x="402" y="196" text-anchor="middle" font-size="11" fill="#5b6b7b">I2S codec · PGA/ADC/DAC</text>
+  <!-- codec digital pins (right edge) -->
+  <text x="497" y="218" text-anchor="end" fill="#2a4d80">MCLK</text>
+  <text x="497" y="244" text-anchor="end" fill="#2a4d80">SCLK</text>
+  <text x="497" y="270" text-anchor="end" fill="#2a4d80">LRCK</text>
+  <text x="497" y="296" text-anchor="end" fill="#2a4d80">DSDIN</text>
+  <text x="497" y="322" text-anchor="end" fill="#2a4d80">ASDOUT</text>
+  <text x="497" y="348" text-anchor="end" fill="#2a4d80">CCLK</text>
+  <text x="497" y="374" text-anchor="end" fill="#2a4d80">CDATA</text>
+  <!-- codec analog pins (left edge) -->
+  <text x="308" y="218" fill="#2a4d80">MICBIAS</text>
+  <text x="308" y="244" fill="#2a4d80">LINPUT1</text>
+  <text x="308" y="304" fill="#2a4d80">LOUT1</text>
+  <text x="308" y="330" fill="#2a4d80">ROUT1</text>
+  <text x="308" y="404" fill="#2a4d80">AGND</text>
+  <text x="308" y="434" fill="#2a4d80">CE→GND (0x10)</text>
+  <!-- codec power flag (top) -->
+  <path d="M402 150 V136" stroke="#8a3b0b" stroke-width="2" fill="none"/>
+  <text x="402" y="130" text-anchor="middle" font-size="10" fill="#8a3b0b">3V3 (AVDD/DVDD/PVDD/HPVDD)</text>
+
+  <!-- ===== ESP32-S3 (right) ===== -->
+  <rect x="615" y="140" width="270" height="460" rx="8" fill="#eef3fb" stroke="#2a4d80" stroke-width="2"/>
+  <text x="750" y="168" text-anchor="middle" font-weight="bold" fill="#1f2d3d">ESP32-S3 (DevKitC)</text>
+  <text x="750" y="186" text-anchor="middle" font-size="11" fill="#5b6b7b">mesh (ESP-NOW) + audio + AEC</text>
+  <text x="625" y="218" fill="#2a4d80">GPIO13  I2S0 MCLK</text>
+  <text x="625" y="244" fill="#2a4d80">GPIO42  I2S0 BCLK</text>
+  <text x="625" y="270" fill="#2a4d80">GPIO41  I2S0 WS</text>
+  <text x="625" y="296" fill="#2a4d80">GPIO14  I2S0 DOUT</text>
+  <text x="625" y="322" fill="#2a4d80">GPIO21  I2S0 DIN</text>
+  <text x="625" y="348" fill="#2a4d80">GPIO9   I2C SCL</text>
+  <text x="625" y="374" fill="#2a4d80">GPIO8   I2C SDA</text>
+  <text x="625" y="414" fill="#2a4d80">GPIO11  amp mute</text>
+  <text x="625" y="454" fill="#2a4d80">GPIO6   PTT</text>
+  <text x="627" y="500" fill="#8a3b0b">3V3</text>
+  <text x="627" y="526" fill="#2a4d80">GND</text>
+  <!-- S3 right pins (orange, Stage B) -->
+  <text x="875" y="304" text-anchor="end" fill="#b5651d">I2S1  GPIO2/4/5</text>
+  <text x="875" y="330" text-anchor="end" fill="#b5651d">GPIO10  prio-in</text>
+  <text x="875" y="356" text-anchor="end" fill="#b5651d">GND</text>
+
+  <!-- ===== Phone + WROOM (Stage B) ===== -->
+  <rect x="955" y="118" width="170" height="64" rx="10" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
+  <text x="1040" y="146" text-anchor="middle" font-weight="bold" fill="#1f2d3d">Phone / GPS</text>
+  <text x="1040" y="164" text-anchor="middle" font-size="11" fill="#5b6b7b">Bluetooth</text>
+  <rect x="940" y="270" width="200" height="210" rx="8" fill="#fdf1e6" stroke="#b5651d" stroke-width="2"/>
+  <text x="1040" y="296" text-anchor="middle" font-weight="bold" fill="#1f2d3d">ESP32-WROOM-32E</text>
+  <text x="1040" y="313" text-anchor="middle" font-size="11" fill="#5b6b7b">Bluetooth Classic A2DP/HFP</text>
+  <text x="950" y="352" fill="#b5651d">GPIO26  I2S BCLK</text>
+  <text x="950" y="374" fill="#b5651d">GPIO25  I2S WS</text>
+  <text x="950" y="396" fill="#b5651d">GPIO27  I2S DATA</text>
+  <text x="950" y="424" fill="#b5651d">GPIO22  prio-out (LOW)</text>
+  <text x="950" y="446" fill="#b5651d">GND</text>
+
+  <!-- ===== Digital bus: codec <-> S3 (blue, 1:1 aligned rows) ===== -->
+  <g stroke="#2a4d80" stroke-width="2" fill="none">
+    <path d="M505 214 H615"/>   <!-- MCLK -->
+    <path d="M505 240 H615"/>   <!-- BCLK/SCLK -->
+    <path d="M505 266 H615"/>   <!-- WS/LRCK -->
+    <path d="M505 292 H615"/>   <!-- DOUT->DSDIN -->
+    <path d="M505 318 H615"/>   <!-- ASDOUT->DIN -->
+    <path d="M505 344 H615"/>   <!-- SCL/CCLK -->
+    <path d="M505 370 H615"/>   <!-- SDA/CDATA -->
+  </g>
+  <text x="560" y="208" text-anchor="middle" font-size="10" fill="#5b6b7b">I2S + MCLK + I2C (one bus)</text>
+
+  <!-- amp mute: S3 -> output amp, routed under the codec -->
+  <path d="M615 410 H560 V490 H28 V342 H70" stroke="#2a4d80" stroke-width="2" fill="none"/>
+  <text x="222" y="286" font-size="10" fill="#5b6b7b">amp mute → SHDN</text>
+
+  <!-- PTT: S3 -> PTT box -->
+  <path d="M615 450 H600 V635" stroke="#2a4d80" stroke-width="2" fill="none"/>
+  <text x="606" y="628" font-size="10" fill="#2a4d80">active-low</text>
+
+  <!-- ===== Analog audio: codec <-> mic / amp / TRRS / speakers (blue) ===== -->
+  <g stroke="#2a4d80" stroke-width="2" fill="none">
+    <path d="M300 214 H240 V213 H215"/>   <!-- MICBIAS -> mic -->
+    <path d="M300 240 H230 V231 H215"/>   <!-- LINPUT1 -> mic signal -->
+    <path d="M300 300 H215"/>             <!-- LOUT1 -> amp -->
+    <path d="M300 326 H235 V330 H215"/>   <!-- ROUT1 -> amp -->
+    <path d="M127 342 V400"/>             <!-- amp -> TRRS -->
+    <path d="M81 444 V505"/>              <!-- TRRS -> SPK L -->
+    <path d="M174 444 V505"/>             <!-- TRRS -> SPK R -->
+  </g>
+  <!-- mic also rides the TRRS (dashed) -->
+  <path d="M100 239 V400" stroke="#5b6b7b" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+  <text x="104" y="376" font-size="10" fill="#5b6b7b">mic on same TRRS</text>
+  <!-- codec AGND / CE earth symbols -->
+  <path d="M300 404 H286 M279 404 V411 M272 411 H286 M275 414 H283 M277 417 H281" stroke="#2a4d80" stroke-width="1.6" fill="none"/>
+  <path d="M300 430 H286 M279 430 V437 M272 437 H286 M275 440 H283 M277 443 H281" stroke="#2a4d80" stroke-width="1.6" fill="none"/>
+  <!-- output amp 5V -->
+  <path d="M40 305 H22" stroke="#8a3b0b" stroke-width="2" fill="none"/>
+  <text x="18" y="309" text-anchor="end" font-size="11" fill="#8a3b0b">5V</text>
+
+  <!-- S3 power flags -->
+  <path d="M615 496 H597" stroke="#8a3b0b" stroke-width="2" fill="none"/>
+  <text x="593" y="500" text-anchor="end" font-size="11" fill="#8a3b0b">3V3</text>
+  <path d="M615 522 H600" stroke="#2a4d80" stroke-width="2" fill="none"/>
+  <path d="M600 522 V529 M593 529 H607 M596 532 H604 M598 535 H602" stroke="#2a4d80" stroke-width="1.6" fill="none"/>
+
+  <!-- ===== Stage B connections (orange, dashed) ===== -->
+  <g stroke="#b5651d" stroke-width="2" fill="none" stroke-dasharray="6 4">
+    <path d="M940 352 H912 V304 H885"/>   <!-- I2S audio bridge -->
+    <path d="M940 424 H902 V330 H885"/>   <!-- priority -->
+    <path d="M940 446 H894 V356 H885"/>   <!-- gnd -->
+    <path d="M1040 182 V270"/>            <!-- phone -> WROOM -->
+  </g>
+  <text x="1048" y="228" font-size="11" fill="#5b6b7b">A2DP/HFP</text>
+
+  <text x="590" y="770" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">Mic + both speakers are analog on one 4-pole TRRS; the ES8388 does mic bias/PGA/ADC and DAC over a single I2S + I2C + MCLK bus. Stage B (WROOM → I2S1) is identical to the digital build.</text>
+  <text x="590" y="788" text-anchor="middle" font-size="11" fill="#5b6b7b">● Output stage A/B/C sets the connector (TRRS vs 6-pole) and speaker impedance — decide by in-helmet SPL test. Pin map &amp; tables: wiring-devkitc-analog.md</text>
+</svg>

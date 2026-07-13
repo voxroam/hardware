@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" font-family="Helvetica, Arial, sans-serif" font-size="13">
   <rect x="0" y="0" width="1120" height="800" fill="#ffffff"/>
-  <text x="560" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Open Mesh Intercom — Prototype Node Wiring (ESP32-S3 track)</text>
-  <text x="560" y="56" text-anchor="middle" font-size="12" fill="#5b6b7b">Dev boards, USB bench power.  Blue = Stage A (intercom core)   ·   Orange = Stage B (consumer link)   ·   signals right, power left, one line per signal</text>
+  <text x="560" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Open Mesh Intercom — XIAO ESP32-S3 Node Wiring (digital mic)</text>
+  <text x="560" y="56" text-anchor="middle" font-size="12" fill="#5b6b7b">Compact boards, USB bench power.  Blue = Stage A (intercom core)   ·   Orange = Stage B (consumer link: QT Py ESP32 Pico)   ·   signals right, power left, one line per signal</text>
 
-  <!-- ESP32-S3 -->
+  <!-- XIAO ESP32-S3 -->
   <rect x="490" y="150" width="250" height="400" rx="8" fill="#eef3fb" stroke="#2a4d80" stroke-width="2"/>
-  <text x="615" y="178" text-anchor="middle" font-weight="bold" fill="#1f2d3d">ESP32-S3</text>
+  <text x="615" y="178" text-anchor="middle" font-weight="bold" fill="#1f2d3d">XIAO ESP32-S3</text>
   <text x="615" y="196" text-anchor="middle" font-size="11" fill="#5b6b7b">mesh (ESP-NOW) + audio + AEC</text>
-  <text x="500" y="239" fill="#2a4d80">GPIO42  I2S0 BCLK/SCK</text>
-  <text x="500" y="266" fill="#2a4d80">GPIO41  I2S0 WS/LRC</text>
-  <text x="500" y="293" fill="#2a4d80">GPIO21  I2S0 DIN</text>
-  <text x="500" y="331" fill="#2a4d80">GPIO14  I2S0 DOUT</text>
-  <text x="500" y="358" fill="#2a4d80">GPIO11  amp EN</text>
-  <text x="500" y="404" fill="#2a4d80">GPIO6   PTT</text>
+  <text x="500" y="239" fill="#2a4d80">D8/GPIO7  I2S0 BCLK/SCK</text>
+  <text x="500" y="266" fill="#2a4d80">D9/GPIO8  I2S0 WS/LRC</text>
+  <text x="500" y="293" fill="#2a4d80">D10/GPIO9  I2S0 DIN</text>
+  <text x="500" y="331" fill="#2a4d80">D7/GPIO44  I2S0 DOUT</text>
+  <text x="500" y="358" fill="#2a4d80">D6/GPIO43  amp EN</text>
+  <text x="500" y="404" fill="#2a4d80">D0/GPIO1  PTT</text>
   <text x="512" y="449" fill="#8a3b0b">3V3</text>
   <text x="512" y="476" fill="#8a3b0b">5V</text>
   <text x="512" y="503" fill="#2a4d80">GND</text>
-  <!-- ESP right pins (orange) -->
-  <text x="730" y="284" text-anchor="end" fill="#b5651d">I2S1  GPIO2/4/5</text>
-  <text x="730" y="311" text-anchor="end" fill="#b5651d">GPIO10  prio-in</text>
+  <!-- XIAO right pins (orange) -->
+  <text x="730" y="284" text-anchor="end" fill="#b5651d">I2S1  D1/D3/D4</text>
+  <text x="730" y="311" text-anchor="end" fill="#b5651d">D5/GPIO6  prio-in</text>
   <text x="730" y="338" text-anchor="end" fill="#b5651d">GND</text>
-  <!-- ESP power flags on left edge -->
+  <!-- XIAO power flags on left edge -->
   <path d="M490 445 H470" stroke="#8a3b0b" stroke-width="2" fill="none"/>
   <text x="466" y="449" text-anchor="end" font-size="11" fill="#8a3b0b">3V3</text>
   <path d="M490 472 H470" stroke="#8a3b0b" stroke-width="2" fill="none"/>
@@ -52,7 +52,7 @@
 
   <!-- Speaker -->
   <rect x="90" y="585" width="185" height="50" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
-  <text x="182" y="615" text-anchor="middle" font-weight="bold" fill="#1f2d3d">Speaker 8Ω/32Ω</text>
+  <text x="182" y="615" text-anchor="middle" font-weight="bold" fill="#1f2d3d">Speaker 8Ω</text>
 
   <!-- PTT -->
   <rect x="90" y="685" width="185" height="48" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
@@ -63,25 +63,25 @@
   <text x="965" y="150" text-anchor="middle" font-weight="bold" fill="#1f2d3d">Phone / GPS</text>
   <text x="965" y="170" text-anchor="middle" font-size="11" fill="#5b6b7b">Bluetooth</text>
 
-  <!-- WROOM -->
+  <!-- QT Py ESP32 Pico -->
   <rect x="860" y="270" width="200" height="220" rx="8" fill="#fdf1e6" stroke="#b5651d" stroke-width="2"/>
-  <text x="960" y="296" text-anchor="middle" font-weight="bold" fill="#1f2d3d">ESP32-WROOM-32E</text>
+  <text x="960" y="296" text-anchor="middle" font-weight="bold" fill="#1f2d3d">QT Py ESP32 Pico</text>
   <text x="960" y="313" text-anchor="middle" font-size="11" fill="#5b6b7b">Bluetooth Classic A2DP/HFP</text>
-  <text x="870" y="352" fill="#b5651d">GPIO26  I2S BCLK</text>
-  <text x="870" y="374" fill="#b5651d">GPIO25  I2S WS</text>
-  <text x="870" y="396" fill="#b5651d">GPIO27  I2S DATA</text>
-  <text x="870" y="424" fill="#b5651d">GPIO22  prio-out (LOW)</text>
+  <text x="870" y="352" fill="#b5651d">A0/GPIO26  I2S BCLK</text>
+  <text x="870" y="374" fill="#b5651d">A1/GPIO25  I2S WS</text>
+  <text x="870" y="396" fill="#b5651d">A2/GPIO27  I2S DATA</text>
+  <text x="870" y="424" fill="#b5651d">MO/GPIO13  prio-out (LOW)</text>
   <text x="870" y="446" fill="#b5651d">GND</text>
 
   <!-- Stage A signals (blue): one line per signal, pin→pin, hops over the amp clock taps -->
   <g stroke="#2a4d80" stroke-width="2" fill="none">
-    <path d="M275 235 H490"/>                                             <!-- mic SCK → GPIO42 BCLK/SCK -->
-    <path d="M275 262 H304 a6 6 0 0 1 12 0 H490"/>                        <!-- mic WS  → GPIO41; hop -->
-    <path d="M275 289 H304 a6 6 0 0 1 12 0 H324 a6 6 0 0 1 12 0 H490"/>   <!-- mic SD  → GPIO21 DIN; 2 hops -->
+    <path d="M275 235 H490"/>                                             <!-- mic SCK → I2S0 BCLK/SCK -->
+    <path d="M275 262 H304 a6 6 0 0 1 12 0 H490"/>                        <!-- mic WS  → I2S0 WS; hop -->
+    <path d="M275 289 H304 a6 6 0 0 1 12 0 H324 a6 6 0 0 1 12 0 H490"/>   <!-- mic SD  → I2S0 DIN; 2 hops -->
     <path d="M275 445 H310 V235"/>          <!-- amp BCLK → tap shared BCLK -->
     <path d="M275 472 H330 V262"/>          <!-- amp LRC  → tap shared WS -->
-    <path d="M275 499 H360 V331 H490"/>     <!-- amp DIN  ← GPIO14 DOUT -->
-    <path d="M275 526 H380 V358 H490"/>     <!-- amp SD_MODE ← GPIO11 amp EN -->
+    <path d="M275 499 H360 V331 H490"/>     <!-- amp DIN  ← I2S0 DOUT -->
+    <path d="M275 526 H380 V358 H490"/>     <!-- amp SD_MODE ← amp EN -->
     <path d="M130 535 V585"/>               <!-- amp output → speaker -->
     <path d="M275 709 H430 V404 H490"/>     <!-- PTT -->
   </g>
@@ -111,12 +111,12 @@
     <path d="M860 352 H800 V284 H740"/>   <!-- I2S audio bridge -->
     <path d="M860 424 H790 V311 H740"/>   <!-- priority -->
     <path d="M860 446 H780 V338 H740"/>   <!-- gnd -->
-    <path d="M965 190 V270"/>             <!-- phone to wroom -->
+    <path d="M965 190 V270"/>             <!-- phone to QT Py -->
   </g>
   <text x="746" y="278" font-size="11" fill="#b5651d">I2S audio bridge</text>
   <text x="746" y="305" font-size="11" fill="#b5651d">priority</text>
   <text x="972" y="232" font-size="11" fill="#5b6b7b">A2DP/HFP</text>
 
-  <text x="560" y="765" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">WROOM audio reaches the speaker via the I2S bridge (I2S1); mic + amp share full-duplex I2S0. The S3 and WROOM must share GND — the common reference for the digital bridge.</text>
-  <text x="560" y="783" text-anchor="middle" font-size="11" fill="#5b6b7b">● junction · a line hopping over another is not connected · 3V3 · 5V · ⏚GND flags of the same name are one net (mic, amp and ESP share these rails) · Pin map: wiring.md</text>
+  <text x="560" y="765" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">QT Py audio reaches the speaker via the I2S bridge (I2S1); mic + amp share full-duplex I2S0. The XIAO and QT Py must share GND — the common reference for the digital bridge.</text>
+  <text x="560" y="783" text-anchor="middle" font-size="11" fill="#5b6b7b">● junction · a line hopping over another is not connected · 3V3 · 5V · ⏚GND flags of the same name are one net (mic, amp and XIAO share these rails) · Pin map: wiring-xiao-digital.md</text>
 </svg>

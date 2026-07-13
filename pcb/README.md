@@ -14,8 +14,8 @@ Everything below is **identical on both boards.** The board files detail only th
 section, external connector, and layout deltas.
 
 Parts and rationale: [`../schematics/BOM-production.md`](../schematics/BOM-production.md).
-Signal-level pin logic: [`../schematics/wiring.md`](../schematics/wiring.md) and
-[`wiring-alt-analog.md`](../schematics/wiring-alt-analog.md).
+Signal-level pin logic: [`../schematics/wiring-devkitc-digital.md`](../schematics/wiring-devkitc-digital.md) and
+[`wiring-devkitc-analog.md`](../schematics/wiring-devkitc-analog.md).
 
 ---
 
@@ -35,7 +35,7 @@ Signal-level pin logic: [`../schematics/wiring.md`](../schematics/wiring.md) and
   EN/GPIO0) so the USB-UART bridge can flash it without manual button dance.
 - **Status RGB LED (D1):** the WROOM-1U has **no onboard LED** (that was a DevKitC part). Place
   an **SK6812 addressable RGB** on **U1 GPIO48**, VDD 3V3 — it drives the whole LED state table
-  in `wiring.md`. Without it, the node has no visual state and the no-silent-default rule for
+  in `wiring-devkitc-digital.md`. Without it, the node has no visual state and the no-silent-default rule for
   membership state loses its bench indicator.
 - **Decoupling:** per module, 100 nF + 10 µF at each 3V3 pin **and a 470 µF bulk** near the
   module supply — the ESP32 browns out on WiFi/BT TX current spikes without it (BOM P7).
