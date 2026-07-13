@@ -17,9 +17,11 @@
   <text x="512" y="476" fill="#8a3b0b">5V</text>
   <text x="512" y="503" fill="#2a4d80">GND</text>
   <!-- ESP right pins (orange) -->
-  <text x="730" y="284" text-anchor="end" fill="#b5651d">I2S1  GPIO2/4/5</text>
-  <text x="730" y="311" text-anchor="end" fill="#b5651d">GPIO10  prio-in</text>
-  <text x="730" y="338" text-anchor="end" fill="#b5651d">GND</text>
+  <text x="730" y="284" text-anchor="end" fill="#b5651d">GPIO2   I2S1 BCLK</text>
+  <text x="730" y="307" text-anchor="end" fill="#b5651d">GPIO4   I2S1 WS</text>
+  <text x="730" y="330" text-anchor="end" fill="#b5651d">GPIO5   I2S1 DIN</text>
+  <text x="730" y="353" text-anchor="end" fill="#b5651d">GPIO10  prio-in</text>
+  <text x="730" y="376" text-anchor="end" fill="#b5651d">GND</text>
   <!-- ESP power flags on left edge -->
   <path d="M490 445 H470" stroke="#8a3b0b" stroke-width="2" fill="none"/>
   <text x="466" y="449" text-anchor="end" font-size="11" fill="#8a3b0b">3V3</text>
@@ -108,13 +110,14 @@
 
   <!-- Stage B connections (orange, dashed) -->
   <g stroke="#b5651d" stroke-width="2" fill="none" stroke-dasharray="6 4">
-    <path d="M860 352 H800 V284 H740"/>   <!-- I2S audio bridge -->
-    <path d="M860 424 H790 V311 H740"/>   <!-- priority -->
-    <path d="M860 446 H780 V338 H740"/>   <!-- gnd -->
+    <path d="M860 352 H808 V284 H740"/>   <!-- I2S1 BCLK: WROOM GPIO26 -> S3 GPIO2 -->
+    <path d="M860 374 H800 V307 H740"/>   <!-- I2S1 WS:   WROOM GPIO25 -> S3 GPIO4 -->
+    <path d="M860 396 H792 V330 H740"/>   <!-- I2S1 DATA: WROOM GPIO27 -> S3 GPIO5 -->
+    <path d="M860 424 H784 V353 H740"/>   <!-- priority:  WROOM GPIO22 -> S3 GPIO10 -->
+    <path d="M860 446 H776 V376 H740"/>   <!-- gnd:        WROOM GND    -> S3 GND -->
     <path d="M965 190 V270"/>             <!-- phone to wroom -->
   </g>
-  <text x="746" y="278" font-size="11" fill="#b5651d">I2S audio bridge</text>
-  <text x="746" y="305" font-size="11" fill="#b5651d">priority</text>
+  <text x="744" y="266" font-size="11" fill="#b5651d">I2S1 bridge · 3 wires</text>
   <text x="972" y="232" font-size="11" fill="#5b6b7b">A2DP/HFP</text>
 
   <text x="560" y="765" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">WROOM audio reaches the speaker via the I2S bridge (I2S1); mic + amp share full-duplex I2S0. The S3 and WROOM must share GND — the common reference for the digital bridge.</text>

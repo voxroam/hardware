@@ -63,9 +63,11 @@
   <text x="627" y="500" fill="#8a3b0b">3V3</text>
   <text x="627" y="526" fill="#2a4d80">GND</text>
   <!-- S3 right pins (orange, Stage B) -->
-  <text x="875" y="304" text-anchor="end" fill="#b5651d">I2S1  GPIO2/4/5</text>
-  <text x="875" y="330" text-anchor="end" fill="#b5651d">GPIO10  prio-in</text>
-  <text x="875" y="356" text-anchor="end" fill="#b5651d">GND</text>
+  <text x="875" y="304" text-anchor="end" fill="#b5651d">GPIO2   I2S1 BCLK</text>
+  <text x="875" y="327" text-anchor="end" fill="#b5651d">GPIO4   I2S1 WS</text>
+  <text x="875" y="350" text-anchor="end" fill="#b5651d">GPIO5   I2S1 DIN</text>
+  <text x="875" y="373" text-anchor="end" fill="#b5651d">GPIO10  prio-in</text>
+  <text x="875" y="396" text-anchor="end" fill="#b5651d">GND</text>
 
   <!-- ===== Phone + WROOM (Stage B) ===== -->
   <rect x="955" y="118" width="170" height="64" rx="10" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
@@ -128,9 +130,11 @@
 
   <!-- ===== Stage B connections (orange, dashed) ===== -->
   <g stroke="#b5651d" stroke-width="2" fill="none" stroke-dasharray="6 4">
-    <path d="M940 352 H912 V304 H885"/>   <!-- I2S audio bridge -->
-    <path d="M940 424 H902 V330 H885"/>   <!-- priority -->
-    <path d="M940 446 H894 V356 H885"/>   <!-- gnd -->
+    <path d="M940 352 H922 V304 H885"/>   <!-- I2S1 BCLK: WROOM GPIO26 -> S3 GPIO2 -->
+    <path d="M940 374 H914 V327 H885"/>   <!-- I2S1 WS:   WROOM GPIO25 -> S3 GPIO4 -->
+    <path d="M940 396 H906 V350 H885"/>   <!-- I2S1 DATA: WROOM GPIO27 -> S3 GPIO5 -->
+    <path d="M940 424 H898 V373 H885"/>   <!-- priority:  WROOM GPIO22 -> S3 GPIO10 -->
+    <path d="M940 446 H890 V396 H885"/>   <!-- gnd:        WROOM GND    -> S3 GND -->
     <path d="M1040 182 V270"/>            <!-- phone -> WROOM -->
   </g>
   <text x="1048" y="228" font-size="11" fill="#5b6b7b">A2DP/HFP</text>
