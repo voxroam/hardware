@@ -33,6 +33,8 @@ pcb/          # board-level schematic designs (net-by-net + layout constraints)
   board-analog.md   # analog front-end board (ES8388 + electret)
   # KiCad project + gerbers: later, after protoboard validation
 enclosure/    # 3D-printable helmet mounts (STL/STEP)
+  assembly-cable-map.svg   # full-face helmet layout: module + mic/speaker/antenna runs, max cable lengths, TPU tips
+  size-estimate.md         # rough module envelope (battery-dominated planning number, not a spec)
 ```
 
 ## First build

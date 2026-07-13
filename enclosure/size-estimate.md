@@ -5,7 +5,9 @@ is an **estimate, battery-dominated, and gated on decisions not yet made** (cell
 density, enclosure). Treat as a planning envelope, not a dimension to build to.
 
 External parts — mic, speakers, antenna whip — live on the harness and **do not** count toward
-module size. Inside the clamp: the PCB (2× ESP32 modules + power + audio) and the cell.
+module size. Inside the clamp: the PCB (2× ESP32 modules + power + audio) and the cell. For where
+those harness parts sit in a full-face helmet and the max cable length each tolerates, see
+[`assembly-cable-map.svg`](assembly-cable-map.svg).
 
 ## PCB electronics area
 
