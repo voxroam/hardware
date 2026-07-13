@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1078" viewBox="0 0 1060 1078" font-family="Helvetica, Arial, sans-serif">
+  <!--
+    Open Mesh Intercom — full-face helmet assembly / cable map
+    SPDX-License-Identifier: CC-BY-SA-4.0
+    Copyright (c) 2026 Open Mesh Intercom contributors — github.com/voxroam
+    Estimates, not verified spec: cable lengths are ceilings; TPU/LiPo lifetimes are literature estimates.
+  -->
+  <rect x="0" y="0" width="1060" height="1078" fill="#fafafa"/>
+
+  <!-- title -->
+  <text x="530" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#202124">Full-face helmet — rough assembly / cable map</text>
+  <text x="530" y="60" text-anchor="middle" font-size="13" fill="#5f6368">Left-cheek TPU module · lengths are MAX, not targets · verify at length before trusting</text>
+
+  <!-- ================= HELMET (facing left, chin at left) ================= -->
+  <g>
+    <!-- shell -->
+    <ellipse cx="540" cy="360" rx="188" ry="182" fill="#e8eaed" stroke="#9aa0a6" stroke-width="2"/>
+    <!-- chin bar -->
+    <path d="M415,255 Q368,305 366,385 Q368,448 418,478 L488,492 Q444,474 432,432 Q420,352 428,300 Z"
+          fill="#e8eaed" stroke="#9aa0a6" stroke-width="2"/>
+    <!-- visor slot -->
+    <path d="M410,300 Q470,283 520,290 L512,332 Q460,330 412,344 Z" fill="#c9cdd2"/>
+    <text x="470" y="318" font-size="11" fill="#5f6368">visor</text>
+    <!-- ear pocket markers -->
+    <circle cx="520" cy="392" r="15" fill="none" stroke="#1a73e8" stroke-width="2"/>
+    <circle cx="560" cy="372" r="11" fill="none" stroke="#1a73e8" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="510" y="440" font-size="10.5" fill="#5f6368">ear pockets (both sides)</text>
+    <!-- crown/rear hint -->
+    <text x="600" y="250" font-size="11" fill="#9aa0a6" transform="rotate(-18 600 250)">rear shell</text>
+  </g>
+
+  <!-- ================= CABLES sprouting from module ================= -->
+  <!-- antenna: up the rear -->
+  <path d="M470,480 C620,478 702,352 700,196" fill="none" stroke="#188038" stroke-width="4"/>
+  <!-- dipole T at tip -->
+  <line x1="700" y1="205" x2="700" y2="150" stroke="#188038" stroke-width="4"/>
+  <line x1="682" y1="158" x2="718" y2="158" stroke="#188038" stroke-width="4"/>
+  <!-- mic: to chin bar -->
+  <path d="M432,478 Q392,470 372,442" fill="none" stroke="#e8710a" stroke-width="4"/>
+  <circle cx="372" cy="442" r="5" fill="#e8710a"/>
+  <text x="332" y="470" font-size="11" font-weight="700" fill="#e8710a">MIC</text>
+  <!-- speaker L: near ear -->
+  <path d="M478,470 Q502,432 518,406" fill="none" stroke="#1a73e8" stroke-width="4"/>
+  <!-- speaker R: far ear (dashed = crosses behind) -->
+  <path d="M482,468 Q532,432 556,384" fill="none" stroke="#1a73e8" stroke-width="4" stroke-dasharray="7 5"/>
+
+  <!-- ================= MODULE (hero) ================= -->
+  <g>
+    <rect x="425" y="452" width="90" height="56" rx="10" fill="#202124" stroke="#e8710a" stroke-width="2.5"/>
+    <text x="470" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">TPU</text>
+    <text x="470" y="493" text-anchor="middle" font-size="10.5" fill="#c9cdd2">module+LiPo</text>
+    <text x="470" y="527" text-anchor="middle" font-size="10.5" fill="#5f6368">left cheek · external clamp</text>
+  </g>
+
+  <!-- ================= LABEL: MIC (top-left) ================= -->
+  <line x1="312" y1="175" x2="368" y2="435" stroke="#bdc1c6" stroke-width="1" stroke-dasharray="3 3"/>
+  <g>
+    <rect x="24" y="92" width="300" height="176" rx="8" fill="#ffffff" stroke="#e8710a" stroke-width="2"/>
+    <rect x="24" y="92" width="6" height="176" rx="3" fill="#e8710a"/>
+    <text x="42" y="116" font-size="14.5" font-weight="700" fill="#202124">MIC — INMP441 (I2S digital)</text>
+    <text x="42" y="140" font-size="15" font-weight="700" fill="#e8710a">≤ 30 cm   (≤ 50 cm absolute, with care)</text>
+    <text x="42" y="163" font-size="12" fill="#3c4043">• Twisted pair per clock: BCLK+GND, WS+GND, SD+GND</text>
+    <text x="42" y="182" font-size="12" fill="#3c4043">• 33 Ω series on BCLK/WS at module end</text>
+    <text x="42" y="201" font-size="12" fill="#3c4043">• Decouple VDD + strap L/R AT the mic</text>
+    <text x="42" y="220" font-size="12" fill="#3c4043">• Foam windscreen; keep OUT of chin-vent airflow</text>
+    <text x="42" y="239" font-size="12" fill="#3c4043">• SD line fails first — watch for frame glitches</text>
+    <text x="42" y="258" font-size="12" fill="#3c4043">• 16-bit slots → 512 kHz BCLK = best cable margin</text>
+  </g>
+
+  <!-- ================= LABEL: MODULE (bottom-left) ================= -->
+  <line x1="330" y1="620" x2="452" y2="508" stroke="#bdc1c6" stroke-width="1" stroke-dasharray="3 3"/>
+  <g>
+    <rect x="24" y="560" width="308" height="196" rx="8" fill="#ffffff" stroke="#202124" stroke-width="2"/>
+    <rect x="24" y="560" width="6" height="196" rx="3" fill="#202124"/>
+    <text x="42" y="584" font-size="14.5" font-weight="700" fill="#202124">TPU CASE — module + LiPo</text>
+    <text x="42" y="608" font-size="12" fill="#3c4043">• VENTED, not hermetic: PTFE membrane</text>
+    <text x="58" y="625" font-size="11.5" fill="#5f6368">(heat + pressure relief — sealed box cooks LiPo)</text>
+    <text x="42" y="647" font-size="12" fill="#3c4043">• Light color — tropical sun/UV + solar heat</text>
+    <text x="42" y="668" font-size="12" fill="#3c4043">• Internals conformal-coated + foam-packed</text>
+    <text x="58" y="685" font-size="11.5" fill="#5f6368">(FPV practice: coating &gt; sealed box for water)</text>
+    <text x="42" y="707" font-size="12" fill="#3c4043">• Sealed cable gland at EVERY exit</text>
+    <text x="42" y="728" font-size="12" fill="#3c4043">• Flexible breakaway clamp (impact + vibration)</text>
+    <text x="42" y="749" font-size="12" fill="#3c4043">• USB-C flap for charge / flash · LiPo swell room</text>
+  </g>
+
+  <!-- ================= LABEL: ANTENNA (top-right) ================= -->
+  <line x1="742" y1="140" x2="702" y2="180" stroke="#bdc1c6" stroke-width="1" stroke-dasharray="3 3"/>
+  <g>
+    <rect x="736" y="80" width="300" height="150" rx="8" fill="#ffffff" stroke="#188038" stroke-width="2"/>
+    <rect x="736" y="80" width="6" height="150" rx="3" fill="#188038"/>
+    <text x="754" y="104" font-size="14.5" font-weight="700" fill="#202124">ANTENNA — 2.4 GHz U.FL T-dipole</text>
+    <text x="754" y="128" font-size="15" font-weight="700" fill="#188038">feed ≤ 20 cm</text>
+    <text x="754" y="151" font-size="12" fill="#3c4043">• Vertical, routed UP the rear shell</text>
+    <text x="754" y="170" font-size="12" fill="#3c4043">• OFF the skull — head absorbs 2.4 GHz</text>
+    <text x="754" y="189" font-size="12" fill="#3c4043">• RF-neutral TPU only — no metal/foil near it</text>
+    <text x="754" y="208" font-size="12" fill="#3c4043">• Strain-relieve the U.FL connector (fragile)</text>
+    <text x="754" y="225" font-size="11.5" fill="#5f6368">• Keep clear of module ground / LiPo (detuning)</text>
+  </g>
+
+  <!-- ================= LABEL: SPEAKER L (right mid) ================= -->
+  <line x1="742" y1="320" x2="522" y2="392" stroke="#bdc1c6" stroke-width="1" stroke-dasharray="3 3"/>
+  <g>
+    <rect x="736" y="272" width="300" height="104" rx="8" fill="#ffffff" stroke="#1a73e8" stroke-width="2"/>
+    <rect x="736" y="272" width="6" height="104" rx="3" fill="#1a73e8"/>
+    <text x="754" y="296" font-size="14.5" font-weight="700" fill="#202124">SPEAKER L — analog (amp out)</text>
+    <text x="754" y="320" font-size="15" font-weight="700" fill="#1a73e8">~ 15 cm</text>
+    <text x="754" y="343" font-size="12" fill="#3c4043">• Twisted pair · low-Z, length-tolerant</text>
+    <text x="754" y="362" font-size="12" fill="#3c4043">• Class-D output — route away from mic/antenna</text>
+  </g>
+
+  <!-- ================= LABEL: SPEAKER R (right lower) ================= -->
+  <line x1="742" y1="452" x2="558" y2="376" stroke="#bdc1c6" stroke-width="1" stroke-dasharray="3 3"/>
+  <g>
+    <rect x="736" y="404" width="300" height="104" rx="8" fill="#ffffff" stroke="#1a73e8" stroke-width="2"/>
+    <rect x="736" y="404" width="6" height="104" rx="3" fill="#1a73e8"/>
+    <text x="754" y="428" font-size="14.5" font-weight="700" fill="#202124">SPEAKER R — analog (amp out)</text>
+    <text x="754" y="452" font-size="15" font-weight="700" fill="#1a73e8">~ 35 cm  (crosses to far ear)</text>
+    <text x="754" y="475" font-size="12" fill="#3c4043">• Twisted pair · run along bottom shell edge</text>
+    <text x="754" y="494" font-size="12" fill="#3c4043">• Mono source OK to drive both ears</text>
+  </g>
+
+  <!-- ================= SEPARATION BANNER ================= -->
+  <g>
+    <rect x="360" y="560" width="676" height="72" rx="8" fill="#fff4e5" stroke="#e8710a" stroke-width="1.5"/>
+    <text x="378" y="586" font-size="13.5" font-weight="700" fill="#b0560a">EMI: keep the 3 aggressors apart — never bundle</text>
+    <text x="378" y="609" font-size="12.5" fill="#3c4043">MIC I2S  ✕  SPEAKER Class-D  ✕  ANTENNA feed.  Cross at 90°, don't run parallel.</text>
+    <text x="378" y="626" font-size="11.5" fill="#5f6368">Each cable in its own gland; strain-relieve at both the module and the far end.</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="11.5">
+    <line x1="378" y1="648" x2="404" y2="648" stroke="#e8710a" stroke-width="4"/>
+    <text x="410" y="652" fill="#3c4043">mic I2S</text>
+    <line x1="486" y1="648" x2="512" y2="648" stroke="#1a73e8" stroke-width="4"/>
+    <text x="518" y="652" fill="#3c4043">speaker analog</text>
+    <line x1="628" y1="648" x2="654" y2="648" stroke="#188038" stroke-width="4"/>
+    <text x="660" y="652" fill="#3c4043">antenna feed</text>
+    <line x1="748" y1="648" x2="774" y2="648" stroke="#1a73e8" stroke-width="4" stroke-dasharray="7 5"/>
+    <text x="780" y="652" fill="#3c4043">runs behind / to far side</text>
+  </g>
+
+  <!-- ================= TPU PRINTING + LIFETIME PANEL ================= -->
+  <line x1="24" y1="792" x2="1036" y2="792" stroke="#dadce0" stroke-width="1"/>
+  <text x="24" y="822" font-size="17" font-weight="700" fill="#202124">TPU case — printing tips &amp; estimated lifetime</text>
+  <text x="24" y="842" font-size="11.5" fill="#5f6368">Lifetimes are honest estimates for daily tropical (equatorial) sun, not guarantees — inspect, and treat the case as a cheap consumable.</text>
+
+  <!-- printing tips column -->
+  <g>
+    <rect x="24" y="858" width="500" height="176" rx="8" fill="#ffffff" stroke="#6741d9" stroke-width="2"/>
+    <rect x="24" y="858" width="6" height="176" rx="3" fill="#6741d9"/>
+    <text x="42" y="882" font-size="14" font-weight="700" fill="#202124">Printing tips</text>
+    <text x="42" y="906" font-size="12" fill="#3c4043">• TPU 95A for the body; softer (85–90A) for flexible clamp arms</text>
+    <text x="42" y="925" font-size="12" fill="#3c4043">• 4+ perimeters, 3+ top/bottom layers → sheds rain (walls seal, not infill)</text>
+    <text x="42" y="944" font-size="12" fill="#3c4043">• Slow: 20–30 mm/s, direct-drive extruder, low retraction (TPU strings)</text>
+    <text x="42" y="963" font-size="12" fill="#3c4043">• 0.15–0.2 mm layers; put the print seam AWAY from gaskets/glands</text>
+    <text x="42" y="982" font-size="12" fill="#3c4043">• Lay gasket/lid faces flat — no layer lines across a sealing surface</text>
+    <text x="42" y="1001" font-size="12" fill="#3c4043">• Design a compression lid + captured pocket for the PTFE vent membrane</text>
+    <text x="42" y="1020" font-size="12" fill="#3c4043">• Light / UV-stable filament (dark = hotter in sun + faster UV aging)</text>
+  </g>
+
+  <!-- lifetime column -->
+  <g>
+    <rect x="536" y="858" width="500" height="176" rx="8" fill="#ffffff" stroke="#188038" stroke-width="2"/>
+    <rect x="536" y="858" width="6" height="176" rx="3" fill="#188038"/>
+    <text x="554" y="882" font-size="14" font-weight="700" fill="#202124">Estimated lifetime (tropical, daily use)</text>
+    <text x="554" y="906" font-size="12" fill="#3c4043">• TPU case, light + UV-stable: <tspan font-weight="700">~12–24 months</tspan> → plan reprint</text>
+    <text x="554" y="925" font-size="12" fill="#3c4043">• TPU case, black / no UV stabilizer: <tspan font-weight="700">~6–12 months</tspan> (yellows, embrittles)</text>
+    <text x="554" y="944" font-size="12" fill="#3c4043">• Flexible clamp arms: inspect grip periodically — flex fatigue is the wear point</text>
+    <text x="554" y="963" font-size="12" fill="#3c4043">• LiPo (independent): <tspan font-weight="700">~300–500 cycles / ~2 yr</tspan> — replace on ANY swell</text>
+    <text x="554" y="982" font-size="12" fill="#3c4043">• Heat shortens both — the vent + light color directly buy lifetime here</text>
+    <text x="554" y="1001" font-size="12" fill="#3c4043">• Conformal coating: re-apply after every rework/resolder</text>
+    <text x="554" y="1020" font-size="11.5" fill="#5f6368">Cheap local printing is the point: reprint on schedule, don't nurse a UV-baked case.</text>
+  </g>
+
+  <!-- attribution footer -->
+  <text x="24" y="1064" font-size="11" fill="#9aa0a6">Open Mesh Intercom · github.com/voxroam · CC-BY-SA-4.0</text>
+</svg>
