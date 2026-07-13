@@ -6,14 +6,11 @@ Seeed **XIAO ESP32-S3** replaces the ESP32-S3-DevKitC (WROOM-1U).
 
 ## What this variant is (and is not)
 
-- **It replaces the S3 role only.** The XIAO ESP32-S3 is BLE-only (no Bluetooth Classic), same
-  as the DevKitC's WROOM-1U — so it **cannot** be the phone's A2DP/HFP sink. (Its "Bluetooth 5.0"
-  is 5.0 **LE**; A2DP/HFP are Classic BR/EDR profiles the S3's radio doesn't implement, and it
-  can't do LE Audio either — no isochronous-channel support. The version number is not the
-  capability.) The
-  **classic-ESP32 consumer link (Stage B) is still required** — here a compact **QT Py ESP32
-  Pico**; this does *not* collapse the two boards into one. No XIAO board has BT Classic
-  (C3/C6/S3 are all BLE-only), so there is no single-XIAO path either.
+- **Two ESP chips, by role.** The node pairs a **XIAO ESP32-S3** (mesh + audio, Stage A) with a
+  **QT Py ESP32 Pico** (phone/consumer link, Stage B). The XIAO is BLE-only — its "Bluetooth 5.0"
+  is 5.0 **LE**, and A2DP/HFP are Classic BR/EDR profiles its radio doesn't implement (nor LE
+  Audio — no isochronous channels), so the classic-ESP32 QT Py provides the A2DP/HFP sink. No
+  XIAO board has BT Classic (C3/C6/S3 are all BLE-only).
 - **Still two radios on purpose.** Even a single *classic* ESP32 running A2DP (BT) + ESP-NOW
   (WiFi) time-shares one 2.4 GHz radio — coexistence stalls that are poison for a real-time mesh.
   Two chips = two radios = no contention. The split is architectural, not just a BT-Classic gap.
