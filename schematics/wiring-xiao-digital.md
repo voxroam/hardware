@@ -5,9 +5,9 @@ Pin-by-pin for one node on the **Seeed XIAO ESP32-S3** board. Same design as
 port; the consumer board (QT Py ESP32 Pico) streams the phone link into a second I2S port — **only the GPIO numbers change**
 (the XIAO exposes different, and fewer, pins).
 
-> **The XIAO replaces the ESP32-S3 only.** It is BLE-only (no BT Classic), so a
-> **classic-ESP32 consumer link (Stage B) is still required** — here a compact **QT Py ESP32
-> Pico**. This is not a one-board design.
+This node uses **two ESP chips, split by role**: a **XIAO ESP32-S3** for the mesh + audio
+(Stage A) and a **QT Py ESP32 Pico** for the phone/consumer link (Stage B). The XIAO is BLE-only,
+so the classic-ESP32 QT Py provides the Bluetooth Classic A2DP/HFP sink.
 
 ## Pin budget — read first
 
