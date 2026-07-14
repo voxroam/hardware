@@ -1,0 +1,6 @@
+ref,item,key_spec,stage,qty_per_node,approx_unit_usd,example_source
+# STUB — not yet derived. The analog variant has no ordering CSV.
+# Derive from: devkitc-digital/bom.csv (shared compute/consumer-link parts, refs 1-2 and 6-11)
+#              minus the digital audio parts (INMP441 ref 3, MAX98357A ref 4)
+#              plus the ES8388 codec + electret boom mic + TRRS harness (see bom.md A1-A4).
+# Output stage (A3) and harness connector (A4) are SPL-test-gated — do not fill in a default.

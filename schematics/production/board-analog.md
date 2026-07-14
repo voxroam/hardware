@@ -6,12 +6,12 @@ digital board can't; costs a codec IC, an I2C-controlled analog section, and rea
 discipline near the radios.
 
 **Common platform** (compute, power/charge/BEC, RF, USB, stackup) — see
-[`README.md`](README.md). This file is the **audio-section delta + external connector + layout
+[`README.md`](platform.md). This file is the **audio-section delta + external connector + layout
 notes** only. Schematic-level, not Gerbers (see README scope note).
 
 Front-end logic + register/init detail:
-[`../schematics/wiring-devkitc-analog.md`](../schematics/wiring-devkitc-analog.md). Parts:
-[`../schematics/BOM-devkitc-analog.md`](../schematics/BOM-devkitc-analog.md).
+[`../schematics/devkitc-analog/wiring.md`](../devkitc-analog/wiring.md). Parts:
+[`../schematics/devkitc-analog/bom.md`](../devkitc-analog/bom.md).
 
 ---
 

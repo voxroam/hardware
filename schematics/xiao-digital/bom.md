@@ -1,6 +1,6 @@
 # BOM — Prototype Node · Seeed XIAO ESP32-S3 · digital mic (INMP441)
 
-Compact-board alternative to [`BOM-devkitc-digital.md`](BOM-devkitc-digital.md). **Same digital
+Compact-board alternative to [`devkitc-digital/bom.md`](../devkitc-digital/bom.md). **Same digital
 front-end, same firmware, same two-SoC architecture** — only the ESP32-S3 board changes: the
 Seeed **XIAO ESP32-S3** replaces the ESP32-S3-DevKitC (WROOM-1U).
 
@@ -18,7 +18,7 @@ Seeed **XIAO ESP32-S3** replaces the ESP32-S3-DevKitC (WROOM-1U).
   pads**, USB-C, U.FL — closer to a helmet-fit form factor with less external circuitry.
 - **The cost:** the XIAO exposes **11 GPIO (~10 usable)**. Stage A audio **and** Stage B (the
   consumer-link I2S bridge + priority line) together consume **essentially every pin** — see
-  [`wiring-xiao-digital.md`](wiring-xiao-digital.md). Consequences:
+  [`xiao-digital/wiring.md`](wiring.md). Consequences:
   - **No I2C left free** for the future hardware-AEC codec (the DevKitC keeps that pair spare).
   - **Onboard LED is single-color** (GPIO21, active-low) — not the DevKitC's RGB (GPIO48). The
     full color-coded state table needs an **external RGB/WS2812**, for which there is no spare
@@ -50,7 +50,7 @@ save ~4× the board area; the value here is enclosure size, not cost. Prices ind
 
 ## XIAO vs. DevKitC (what actually differs)
 
-| DevKitC (`BOM-devkitc-digital.md`) | This variant (XIAO) |
+| DevKitC (`devkitc-digital/bom.md`) | This variant (XIAO) |
 |---|---|
 | ESP32-S3-DevKitC-1, WROOM-1U, ~26×63 mm | Seeed XIAO ESP32-S3, ~21×17.5 mm |
 | Consumer link: ESP32-WROOM-32 **DevKit** (~28×52 mm) | Consumer link: **QT Py ESP32 Pico** (~22×18 mm, XIAO footprint) |
@@ -61,7 +61,7 @@ save ~4× the board area; the value here is enclosure size, not cost. Prices ind
 | Audio pins GPIO 42/41/21/14/11 | Audio pins D8/D9/D10/D7 + D6 (GPIO 7/8/9/44/43) |
 
 Everything else — INMP441, MAX98357A, the consumer-link function, PTT, Opus/mesh/AEC firmware — is
-identical. Same [production path](BOM-production.md) (which uses bare WROOM-1U modules, so it is
+identical. Same [production path](../production/bom.md) (which uses bare WROOM-1U modules, so it is
 not affected by the prototype board choice).
 
 ## Notes that affect what you order
@@ -82,5 +82,5 @@ not affected by the prototype board choice).
   the QT Py's I2S pins (GPIO26/25/27) match the WROOM build, so the consumer-chip I2S firmware is
   unchanged — only the priority-line GPIO moves.
 
-See `bom-xiao-digital.csv` for an import-friendly list and `wiring-xiao-digital.md` for the
+See `xiao-digital/bom.csv` for an import-friendly list and `xiao-digital/wiring.md` for the
 pin-by-pin connections and the full-pin-budget caveat.

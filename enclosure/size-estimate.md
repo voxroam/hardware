@@ -38,7 +38,7 @@ Stacked PCB-over-cell, + ~2 mm enclosure walls + clip:
 
 Similar footprint, but chunkier/longer because this design carries **two ESP32 radios** where a
 commercial unit has one BT SoC, and needs a **larger battery** for the same runtime (the
-power-efficiency gap — see [`../../docs/reference/competitors.md`](../../docs/reference/competitors.md)).
+power-efficiency gap — see [`../../../docs/reference/competitors.md`](../../docs/reference/competitors.md)).
 
 ## Levers to shrink it
 
@@ -50,7 +50,7 @@ power-efficiency gap — see [`../../docs/reference/competitors.md`](../../docs/
 ## Gated on (same open items as the rest of the hardware)
 
 - **Draw measurement → cell capacity → cell size** — the dominant size variable
-  ([`../schematics/BOM-production.md`](../schematics/BOM-production.md)).
+  ([`../schematics/production/bom.md`](../schematics/production/bom.md)).
 - **Cell form factor** (pouch vs. 18650) — this doc and the enclosure decide it together.
 - **PCB layout density** — not done; determines whether PCB fits under or beside the cell.
 - **Digital vs. analog front-end** — minor size effect (audio block), but picks the board.

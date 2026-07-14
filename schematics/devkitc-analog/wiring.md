@@ -1,8 +1,8 @@
 # Wiring — Prototype Node · DevKitC/WROOM-1U · analog mic (ES8388 codec)
 
-Counterpart to [`wiring-devkitc-digital.md`](wiring-devkitc-digital.md) for the [analog-mic BOM](BOM-devkitc-analog.md). **Only
+Counterpart to [`devkitc-digital/wiring.md`](../devkitc-digital/wiring.md) for the [analog-mic BOM](bom.md). **Only
 the Stage A audio front-end changes.** Stage B (WROOM Bluetooth bridge on I2S1, priority line,
-common ground) is **identical to `wiring-devkitc-digital.md`** — the WROOM still streams into I2S1; nothing
+common ground) is **identical to `devkitc-digital/wiring.md`** — the WROOM still streams into I2S1; nothing
 below touches it.
 
 ## What's different
@@ -44,7 +44,7 @@ The S3 is I2S **master** and provides **MCLK** (ES8388 needs it — 256 × fs). 
 | DGND / AGND | GND | keep analog/digital grounds joined at one star point |
 | MCLK source | S3 GPIO13 | codec is a clock **slave** |
 
-> **I2C bus is shared.** The MAX17048 fuel gauge in the [production BOM](BOM-production.md)
+> **I2C bus is shared.** The MAX17048 fuel gauge in the [production BOM](../production/bom.md)
 > lives on this same GPIO8/9 bus (different address) — no extra pins when this variant goes to
 > production.
 
@@ -77,7 +77,7 @@ So you pick the harness by picking the output stage:
 
 Options A/B keep the COTS-style TRRS; C is louder but a bigger non-standard connector. **This
 is decided by an in-helmet SPL test at road speed, not by default** — the same open item as the
-production amp/boost question in `BOM-production.md` (P8).
+production amp/boost question in `production/bom.md` (P8).
 
 ### TRRS pinout (Options A/B)
 
@@ -93,7 +93,7 @@ reason a 4-pole plug suffices.
 
 ### PTT, LED, bench power
 
-Unchanged from [`wiring-devkitc-digital.md`](wiring-devkitc-digital.md): PTT on GPIO6, onboard RGB LED on GPIO48, USB-C bench
+Unchanged from [`devkitc-digital/wiring.md`](../devkitc-digital/wiring.md): PTT on GPIO6, onboard RGB LED on GPIO48, USB-C bench
 power (3V3 to codec, VBUS only if an output amp needs 5 V).
 
 ---
@@ -101,13 +101,13 @@ power (3V3 to codec, VBUS only if an output amp needs 5 V).
 ## Stage B — consumer link
 
 **No change.** WROOM → S3 I2S1 bridge (GPIO2/4/5), priority line (WROOM GPIO22 → S3 GPIO10),
-and the mandatory common ground are exactly as in [`wiring-devkitc-digital.md`](wiring-devkitc-digital.md) → Stage B. The
+and the mandatory common ground are exactly as in [`devkitc-digital/wiring.md`](../devkitc-digital/wiring.md) → Stage B. The
 S3 mixes the WROOM stream with intercom and plays it through the ES8388 DAC instead of the
 MAX98357A — routing only, no wiring difference on the WROOM side.
 
 ---
 
-## S3 pin map — delta vs. `wiring-devkitc-digital.md`
+## S3 pin map — delta vs. `devkitc-digital/wiring.md`
 
 | GPIO | Function | Dir | Change |
 |---|---|---|---|
@@ -137,7 +137,7 @@ default.
 
 Only the Stage A audio front-end differs from the digital build; Stage B (WROOM) is unchanged.
 
-![DevKitC analog (ES8388 codec) node — pin-to-pin wiring](node-wiring-devkitc-analog.svg)
+![DevKitC analog (ES8388 codec) node — pin-to-pin wiring](wiring.svg)
 
 ## Assembly order
 
@@ -146,11 +146,11 @@ Only the Stage A audio front-end differs from the digital build; Stage B (WROOM)
 3. Wire MICBIAS + electret into LINPUT1; wire the chosen output stage (A/B/C) to the harness.
 4. Loopback (mic → speaker) to confirm the analog path + AEC.
 5. Second node identical; confirm 2-node mesh voice.
-6. Stage B (WROOM) exactly as `wiring-devkitc-digital.md`.
+6. Stage B (WROOM) exactly as `devkitc-digital/wiring.md`.
 
 ## Open items
 
-- **Output stage A vs. B vs. C** — decided by in-helmet SPL test (mirrors `BOM-production.md`
+- **Output stage A vs. B vs. C** — decided by in-helmet SPL test (mirrors `production/bom.md`
   P8). Picks the connector (TRRS vs. 6-pole) and speaker impedance.
 - **Mic bias + PGA gain** — set per the chosen electret capsule; measured, not defaulted.
 - **RF/analog layout** — keep the analog mic/bias runs and the harness away from the antenna

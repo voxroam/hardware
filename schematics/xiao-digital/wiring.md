@@ -1,7 +1,7 @@
 # Wiring — Prototype Node · Seeed XIAO ESP32-S3 · digital mic
 
 Pin-by-pin for one node on the **Seeed XIAO ESP32-S3** board. Same design as
-[`wiring-devkitc-digital.md`](wiring-devkitc-digital.md) — mic + amp share one full-duplex I2S
+[`devkitc-digital/wiring.md`](../devkitc-digital/wiring.md) — mic + amp share one full-duplex I2S
 port; the consumer board (QT Py ESP32 Pico) streams the phone link into a second I2S port — **only the GPIO numbers change**
 (the XIAO exposes different, and fewer, pins).
 
@@ -55,7 +55,7 @@ sample-aligns mic and speaker, which is what `esp-sr` AEC wants.
 | D0 | 1 | PTT (input, internal pull-up, active-low) | button → GND |
 
 PTT semantics — dev-primary talk gate, production-optional, long-press → provisioning — are
-identical to the DevKitC build; see [`wiring-devkitc-digital.md`](wiring-devkitc-digital.md).
+identical to the DevKitC build; see [`devkitc-digital/wiring.md`](../devkitc-digital/wiring.md).
 
 ### Status LED — single-color only
 
@@ -126,7 +126,7 @@ hardware-AEC codec on this board.
 
 Stage A = intercom core, Stage B = consumer link. All 11 header pins used (D2/GPIO3 spare).
 
-![XIAO ESP32-S3 digital node — pin-to-pin wiring](node-wiring-xiao-digital.svg)
+![XIAO ESP32-S3 digital node — pin-to-pin wiring](wiring.svg)
 
 ## Assembly order
 

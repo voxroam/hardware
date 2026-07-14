@@ -1,18 +1,18 @@
 # BOM — Production Node (custom PCB, battery, charge + protection)
 
-Successor to the [prototype BOM](BOM-devkitc-digital.md). The prototype runs from **USB bench power on dev
+Successor to the [prototype BOM](../devkitc-digital/bom.md). The prototype runs from **USB bench power on dev
 boards**; production is a **custom PCB with bare modules and a battery subsystem.** This is a
 substantial jump, not a re-solder: the dev boards gave you regulation, USB-serial, reset/boot
 and decoupling for free — production designs all of that, plus charge, protection and power
 switching.
 
 Build this **only after** the prototype validates the 2-node voice link and AEC (per
-`../README.md` → "A custom PCB comes after the protoboard design is validated").
+`../../README.md` → "A custom PCB comes after the protoboard design is validated").
 
-**Board-level schematic designs** (net-by-net + layout constraints, not yet Gerbers):
-[`../pcb/`](../pcb/) — a shared [common-platform spec](../pcb/README.md) plus two boards,
-[digital](../pcb/board-digital.md) and [analog](../pcb/board-analog.md) front-end (separate
-tracks, not a dual-footprint module).
+**Board-level schematic designs** (net-by-net + layout constraints, not yet Gerbers) live
+alongside this file: a shared [common-platform spec](platform.md) plus two boards,
+[digital](board-digital.md) and [analog](board-analog.md) front-end (separate
+tracks, not a dual-footprint module). KiCad projects and Gerbers land in [`../../pcb/`](../../pcb/).
 
 ## ⚠ Capacity is measurement-gated — do not treat the number below as decided
 
@@ -29,7 +29,7 @@ mesh active, open-mic, phone A2DP streaming — and record average and peak draw
 pick a cell.
 
 **Estimate, pending that measurement** (see the Kinseda teardown in
-[`../../docs/reference/competitors.md`](../../docs/reference/competitors.md) for why our draw
+[`../../../docs/reference/competitors.md`](../../../docs/reference/competitors.md) for why our draw
 is much higher than a single-SoC BT unit's):
 
 - A commodity **single BT SoC** intercom pulls ~55 mA → 18 h intercom on 1000 mAh.
@@ -56,7 +56,7 @@ Both are 1S; the choice is mechanical, decided by the helmet-mount design:
 
 - **18650 in a holder — the repairability pick.** 3400–3500 mAh (LG MJ1 / Samsung 35E), one
   cell covers the estimate. Tool-free swap with a **commodity** cell (project differentiator,
-  `../README.md:41`). Cost: a fat 18 mm cylinder — bulky, higher snag/impact profile on a
+  `../../README.md:41`). Cost: a fat 18 mm cylinder — bulky, higher snag/impact profile on a
   helmet.
 - **Flat LiPo pouch — the compact pick.** 3–8 mm thin, contours to the shell, lower-profile on
   safety gear. Cost: not a commodity cell (tabbed) → **not** a shop-bought swap. **Mitigation:
@@ -133,9 +133,9 @@ that buck *is* the BEC** in RC terms.
 ## Audio + harness
 
 Carries over from whichever front-end you chose:
-- **Digital-mic (prototype path):** INMP441 + MAX98357A, mic on-module — see [`BOM-devkitc-digital.md`](BOM-devkitc-digital.md).
+- **Digital-mic (prototype path):** INMP441 + MAX98357A, mic on-module — see [`devkitc-digital/bom.md`](../devkitc-digital/bom.md).
 - **Analog-mic (remote boom, COTS-style harness):** ES8388 codec + electret + TRRS — see
-  [`BOM-devkitc-analog.md`](BOM-devkitc-analog.md). Choose **before** PCB layout; they route
+  [`devkitc-analog/bom.md`](../devkitc-analog/bom.md). Choose **before** PCB layout; they route
   differently.
 
 ## Enclosure / environmental (out of electronics scope, tracked here)
@@ -150,7 +150,7 @@ Carries over from whichever front-end you chose:
 A prototype you build for yourself is one thing; **assembled/distributed units fall under FCC
 Part 15 / RED CE** and require testing. A production PCB with a battery also brings **UN 38.3
 transport testing** and lithium-shipping rules into scope. This project publishes designs, not
-certified radios — builders/distributors own compliance. See `../README.md` → Regulatory note.
+certified radios — builders/distributors own compliance. See `../../README.md` → Regulatory note.
 
 ## Open decisions before this BOM freezes
 
@@ -160,6 +160,6 @@ certified radios — builders/distributors own compliance. See `../README.md` �
   enclosure design; see the form-factor note under P1/P2.
 - **Amp on VBAT-direct vs. 5 V boost** — decide by in-helmet SPL test at speed (P8).
 - **Digital vs. analog mic front-end** — picks the audio/harness half of the BOM (above).
-- **RF platform** is still open (`../../CLAUDE.md` → Open decisions); this BOM assumes the
+- **RF platform** is still open (`../../../CLAUDE.md` → Open decisions); this BOM assumes the
   ESP32-S3 default. A platform change re-does C1–C4 and possibly the codec, not the power
   subsystem (P1–P10 are platform-agnostic 1S power).

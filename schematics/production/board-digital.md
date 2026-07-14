@@ -5,11 +5,11 @@ on-board. Simplest track — no codec, no I2C audio, no analog routing. **Mic si
 (I2S can't run down a helmet boom), so the external harness carries **speakers only**.
 
 **Common platform** (compute, power/charge/BEC, RF, USB, stackup) — see
-[`README.md`](README.md). This file is the **audio-section delta + external connector + layout
+[`README.md`](platform.md). This file is the **audio-section delta + external connector + layout
 notes** only. Schematic-level, not Gerbers (see README scope note).
 
-Front-end logic: [`../schematics/wiring-devkitc-digital.md`](../schematics/wiring-devkitc-digital.md) →
-Stage A. Parts: [`../schematics/BOM-devkitc-digital.md`](../schematics/BOM-devkitc-digital.md).
+Front-end logic: [`../schematics/devkitc-digital/wiring.md`](../devkitc-digital/wiring.md) →
+Stage A. Parts: [`../schematics/devkitc-digital/bom.md`](../devkitc-digital/bom.md).
 
 ---
 
@@ -63,7 +63,7 @@ Mic is on-board, so the harness is speaker-only (simpler than the analog board's
 - Production: **two 8 Ω speakers in parallel = 4 Ω** (MAX98357A min load, loudest) driven mono
   — both ears same signal. **Do not** go below 4 Ω. Each speaker sees ~1.6 W of the 3.2 W.
 - A 32 Ω helmet driver pair (= 16 Ω) is too quiet on this amp — revisit the amp if 32 Ω is
-  required (see BOM-devkitc-digital.md speaker note).
+  required (see devkitc-digital/bom.md speaker note).
 
 ## Layout notes (delta over README)
 

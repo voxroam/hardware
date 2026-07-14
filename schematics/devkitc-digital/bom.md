@@ -12,16 +12,16 @@ Build is staged so you can validate the intercom link before adding the consumer
   and priority line. Buy the parts now; assemble after Stage A works.
 
 No battery/charging parts here — both boards run from USB on the bench (per the chosen
-power path). Battery, charge and protection are in the [production BOM](BOM-production.md).
+power path). Battery, charge and protection are in the [production BOM](../production/bom.md).
 
 **Related BOMs** (this is the reference prototype — DevKitC board, digital mic):
-- [`BOM-xiao-digital.md`](BOM-xiao-digital.md) — same digital front-end on the compact **Seeed
+- [`xiao-digital/bom.md`](../xiao-digital/bom.md) — same digital front-end on the compact **Seeed
   XIAO ESP32-S3** instead of the DevKitC. Replaces the S3 only (the WROOM consumer link stays);
   smaller board + onboard LiPo charging, but the pin budget goes full. Board swap, same firmware.
-- [`BOM-devkitc-analog.md`](BOM-devkitc-analog.md) — analog-mic variant (codec + electret) that
+- [`devkitc-analog/bom.md`](../devkitc-analog/bom.md) — analog-mic variant (codec + electret) that
   enables a remoteable, swappable boom-mic harness. Same firmware; changes only the mic
   front-end. Choose digital (this file) vs. analog **before** PCB layout.
-- [`BOM-production.md`](BOM-production.md) — custom-PCB node with bare modules + 1S battery,
+- [`production/bom.md`](../production/bom.md) — custom-PCB node with bare modules + 1S battery,
   charger, protection (PCM) and fuel gauge. Build after the prototype validates the link.
 
 ## Parts (per node)
@@ -48,7 +48,7 @@ than Mouser/DigiKey, which carry the authentic ESP32 boards).
 
 - **Two different ESP32 chips on purpose.** The ESP32-S3 has **no Bluetooth Classic** (BLE
   only), so it cannot be an A2DP/HFP sink. The classic **ESP32-WROOM-32** handles the
-  phone/music link. This split is intentional (see `wiring-devkitc-digital.md`), not redundancy.
+  phone/music link. This split is intentional (see `devkitc-digital/wiring.md`), not redundancy.
 - **Get module boards with headers** (INMP441/MAX98357A come as small breakouts). If they
   ship with loose header strips, solder them, or buy pre-soldered.
 - **MAX98357A powered at 5 V** for full output — the S3 DevKitC exposes a 5 V (VBUS) pin
@@ -57,7 +57,7 @@ than Mouser/DigiKey, which carry the authentic ESP32 boards).
   the bench USB 5 V sags under dense audio, so the firmware limiter is set to a ~−23.5 dBFS
   ceiling (clean to full phone volume on normal content, ~95 % on the loudest). Louder needs a
   **bulk cap on VIN + a stiffer 5 V source**, or **GAIN tied to 3/6 dB** (not floating 9 dB) with
-  more digital level — see the measured-output note in `wiring-devkitc-digital.md`.
+  more digital level — see the measured-output note in `devkitc-digital/wiring.md`.
 - **Speaker: 8 Ω, both ears in parallel.** One 8 Ω speaker per node for bench debugging
   (fewer variables while bringing up the audio path + AEC). Production drives **both ears from
   the single mono MAX98357A** by wiring **two 8 Ω speakers in parallel = 4 Ω** — the amp's
@@ -79,4 +79,4 @@ than Mouser/DigiKey, which carry the authentic ESP32 boards).
   flash/PSRAM headroom for the full mesh + audio + AEC, and the U.FL antenna already supports
   range testing — no board swap ever needed.
 
-See `bom-devkitc-digital.csv` for an import-friendly list and `wiring-devkitc-digital.md` for the pin-by-pin connections.
+See `devkitc-digital/bom.csv` for an import-friendly list and `devkitc-digital/wiring.md` for the pin-by-pin connections.

@@ -5,7 +5,7 @@
 //
 // SCOPE: this is the protoboard/dev-board enclosure, NOT the production
 // PCB-over-cell module (that envelope is size-estimate.md; that BOM is
-// ../schematics/BOM-production.md). Different mechanical concept — do not
+// ../schematics/production/bom.md). Different mechanical concept — do not
 // conflate the two.
 //
 // Units: mm. Renderer: OpenSCAD 2021.01+  (`openscad -o out.stl this.scad`)
