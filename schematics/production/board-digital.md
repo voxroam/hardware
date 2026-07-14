@@ -1,8 +1,9 @@
 # PCB — Digital-mic node board
 
-Production board, **digital audio front-end**: INMP441 I2S mic + MAX98357A I2S amp, both
-on-board. Simplest track — no codec, no I2C audio, no analog routing. **Mic sits on the board**
-(I2S can't run down a helmet boom), so the external harness carries **speakers only**.
+Production board, **digital audio front-end**: INMP441 I2S mic + MAX98357A I2S amp. Simplest
+track — no codec, no I2C audio, no analog routing. **The mic is remote**, on a ≤ 30 cm I2S run
+(~15–20 cm actual: left-cheek module → left mouth corner, off-axis), so the external harness
+carries **mic + speakers** — see [`../harness.md`](../harness.md).
 
 **Common platform** (compute, power/charge/BEC, RF, USB, stackup) — see
 [`README.md`](platform.md). This file is the **audio-section delta + external connector + layout
@@ -17,7 +18,7 @@ Stage A. Parts: [`../schematics/devkitc-digital/bom.md`](../devkitc-digital/bom.
 
 | Ref | Part | Notes |
 |---|---|---|
-| MK1 | **INMP441** I2S MEMS mic | VDD 3V3, L/R → GND (left slot). **On-board**, close to U1 |
+| MK1 | **INMP441** I2S MEMS mic | VDD 3V3, L/R → GND (left slot). **Remote**, on J4 — decouple VDD and strap L/R **at the mic**, not here |
 | A1 | **MAX98357A** I2S class-D amp | VIN = **system node (+VBAT)** direct, not 3V3; GAIN float (9 dB) |
 
 ### Net list (U1 = ESP32-S3, I2S0 full-duplex, master, 16 kHz)
@@ -51,13 +52,21 @@ content, ~95 % on the loudest). Provision a **local bulk cap on A1 `VIN`** (≥2
 first lever before the U7 boost. Sustained SPL is what to check in the helmet, not just peak.
 Firmware knobs: `OMI_SPK_GAIN_Q15` / `OMI_LIM_CEIL` in `mesh-node/main/app_main.c`.
 
-## External connector — speakers only
-
-Mic is on-board, so the harness is speaker-only (simpler than the analog board's).
+## External connectors — mic + speakers
 
 | Ref | Connector | Pinout |
 |---|---|---|
-| J3 | 2-pin JST (or terminals) | SPK+ / SPK− |
+| J3 | **JST-PH 2-pin** (2.0 mm) | SPK+ / SPK− |
+| J4 | **JST-GH 8-pin** (1.25 mm, locking) | BCLK/GND · WS/GND · SD/GND · VDD/GND — 4 twisted pairs to MK1 |
+
+Distinct pitch **and** pole count on J3/J4 (and on the cell, see below) so no two harness
+connectors can mate — [`../harness.md`](../harness.md) → connector distinctness.
+
+- **33 Ω series on BCLK/WS at the board end** of J4. The mic run passes inches from A1's
+  class-D switching output and the 2.4 GHz antenna — that proximity, not the ~20 cm length, is
+  what the twisted pairs and series resistors are for.
+- **Cell connector is JST-VH**, not JST-PH — otherwise it would mate with J3 and a 4.2 V cell
+  could be plugged into the amp output. See [`platform.md`](platform.md) J2.
 
 - Bench: **one 8 Ω** speaker.
 - Production: **two 8 Ω speakers in parallel = 4 Ω** (MAX98357A min load, loudest) driven mono
@@ -67,7 +76,12 @@ Mic is on-board, so the harness is speaker-only (simpler than the analog board's
 
 ## Layout notes (delta over README)
 
-- INMP441 is I2S digital — no analog-shielding burden. Keep its I2S stubs short to U1.
+- INMP441 is I2S digital — **no analog-shielding burden** (this is the whole advantage over the
+  analog board, whose electret run must be shielded). Keep the I2S stubs from U1 to **J4** short,
+  and put the 33 Ω series resistors at the J4 end.
+- **J4 is a digital bus leaving the board next to a switcher and a radio.** Route it away from
+  A1's output and the antenna feed; do not run it parallel to either. The harness continues
+  that rule off-board (cross at 90°, never bundle).
 - A1 is a class-D switcher: keep its output/speaker traces and the switching return away from
   the antennas; a small ferrite/LC on the speaker leads reduces radiated EMI if range testing
   shows amp noise coupling into the 2.4 GHz front-end.
@@ -76,9 +90,10 @@ Mic is on-board, so the harness is speaker-only (simpler than the analog board's
 
 ## Board-unique BOM delta
 
-Add to the common platform: MK1 (INMP441), A1 (MAX98357A), J3 (2-pin). **Remove** any codec /
-I2C-audio / TRRS parts — those are the analog board only. Fuel-gauge I2C (GPIO8/9) is the only
-I2C consumer here.
+Add to the common platform: MK1 (INMP441, **off-board on J4**), A1 (MAX98357A), J3 (JST-PH
+2-pin), **J4 (JST-GH 8-pin)**, 2× 33 Ω series (BCLK/WS). **Remove** any codec / I2C-audio /
+TRRS parts — those are the analog board only. Fuel-gauge I2C (GPIO8/9) is the only I2C
+consumer here.
 
 ## Assembly / bring-up order
 

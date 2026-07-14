@@ -16,6 +16,11 @@ cell; each folder holds the same file set so any two variants diff cleanly.
 `wiring.*` it carries `platform.md` (shared common-platform spec) + `board-digital.md` /
 `board-analog.md` (net-by-net board designs).
 
+**Cross-cutting:** [`harness.md`](harness.md) specifies the wire *between* the connectors —
+cable class, gauge, and connector distinctness — with an invariant core plus per-variant
+deltas. Lengths and EMI routing live in
+[`../enclosure/assembly-cable-map.svg`](../enclosure/assembly-cable-map.svg).
+
 ## The grid
 
 **Axes:** stage/board (how it's built) × audio front-end (how mic/speaker attach).
@@ -39,7 +44,7 @@ Marked here rather than silently absent — per the project's no-silent-default 
 | `xiao-analog/` | **Not specified.** Stub only. Derive from `xiao-digital/` (board/pin map) + `devkitc-analog/` (ES8388 front-end). Blocked on the front-end decision below. |
 | `devkitc-analog/bom.csv`, `xiao-analog/bom.csv` | **Stub.** The analog variants have no ordering CSV; the digital ones do. |
 | `xiao-analog/wiring.svg` | **Absent.** No diagram until the variant is specified. |
-| **Harness wire gauge (AWG)** — all variants | **Unspecified repo-wide.** Connectors are chosen; the wire between them is not. See the open decisions below. |
+| ~~Harness wire gauge (AWG)~~ | **Closed** — see [`harness.md`](harness.md). Gauge is mechanically driven at these lengths/currents; no measurement gated it. |
 
 ## Open decisions that pick a cell
 

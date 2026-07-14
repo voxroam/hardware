@@ -7,7 +7,7 @@ not fabricate from this without that step.
 
 Two boards, one per audio front-end (separate tracks, **not** a dual-footprint module):
 
-- [`board-digital.md`](board-digital.md) — INMP441 + MAX98357A, mic on-board. Simplest.
+- [`board-digital.md`](board-digital.md) — INMP441 + MAX98357A, mic remote on a ≤ 30 cm I2S run (J4). Simplest.
 - [`board-analog.md`](board-analog.md) — ES8388 codec + electret, remote boom harness.
 
 Everything below is **identical on both boards.** The board files detail only their audio
@@ -71,7 +71,7 @@ on-PCB (no standalone module — see production/bom.md decision).
 |---|---|---|
 | J1 | **USB-C receptacle** | VBUS, GND, CC1/CC2 each via **5.1 kΩ** to GND (mandatory sink), D+/D− → **U1 native USB** (S3 flashing) |
 | U4 | **BQ24074** power-path charger | VBUS in; **BAT** ↔ protected cell; **OUT** = system node (powers load while charging); ISET resistor → ~1–1.5 A; TS thermistor or defeat per datasheet |
-| BT1/J2 | **1S cell** + connector | **JST-PH 2.0** (pouch) — footprint also lands 18650-holder pads. Form factor is enclosure-gated |
+| BT1/J2 | **1S cell** + connector | **JST-VH 3.96** (pouch) — footprint also lands 18650-holder pads. Form factor is enclosure-gated. **Not JST-PH**: that is the speaker connector (J3), and a 2-pin PH cell lead would mate with the amp output — 4.2 V into SPK+/−. Pitch is the guard, pole count is not ([`../harness.md`](../harness.md)) |
 | U-PCM | **1S protection (DW01A + FS8205)** | at the **cell terminals**: B+/B− → P+/P− → U4 BAT/GND. 1S ⇒ protection, not balancing |
 | U5 | **3.3 V buck — the BEC** (AP63203, ≥1.5 A) | in ← U4 OUT; out → **3V3 rail** (both ESP32 + fuel gauge + [analog: codec]). Buck, not LDO |
 | U6 | **MAX17048 fuel gauge** | VBAT sense; I2C → U1 (GPIO8/9). Enables low-battery **audio cue**, not silent death |

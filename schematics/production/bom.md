@@ -48,7 +48,7 @@ Do not print a runtime figure on any packaging until it is measured, not modelle
 | # | Item | Key spec | Qty | ~USD | Note |
 |---|---|---|---|---|---|
 | P1 | **1S Li-ion cell** | high-**capacity** (not high-drain). Two form factors — see below | 1 | 4–7 | **capacity per measurement above** |
-| P2 | Cell connector | 18650 spring holder **or** JST-PH 2.0 (pouch) | 1 | 0.5 | holder = tool-free commodity swap; JST = serviceable pouch |
+| P2 | Cell connector | 18650 spring holder **or** **JST-VH 3.96** (pouch) | 1 | 0.5 | holder = tool-free commodity swap; JST = serviceable pouch. **VH, not PH** — PH 2-pin is the speaker connector (J3) and would mate with the amp output (4.2 V into SPK+/−). Distinct *pitch* is the guard; 2-pin-vs-2-pin is not. See [`../harness.md`](../harness.md) |
 
 ### Form factor — repairability vs. compact (enclosure breaks the tie)
 
@@ -133,7 +133,7 @@ that buck *is* the BEC** in RC terms.
 ## Audio + harness
 
 Carries over from whichever front-end you chose:
-- **Digital-mic (prototype path):** INMP441 + MAX98357A, mic on-module — see [`devkitc-digital/bom.md`](../devkitc-digital/bom.md).
+- **Digital-mic (prototype path):** INMP441 + MAX98357A, mic **remote on a ≤ 30 cm I2S run** — see [`devkitc-digital/bom.md`](../devkitc-digital/bom.md) and [`../harness.md`](../harness.md).
 - **Analog-mic (remote boom, COTS-style harness):** ES8388 codec + electret + TRRS — see
   [`devkitc-analog/bom.md`](../devkitc-analog/bom.md). Choose **before** PCB layout; they route
   differently.

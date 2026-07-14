@@ -5,29 +5,46 @@ audio policy — **only the mic front-end and the speaker/mic harness change.**
 
 ## Why this variant exists
 
-The prototype uses an **INMP441 — a digital I2S MEMS mic.** I2S is a short board-level bus
-(BCLK/WS/DATA + power, ~5 conductors, clocked at MHz); it does **not** run reliably down a
-helmet-length boom cable next to a 2.4 GHz FHSS radio. So on the prototype the mic must sit
-**on the module**, and you cannot build the tidy COTS-style harness (thin boom mic + two
-speaker pods on one swappable connector — see the Kinseda teardown in
-[`../../../docs/reference/competitors.md`](../../../docs/reference/competitors.md)).
+> **Corrected 2026-07-14.** This section previously claimed I2S is "clocked at MHz" and cannot
+> run down a boom, so the digital mic "must sit on the module." **Both claims were wrong.** At
+> 16 kHz / 16-bit stereo the BCLK is **512 kHz**, not MHz, and the digital variant now runs a
+> **remote mic at ~15–20 cm** (left-cheek module → left mouth corner) — see
+> [`../harness.md`](../harness.md). The case for this variant is real but **narrower** than
+> what was written here.
 
-Commodity intercoms get that harness because they use an **analog electret** on the boom —
-analog mic-level signal tolerates a long thin cable. This variant does the same: it moves
-mic capture into an **I2S audio codec** (analog mic-bias + PGA + ADC on-chip), so the mic
-and both speakers become analog runs on a single keyed connector — while the S3 still sees
-one I2S stream and the `esp-sr` AEC path is unchanged (AEC operates on the I2S mic + I2S
-reference regardless of whether the mic is digital or analog upstream).
+The prototype uses an **INMP441 — a digital I2S MEMS mic.** I2S is a clocked multi-wire bus
+(BCLK/WS/DATA + power + a GND return per clock ≈ 8 conductors). It runs fine at helmet
+cheek-to-mouth distance with twisted pairs and series termination, but it does not scale: the
+cable is fat, it needs per-clock returns, and every extra centimetre spends margin next to a
+class-D switcher and a 2.4 GHz radio.
 
-**This is a genuine trade, not a strict upgrade.** You add a codec IC + I2C control + analog
-routing to gain a remoteable, swappable boom mic. If you don't need the boom on a long cable,
-the [prototype INMP441 path](../devkitc-digital/bom.md) is simpler. Decide before laying out a PCB.
+An **analog electret** carries a mic-level signal on 2–3 shielded conductors that tolerates a
+long, thin, flexible cable. This variant moves mic capture into an **I2S audio codec** (analog
+mic-bias + PGA + ADC on-chip), so the mic and both speakers become analog runs on a **single
+keyed COTS-style connector** (thin boom mic + two speaker pods — see the Kinseda teardown in
+[`../../../docs/reference/competitors.md`](../../../docs/reference/competitors.md)) — while the
+S3 still sees one I2S stream and the `esp-sr` AEC path is unchanged (AEC operates on the I2S
+mic + I2S reference regardless of whether the mic is digital or analog upstream).
+
+**What this variant actually buys** (now that "digital can't go remote" is off the table):
+
+- **One connector for the whole harness** — mic + both speakers on 4 poles, vs. the digital
+  board's two connectors (J3 speakers + J4 8-pin mic).
+- **A thin, flexible boom cable** — 2–3 shielded conductors vs. 8.
+- **Runs beyond ~30 cm** — matters if the module moves off the cheek, or for the car scope
+  where cable lengths stop being helmet-bounded.
+
+**The cost:** a codec IC + I2C control + analog routing, and the electret run **must be
+shielded** (high-Z analog beside a switcher and a radio) — a burden the digital board simply
+does not have. **This is a genuine trade, not a strict upgrade.** If a ~20 cm cheek-to-mouth
+run and two connectors are acceptable, the [digital path](../devkitc-digital/bom.md) is
+simpler and less RF-risky. Decide before laying out a PCB.
 
 ## What changes vs. the prototype BOM
 
 | Prototype (devkitc-digital/bom.md) | This variant |
 |---|---|
-| INMP441 (I2S digital mic, **on-module only**) | analog electret/MEMS mic **on a boom cable** |
+| INMP441 (I2S digital mic, **remote ≤ 30 cm**, 8-cond twisted, own connector) | analog electret/MEMS mic **on a thin shielded boom cable**, any length |
 | — | **ES8388** I2S codec (mic bias + PGA + ADC **and** DAC) |
 | MAX98357A drives speakers directly from S3 I2S | codec DAC line-out → **PAM8403** class-D → speakers |
 | mic + amp share I2S0 (mic=DIN, amp=DOUT) | S3 ↔ codec over **one I2S + I2C**; codec fans out to analog mic/spk |

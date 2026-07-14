@@ -1,0 +1,134 @@
+# Harness — cable class, gauge, connectors
+
+The **wire between the connectors**. Connectors themselves are specified per board
+([`production/platform.md`](production/platform.md), [`production/board-digital.md`](production/board-digital.md),
+[`production/board-analog.md`](production/board-analog.md)); **lengths, routing and EMI
+separation** are specified in [`../enclosure/assembly-cable-map.svg`](../enclosure/assembly-cable-map.svg)
+and are **authoritative** — this file does not duplicate them, it sizes the wire that runs them.
+
+## Gauge here is a mechanical choice, not an electrical one
+
+At the documented run lengths (≤ 35 cm) and node currents (< 2 A), voltage drop is 1–2 orders
+below anything that matters:
+
+| Line | Worst case | Drop | Verdict |
+|---|---|---|---|
+| Speaker | 24 AWG, 35 cm, 0.9 A | ~0.03 Ω series vs a 4 Ω load ≈ **0.06 dB** | inaudible |
+| Cell | 20 AWG, ~10 cm, 2 A | **~5 mV** | irrelevant |
+
+So gauge is set by **flex-fatigue, crimp fit and EMI practice**, not by current — and one gauge
+per line covers the whole open decision space (24 AWG is right whether the output stage lands on
+ES8388 HP-out at tens of mA or PAM8403 BTL at ~1 A).
+
+**No measurement gates gauge.** The open measurements gate *other* parameters — see
+[What is gated](#what-is-gated) at the bottom. Do not treat the numbers here as placeholders
+waiting on a bench result; they are not.
+
+## Material — every line
+
+**Silicone insulation, high strand count.** No solid core, no PVC. Vehicle vibration + heat +
+repeated helmet flex is a flex-fatigue environment; stranded silicone is the requirement, and
+it applies to every line below without exception.
+
+## Invariant core — all variants
+
+These do not change across any cell of the [variant matrix](README.md).
+
+| Line | Conductors | Cable | Gauge | Connector | Length |
+|---|---|---|---|---|---|
+| **Antenna** | coax | **RG178** | n/a | U.FL → **SMA/RP-SMA bulkhead** | ≤ 20 cm |
+| **Inter-board** (S3 ↔ WROOM: I2S bridge + UART) | 6–8 | twisted | **28–30 AWG** | **JST-GH** locking, per board edge | internal, short |
+| **Prog / debug** | 6 | — | **28 AWG** | 6-pin 0.1″, FTDI-basic pinout | internal, faces the lid |
+
+- **Antenna:** strain-relieve the U.FL end — it is the fragile connector, and the cable map
+  already routes the feed vertically up the rear shell, off the skull.
+- **Inter-board:** interleave **GND between BCLK / WS / DATA**. This is not theory — it is the
+  fix that resolved the Stage-B bridge crosstalk on the bench. Keep the run short.
+- **Prog:** every variant keeps the WROOM consumer link, so every variant has this. Must remain
+  reachable with the case open without prying the board sandwich apart.
+
+## Front-end deltas
+
+### Digital (INMP441 I2S mic + MAX98357A)
+
+| Line | Conductors | Cable | Gauge | Connector | Length |
+|---|---|---|---|---|---|
+| **Mic (I2S, remote)** | 8 | **4 twisted pairs**: BCLK/GND, WS/GND, SD/GND, VDD/GND | **28 AWG** | **JST-GH 8-pin** (1.25 mm, locking) | **~15–20 cm typical**, ≤ 30 cm max |
+| **Speaker** | 2 | twisted pair | **24 AWG** | **JST-PH 2-pin** (2.0 mm) | ~15 cm (L) · ~35 cm (R, crosses) |
+
+**Geometry.** Module on the **left cheek, external clamp**; mic at the **left mouth corner,
+off-axis** (off the breath axis — that is what defeats plosives; the foam windscreen and
+staying out of the chin-vent airflow handle wind, not plosives). Straight-line is ~8–12 cm;
+with the shell gland, strain relief and a service loop, the real run is **~15–20 cm** — about
+half the ≤ 30 cm budget. The ≤ 50 cm "absolute, with care" case does not arise.
+
+Mic run rules (from the cable map — honor all of them):
+
+- **33 Ω series on BCLK/WS** at the module end.
+- **Decouple VDD and strap L/R at the mic**, not at the module.
+- A GND return **per clock** — that is why this is 8 conductors, not 6. L/R strapping at the
+  mic frees a pin; per-clock returns spend them.
+- **SD fails first** — watch for frame glitches when qualifying a cable.
+- 16-bit slots → 512 kHz BCLK.
+
+> **Why the mitigations survive the short run.** At ~15–20 cm, length is *not* the
+> signal-integrity risk — 512 kHz over 20 cm has enormous margin. The pairs and series
+> resistors are there because the run passes within inches of a **class-D switcher and a
+> 2.4 GHz antenna**. They are justified by EMI proximity, not by distance, so do not drop them
+> on the grounds that "the cable is short." The cable map's rule stands: never bundle mic I2S
+> with speaker or antenna — cross at 90°.
+
+### Analog (ES8388 codec + electret boom)
+
+| Line | Conductors | Cable | Gauge | Connector | Length |
+|---|---|---|---|---|---|
+| **Mic (electret, remote)** | 2–3 **+ shield** | **shielded** — mandatory | 28 AWG | on the harness connector below | boom length |
+| **Speaker** | 2 | twisted pair | **24 AWG** | on the harness connector below | ~15 cm (L) · ~35 cm (R) |
+| **Harness (mic + speakers, one connector)** | 4 or 6 pole | — | — | **4-pole TRRS** (output A/B) · **6-pole** (output C) | — |
+
+- **Shielding is a cable-class requirement, not a gauge one.** The electret is a high-impedance
+  analog source next to a class-D switcher and a 2.4 GHz radio. Ground the shield at the
+  **board end only** — both ends makes a ground loop.
+- **Connector poles are output-stage-gated:** A/B (ES8388 HP-out / single-ended amp) keep the
+  4-pole TRRS; C (PAM8403 BTL) has no shared ground and needs 6. Undecided — see
+  [What is gated](#what-is-gated).
+
+## Stage deltas
+
+| Stage | Cell line |
+|---|---|
+| **devkitc** | **None.** Runs on USB bench power — there is no cell, so no cell lead and no gauge. |
+| **xiao** | **Not ours.** The board charges its own cell at its onboard BAT pads. |
+| **production** | 2 cond · **20 AWG** · **JST-VH 2-pin** (3.96 mm) · ~10 cm internal. ~1.5–2 A peak as the cell sags. |
+
+## Connector distinctness — cross-plug prevention
+
+Every external connector differs in **both pitch and pin count**, so none can mate with another:
+
+| Line | Connector | Pitch | Poles |
+|---|---|---|---|
+| Cell (production) | JST-VH | 3.96 mm | 2 |
+| Speaker | JST-PH | 2.0 mm | 2 |
+| Mic (digital) | JST-GH | 1.25 mm | 8 |
+| Antenna | SMA / RP-SMA | screw | — |
+| Charge | USB-C | — | — |
+
+> **This is a change from the current board design.** [`production/platform.md`](production/platform.md)
+> J2 specifies **JST-PH 2.0** for the cell and [`production/board-digital.md`](production/board-digital.md)
+> J3 specifies a **2-pin JST** for the speaker — the same connector. They are mate-compatible:
+> a 4.2 V cell can be plugged into the amp output, or the speaker across the cell terminals.
+> The cell moves to **JST-VH** to make that physically impossible. Pin count alone is not a
+> guard when both are 2-pin.
+
+## What is gated
+
+Recorded explicitly rather than left as silent absence.
+
+| Parameter | Gated on | Where |
+|---|---|---|
+| Cell **capacity** (not gauge) | node average draw — current shunt on a live 2-node link | [`production/bom.md`](production/bom.md) |
+| Output **stage** + harness **connector poles** (not gauge) | in-helmet SPL test at road speed | [`production/board-analog.md`](production/board-analog.md) A3 |
+| **Nothing about gauge** | — | see the top of this file |
+
+If the draw measurement returns a peak far above ~2 A, revisit the cell line only — it is the
+one row where a surprise would move a number.
