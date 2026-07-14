@@ -45,9 +45,12 @@ Prototype node: **ESP32-S3 dev boards + INMP441/MAX98357A modules on protoboard,
 power.** See [`schematics/devkitc-digital/bom.md`](schematics/devkitc-digital/bom.md) to order and
 [`schematics/devkitc-digital/wiring.md`](schematics/devkitc-digital/wiring.md) to assemble. One node per helmet; build ≥ 2
 to test a link. A custom PCB with battery/charge/protection comes after the protoboard design
-is validated — see [`schematics/production/bom.md`](schematics/production/bom.md). For the
-COTS-style remote boom-mic harness, see the analog-mic variant
-[`schematics/devkitc-analog/bom.md`](schematics/devkitc-analog/bom.md). For a compact board
+is validated — see [`schematics/production/bom.md`](schematics/production/bom.md). The
+**digital mic front-end is the default pick** (validated, EMI-immune, and its cable-length
+limit does not bite at the ~15–20 cm cheek-to-mouth run); the analog-mic variant
+[`schematics/devkitc-analog/bom.md`](schematics/devkitc-analog/bom.md) is the documented
+fallback, flipped only if the omni MEMS loses to wind at road speed — see
+[`schematics/README.md`](schematics/README.md) → column decision. For a compact board
 (Seeed XIAO ESP32-S3, onboard LiPo charging) with the same digital front-end, see
 [`schematics/xiao-digital/bom.md`](schematics/xiao-digital/bom.md) — it replaces the S3 only; the
 WROOM consumer link still applies.

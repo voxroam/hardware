@@ -3,6 +3,13 @@
 Alternate to the [prototype BOM](../devkitc-digital/bom.md). Same ESP32-S3 track, same mesh, same firmware
 audio policy — **only the mic front-end and the speaker/mic harness change.**
 
+> **Status: fallback, not the default (2026-07-14).** The digital column is the pick — it is
+> validated, EMI-immune, and its cable-length weakness does not bite at the ~15–20 cm
+> cheek-to-mouth run. This track stays specified because **one test can flip it**: whether the
+> omni MEMS survives wind at road speed, where a noise-cancelling electret would win. See
+> [`../README.md`](../README.md) → column decision. Do not build this on preference; build it if
+> that test fails and a directional capsule does not rescue the digital path.
+
 ## Why this variant exists
 
 > **Corrected 2026-07-14.** This section previously claimed I2S is "clocked at MHz" and cannot
