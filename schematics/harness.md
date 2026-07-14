@@ -131,9 +131,10 @@ Every external connector differs in **both pitch and pin count**, so none can ma
 > **Why the cell is VH — do not "simplify" it back to PH.** The design originally specified
 > **JST-PH 2.0** for the cell (`platform.md` J2) *and* a 2-pin JST for the speaker
 > (`board-digital.md` J3) — the same connector. They were mate-compatible: a 4.2 V cell could be
-> plugged into the amp output, or the speaker across the cell terminals. Corrected 2026-07-14;
-> both board docs now specify VH. **Distinct pitch is the guard — pole count is not**, because
-> cell and speaker are both 2-pin and always will be.
+> plugged into the amp output, or the speaker across the cell terminals. Corrected 2026-07-14:
+> **the cell (J2) moved to VH; the speaker (J3) stays PH and must** — moving *both* to VH would
+> just recreate the mis-mate at a new pitch. **Distinct pitch is the guard — pole count is not**,
+> because cell and speaker are both 2-pin and always will be.
 
 ## What is gated
 

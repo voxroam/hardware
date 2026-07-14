@@ -60,7 +60,7 @@ Both are 1S; the choice is mechanical, decided by the helmet-mount design:
   helmet.
 - **Flat LiPo pouch — the compact pick.** 3–8 mm thin, contours to the shell, lower-profile on
   safety gear. Cost: not a commodity cell (tabbed) → **not** a shop-bought swap. **Mitigation:
-  pouch on a JST-PH in a screwed, accessible battery compartment** — keeps it *field-
+  pouch on a JST-VH in a screwed, accessible battery compartment** — keeps it *field-
   replaceable*, just not with a standard cell. Smaller cylindricals (18350/14500/16340) are a
   **trap** — they halve capacity and force paralleling, erasing the size gain; don't use them.
 
@@ -159,7 +159,9 @@ certified radios — builders/distributors own compliance. See `../../README.md`
   (pouch on a JST in a serviceable compartment = field-replaceable middle path). Ties to the
   enclosure design; see the form-factor note under P1/P2.
 - **Amp on VBAT-direct vs. 5 V boost** — decide by in-helmet SPL test at speed (P8).
-- **Digital vs. analog mic front-end** — picks the audio/harness half of the BOM (above).
-- **RF platform** is still open (`../../../CLAUDE.md` → Open decisions); this BOM assumes the
-  ESP32-S3 default. A platform change re-does C1–C4 and possibly the codec, not the power
-  subsystem (P1–P10 are platform-agnostic 1S power).
+- ~~Digital vs. analog mic front-end~~ — **decided 2026-07-14: digital is the default**, analog
+  is the fallback; flips only if the omni MEMS loses to wind at road speed. Picks the
+  audio/harness half of this BOM. See [`../README.md`](../README.md) → column decision.
+- **RF platform** is still open (see [`../../README.md`](../../README.md) → Status; trade study
+  in the firmware repo README); this BOM assumes the ESP32-S3 default. A platform change re-does
+  C1–C4 and possibly the codec, not the power subsystem (P1–P10 are platform-agnostic 1S power).

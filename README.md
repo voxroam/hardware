@@ -1,10 +1,13 @@
-# Open Mesh Intercom — Hardware
+# Voxroam — Hardware
 
-Schematics, PCB, and 3D-printable helmet mounts for the [Open Mesh
-Intercom](../firmware/README.md) — an open-source 2–8 node self-healing voice mesh
-intercom.
+Schematics, PCB, and 3D-printable helmet mounts for
+[Voxroam](https://github.com/voxroam/firmware) — an open-source 2–8 node
+self-healing voice mesh intercom.
 
-Full system spec and protocol: see the **firmware** repo README.
+Full system spec and protocol: see the
+[firmware repo README](https://github.com/voxroam/firmware#readme). (Absolute URL on purpose —
+this is a separate repository, so a relative `../firmware/…` link resolves only in a local
+side-by-side checkout and 404s on GitHub.)
 
 ## Status
 

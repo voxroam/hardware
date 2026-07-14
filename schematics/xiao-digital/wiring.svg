@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" font-family="Helvetica, Arial, sans-serif" font-size="13">
   <rect x="0" y="0" width="1120" height="800" fill="#ffffff"/>
-  <text x="560" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Open Mesh Intercom — XIAO ESP32-S3 Node Wiring (digital mic)</text>
+  <text x="560" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Voxroam — XIAO ESP32-S3 Node Wiring (digital mic)</text>
   <text x="560" y="56" text-anchor="middle" font-size="12" fill="#5b6b7b">Compact boards, USB bench power.  Blue = Stage A (intercom core)   ·   Orange = Stage B (consumer link: QT Py ESP32 Pico)   ·   signals right, power left, one line per signal</text>
 
   <!-- XIAO ESP32-S3 -->

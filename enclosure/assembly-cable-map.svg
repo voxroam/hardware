@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1078" viewBox="0 0 1060 1078" font-family="Helvetica, Arial, sans-serif">
   <!--
-    Open Mesh Intercom — full-face helmet assembly / cable map
+    Voxroam — full-face helmet assembly / cable map
     SPDX-License-Identifier: CC-BY-SA-4.0
-    Copyright (c) 2026 Open Mesh Intercom contributors — github.com/voxroam
+    Copyright (c) 2026 Voxroam contributors — github.com/voxroam
     Estimates, not verified spec: cable lengths are ceilings; TPU/LiPo lifetimes are literature estimates.
   -->
   <rect x="0" y="0" width="1060" height="1078" fill="#fafafa"/>
@@ -173,5 +173,5 @@
   </g>
 
   <!-- attribution footer -->
-  <text x="24" y="1064" font-size="11" fill="#9aa0a6">Open Mesh Intercom · github.com/voxroam · CC-BY-SA-4.0</text>
+  <text x="24" y="1064" font-size="11" fill="#9aa0a6">Voxroam · github.com/voxroam · CC-BY-SA-4.0</text>
 </svg>

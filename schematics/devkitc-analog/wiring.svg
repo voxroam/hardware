@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 850" font-family="Helvetica, Arial, sans-serif" font-size="13">
   <rect x="0" y="0" width="1180" height="850" fill="#ffffff"/>
-  <text x="590" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Open Mesh Intercom — DevKitC Node Wiring (analog mic, ES8388 codec)</text>
+  <text x="590" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Voxroam — DevKitC Node Wiring (analog mic, ES8388 codec)</text>
   <text x="590" y="56" text-anchor="middle" font-size="12" fill="#5b6b7b">Only Stage A changes vs. the digital build: mic + speakers are analog, via the ES8388 codec.  Blue = Stage A   ·   Orange = Stage B (consumer link)   ·   Brown = power</text>
 
   <!-- ===== Analog I/O devices (far left) ===== -->
