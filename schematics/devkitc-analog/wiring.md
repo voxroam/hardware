@@ -59,37 +59,24 @@ The S3 is I2S **master** and provides **MCLK** (ES8388 needs it — 256 × fs). 
 Enable MICBIAS, select LINPUT1, set PGA gain in the ES8388 register init. Capture the **left**
 channel in firmware.
 
-### Analog output: the connector decision (read before choosing a speaker amp)
+### Analog output: speaker net
 
-**The crux:** a single **4-pole TRRS** (the tidy COTS harness) shares one **ground return**
-across L, R and mic — like a phone headset (Tip = L, Ring1 = R, Ring2 = mic, Sleeve = GND).
-That only works with a **ground-referenced (single-ended)** speaker output. A **BTL** class-D
-amp (e.g. PAM8403) drives each speaker between **two** anti-phase pins with **no shared
-ground** → 4 speaker wires, incompatible with a shared-sleeve TRRS.
+**The output stage is SPL-gated and is not chosen here.** Options A/B/C, their speaker
+impedances and the trade between them live in one place:
+[`../production/board-analog.md`](../production/board-analog.md) → Output stage A2. Cable class,
+connector part and pole count live in [`../harness.md`](../harness.md). This file is the net —
+it stays connector-agnostic.
 
-So you pick the harness by picking the output stage:
+The one net-level fact that the choice determines:
 
-| Option | Output stage | Speakers | Connector | Trade |
-|---|---|---|---|---|
-| **A — TRRS, simplest** | ES8388 **LOUT1/ROUT1** headphone driver, direct | **16–32 Ω** helmet drivers | **4-pole TRRS** ✔ | ground-referenced, shares GND; **lowest SPL** — verify loud enough in-helmet at speed |
-| **B — TRRS, louder** | ES8388 **LOUT2/ROUT2** line-out → **single-ended** headphone amp (TPA6132A2 / PAM8908) | 16–32 Ω | **4-pole TRRS** ✔ | still shares GND; more SPL than A; one more IC |
-| **C — loudest, not TRRS** | line-out → **BTL** class-D (PAM8403) | 4–8 Ω | **6-pole** (4 spk + mic + GND) ✗ TRRS | most SPL; **loses the neat 3.5 mm harness** |
-
-Options A/B keep the COTS-style TRRS; C is louder but a bigger non-standard connector. **This
-is decided by an in-helmet SPL test at road speed, not by default** — the same open item as the
-production amp/boost question in `production/bom.md` (P8).
-
-### TRRS pinout (Options A/B)
-
-| Contact | Signal |
+| Output stage | Speaker net leaving the codec |
 |---|---|
-| Tip | Left speaker + |
-| Ring 1 | Right speaker + |
-| Ring 2 | Mic signal |
-| Sleeve | Shared GND (speaker return + mic return) |
+| **A** (ES8388 LOUT1/ROUT1 direct) · **B** (LOUT2/ROUT2 → single-ended amp) | L +, R +, and a **shared ground return** also used by the mic |
+| **C** (LOUT2/ROUT2 → **BTL** class-D) | **L± and R± — four wires, no shared ground**, and no ground for the mic to share |
 
-Mic and speakers **must not** be on independent grounds here — the shared sleeve is the whole
-reason a 4-pole plug suffices.
+**A/B and C are different nets, not different plugs.** Under C the mic return cannot ride on a
+speaker ground, so a shared-GND harness is electrically wrong — not merely re-terminated. Wire
+the harness only once the stage is decided.
 
 ### PTT, LED, bench power
 
@@ -151,7 +138,8 @@ Only the Stage A audio front-end differs from the digital build; Stage B (WROOM)
 ## Open items
 
 - **Output stage A vs. B vs. C** — decided by in-helmet SPL test (mirrors `production/bom.md`
-  P8). Picks the connector (TRRS vs. 6-pole) and speaker impedance.
+  P8). Sets the speaker net (shared-GND vs. BTL), and through it the connector and speaker
+  impedance. Table: [`../production/board-analog.md`](../production/board-analog.md) → A2.
 - **Mic bias + PGA gain** — set per the chosen electret capsule; measured, not defaulted.
 - **RF/analog layout** — keep the analog mic/bias runs and the harness away from the antenna
   and radio; shield the boom cable. This is the main new layout risk the digital-mic path

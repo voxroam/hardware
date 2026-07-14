@@ -24,8 +24,10 @@ which cells are still gaps, is in [`schematics/README.md`](schematics/README.md)
 ```
 schematics/   # BOMs, wiring tables, connection diagrams — one folder per variant
   README.md          # permutation matrix (stage x front-end) + gaps
-  # Prototype variants named <board>-<mic-front-end>; each folder holds the same files:
+  # Prototype variants named <board>-<mic-front-end>; the intended file set per folder is:
   #   bom.md . bom.csv . wiring.md . wiring.svg
+  # Not every folder is complete — recorded gaps (stub CSVs, missing wiring.svg) are
+  # listed in schematics/README.md → Known gaps.
   devkitc-digital/   # reference: ESP32-S3-DevKitC (WROOM-1U) + INMP441 digital mic
   devkitc-analog/    # DevKitC + ES8388 codec + electret boom mic
   xiao-digital/      # compact Seeed XIAO ESP32-S3 + INMP441 digital mic
@@ -56,7 +58,8 @@ fallback, flipped only if the omni MEMS loses to wind at road speed — see
 [`schematics/README.md`](schematics/README.md) → column decision. For a compact board
 (Seeed XIAO ESP32-S3, onboard LiPo charging) with the same digital front-end, see
 [`schematics/xiao-digital/bom.md`](schematics/xiao-digital/bom.md) — it replaces the S3 only; the
-WROOM consumer link still applies.
+classic-ESP32 consumer link still applies (a **QT Py ESP32 Pico** on this row, not the WROOM
+DevKit).
 
 ## Prototype building blocks (ESP32-S3 track)
 

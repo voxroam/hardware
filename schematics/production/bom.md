@@ -28,11 +28,18 @@ cell_capacity_mAh = measured_avg_draw_mA × target_runtime_hours
 mesh active, open-mic, phone A2DP streaming — and record average and peak draw. Only then
 pick a cell.
 
-**Estimate, pending that measurement** (see the Kinseda teardown in
-[`../../../docs/reference/competitors.md`](../../../docs/reference/competitors.md) for why our draw
-is much higher than a single-SoC BT unit's):
+**Estimate, pending that measurement.** The architectural reason our draw is much higher than a
+single-SoC BT unit's: that unit runs **one** radio duty-cycled by a BT link; this design runs
+**two** radios, one of them (ESP-NOW) continuously.
 
-- A commodity **single BT SoC** intercom pulls ~55 mA → 18 h intercom on 1000 mAh.
+- **Provenance of the comparison figure — read before relying on it.** The ~55 mA below is an
+  **unpublished internal bench measurement of one commodity single-BT-SoC intercom (Kinseda)**,
+  taken during a teardown. It is **not** a vendor spec, not independently reproduced, and the
+  supporting notes are not part of this repository — so it is **not citable or verifiable by a
+  reader here.** Treat it as a rough order-of-magnitude input to an estimate that is itself
+  measurement-gated, not as evidence.
+- A commodity **single BT SoC** intercom drew **~55 mA** (measurement above) → 18 h intercom on
+  1000 mAh.
 - **This design is two SoCs** (S3 running ESP-NOW continuously + WROOM for A2DP) →
   estimated **~250–400 mA** average. That is the price of a real open mesh vs. a BT group.
 - To reach a comparable multi-hour ride at ~300 mA: **~2500–3500 mAh** (one high-capacity
@@ -55,8 +62,8 @@ Do not print a runtime figure on any packaging until it is measured, not modelle
 Both are 1S; the choice is mechanical, decided by the helmet-mount design:
 
 - **18650 in a holder — the repairability pick.** 3400–3500 mAh (LG MJ1 / Samsung 35E), one
-  cell covers the estimate. Tool-free swap with a **commodity** cell (project differentiator,
-  `../../README.md:41`). Cost: a fat 18 mm cylinder — bulky, higher snag/impact profile on a
+  cell covers the estimate. Tool-free swap with a **commodity** cell (project differentiator —
+  see [`../../README.md`](../../README.md) → Prototype building blocks). Cost: a fat 18 mm cylinder — bulky, higher snag/impact profile on a
   helmet.
 - **Flat LiPo pouch — the compact pick.** 3–8 mm thin, contours to the shell, lower-profile on
   safety gear. Cost: not a commodity cell (tabbed) → **not** a shop-bought swap. **Mitigation:
@@ -87,7 +94,12 @@ P4 (charger). Notes:
 
 - **No USB-PD needed.** A 1S cell tops at 4.2 V, so a plain **5 V** USB-C charger is more than
   enough. Do not design for PD voltage negotiation — the charge current is set by the charger
-  IC (~1–1.5 A → 0.25–0.4 C on a 4000 mAh cell, ~3–5 h), *not* by the phone charger.
+  IC (~1–1.5 A), *not* by the phone charger. **The resulting C-rate and charge time cannot be
+  stated yet:** they divide by a capacity that is this file's headline open gate. The worked
+  example sometimes quoted — 0.25–0.4 C, ~3–5 h — assumes the 4000 mAh `JS 805080` pouch, which
+  is flagged below as an **unverified example of the form factor, not an endorsed part**, and
+  whose label capacity is explicitly not to be trusted before a discharge test. Set ISET once
+  the cell is chosen and its real capacity measured.
 - **CC resistors are mandatory** — 2 × 5.1 kΩ (P9). A USB-C receptacle without them is not a
   compliant sink and many chargers will supply nothing.
 
@@ -133,17 +145,18 @@ that buck *is* the BEC** in RC terms.
 ## Audio + harness
 
 Carries over from whichever front-end you chose:
-- **Digital-mic (prototype path):** INMP441 + MAX98357A, mic **remote on a ≤ 30 cm I2S run** — see [`devkitc-digital/bom.md`](../devkitc-digital/bom.md) and [`../harness.md`](../harness.md).
-- **Analog-mic (remote boom, COTS-style harness):** ES8388 codec + electret + TRRS — see
-  [`devkitc-analog/bom.md`](../devkitc-analog/bom.md). Choose **before** PCB layout; they route
-  differently.
+- **Digital-mic (the default front-end):** INMP441 + MAX98357A, mic **remote — ~15–20 cm typical, ≤ 30 cm max** — see [`devkitc-digital/bom.md`](../devkitc-digital/bom.md) and [`../harness.md`](../harness.md).
+- **Analog-mic (remote boom, COTS-style harness) — the fallback, not a live choice:** ES8388
+  codec + electret + TRRS — see [`devkitc-analog/bom.md`](../devkitc-analog/bom.md). The column
+  is **decided (digital)**; this half of the BOM only changes if the wind test flips it. See
+  Open decisions below.
 
 ## Enclosure / environmental (out of electronics scope, tracked here)
 
 - **IP rating is a mechanical claim, not a BOM line.** COTS units claim IPX6; achieving it
   needs gaskets, a sealed/gasketed harness connector, and conformal coat on the PCB. Do **not**
   assert an IP rating we have not wet-tested — same honesty rule as range/runtime.
-- Helmet clamp mount + speaker pockets: see `../enclosure/`.
+- Helmet clamp mount + speaker pockets: see [`../../enclosure/`](../../enclosure/).
 
 ## Regulatory (unchanged, restated because production = distributable hardware)
 

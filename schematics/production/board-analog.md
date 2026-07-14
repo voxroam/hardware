@@ -1,17 +1,18 @@
 # PCB — Analog-mic node board
 
 Production board, **analog audio front-end**: ES8388 codec + analog electret on a boom +
-speakers on one swappable harness connector (COTS-style). Enables the remote/swappable mic the
-digital board can't; costs a codec IC, an I2C-controlled analog section, and real analog-layout
-discipline near the radios.
+speakers on one swappable harness connector (COTS-style). Buys **one connector instead of two**
+(mic + both speakers share it), a **thin shielded 2–3-conductor** boom cable instead of the
+digital board's 8, and runs **beyond ~30 cm**; costs a codec IC, an I2C-controlled analog
+section, and real analog-layout discipline near the radios.
 
 **Common platform** (compute, power/charge/BEC, RF, USB, stackup) — see
-[`README.md`](platform.md). This file is the **audio-section delta + external connector + layout
-notes** only. Schematic-level, not Gerbers (see README scope note).
+[`platform.md`](platform.md). This file is the **audio-section delta + external connector + layout
+notes** only. Schematic-level, not Gerbers (see the `platform.md` scope note).
 
 Front-end logic + register/init detail:
-[`../schematics/devkitc-analog/wiring.md`](../devkitc-analog/wiring.md). Parts:
-[`../schematics/devkitc-analog/bom.md`](../devkitc-analog/bom.md).
+[`devkitc-analog/wiring.md`](../devkitc-analog/wiring.md). Parts:
+[`devkitc-analog/bom.md`](../devkitc-analog/bom.md).
 
 ---
 
@@ -20,7 +21,7 @@ Front-end logic + register/init detail:
 | Ref | Part | Notes |
 |---|---|---|
 | U8 | **ES8388** codec | I2S + I2C, mic bias/PGA/ADC + DAC. CE → GND (I2C addr **0x10**) |
-| MK1 | **Electret mic** (analog) | on the **boom**, via the external connector — not on-board |
+| MK1 | **Electret mic** (analog) | on the **boom**, via the external connector |
 | A2 | **Output stage** (SPL-gated) | A: none (U8 HP-out) · B: SE HP amp (TPA6132A2) · C: BTL PAM8403 |
 
 ### Net list — digital (U1 = ESP32-S3 I2S0 master + I2C)
@@ -36,7 +37,7 @@ Front-end logic + register/init detail:
 | I2C_SDA | GPIO8 | CDATA |
 | AMP_EN | GPIO11 | → A2 shutdown/mute |
 
-I2C is **shared with the fuel gauge** (README) — one bus, 4.7 kΩ pull-ups, distinct addresses.
+I2C is **shared with the fuel gauge** ([`platform.md`](platform.md)) — one bus, 4.7 kΩ pull-ups, distinct addresses.
 `I2C_SDA/SCL` also reach U6. AEC reference is the software playback buffer — **no loopback**.
 
 ### Net list — analog (U8 front + back end)
@@ -48,16 +49,25 @@ I2C is **shared with the fuel gauge** (README) — one bus, 4.7 kΩ pull-ups, di
 | L_OUT / R_OUT | LOUT1/ROUT1 (opt A) **or** LOUT2/ROUT2 (opt B/C) | → A2 → harness |
 | power | AVDD/DVDD/PVDD/HPVDD | +3V3, per-rail 0.1 µF + 10 µF; AGND/DGND star |
 
-### Output stage A2 — picks the connector (SPL-gated, see BOM-devkitc-analog)
+### Output stage A2 — picks the speaker net (SPL-gated)
 
-| Option | Stage | Speakers | Connector | Note |
+**This is the one copy of the A/B/C table.** Parts list: [`../devkitc-analog/bom.md`](../devkitc-analog/bom.md)
+A3. Connector part/poles are owned by [`../harness.md`](../harness.md).
+
+| Option | Stage | Speakers | Speaker net | Note |
 |---|---|---|---|---|
-| **A** | U8 HP-out direct | 16–32 Ω | 4-pole TRRS | ground-referenced, quietest |
-| **B** | line → SE HP amp (TPA6132A2) | 16–32 Ω | 4-pole TRRS | louder, shares GND, +1 IC |
-| **C** | line → BTL PAM8403 | 4–8 Ω | **6-pole** | loudest, **no shared GND → not TRRS** |
+| **A** | U8 HP-out direct | 16–32 Ω | 2 wires + **shared GND** return | ground-referenced, quietest |
+| **B** | line → SE HP amp (TPA6132A2) | 16–32 Ω | 2 wires + **shared GND** return | louder, shares GND, +1 IC |
+| **C** | line → BTL PAM8403 | 4–8 Ω | **4 wires — SPK L± and R±, no shared GND** | loudest |
 
-Decide by in-helmet SPL test at road speed (same gate as digital board's boost). Options A/B
-keep the tidy TRRS; C needs a 6-pole connector.
+**A→B is an amp swap; A/B→C changes the net, not just the connector.** A BTL stage drives each
+speaker between two anti-phase pins, so L and R each need their **own dedicated pair** and there is
+no ground to share with the mic return. Anything downstream that assumes a common speaker
+ground — the harness, the sleeve-grounded TRRS, a shared-GND wiring diagram — is invalid under C
+and must be rebuilt, not re-terminated. **Never plug a BTL stage into a shared-GND harness:** the
+sleeve shorts one output pin of each channel to the mic return.
+
+Decide by in-helmet SPL test at road speed (same gate as the digital board's boost).
 
 ## External connector — mic + speakers on one harness
 
@@ -69,7 +79,7 @@ keep the tidy TRRS; C needs a 6-pole connector.
 The shared sleeve ground is the whole reason 4 poles suffice — mic and speakers **must not** be
 on independent grounds in options A/B.
 
-## Layout notes (delta over README) — the analog risk
+## Layout notes (delta over `platform.md`) — the analog risk
 
 This board's real difference from the digital track is **analog integrity next to two radios**:
 

@@ -16,11 +16,16 @@ power path). Battery, charge and protection are in the [production BOM](../produ
 
 **Related BOMs** (this is the reference prototype — DevKitC board, digital mic):
 - [`xiao-digital/bom.md`](../xiao-digital/bom.md) — same digital front-end on the compact **Seeed
-  XIAO ESP32-S3** instead of the DevKitC. Replaces the S3 only (the WROOM consumer link stays);
-  smaller board + onboard LiPo charging, but the pin budget goes full. Board swap, same firmware.
-- [`devkitc-analog/bom.md`](../devkitc-analog/bom.md) — analog-mic variant (codec + electret) that
-  enables a remoteable, swappable boom-mic harness. Same firmware; changes only the mic
-  front-end. Choose digital (this file) vs. analog **before** PCB layout.
+  XIAO ESP32-S3** instead of the DevKitC. Replaces the S3 only (the classic-ESP32 consumer link
+  still applies — a **QT Py ESP32 Pico** on that row, not the WROOM DevKit); smaller board +
+  onboard LiPo charging, but the pin budget goes full. Board swap, same firmware.
+- [`devkitc-analog/bom.md`](../devkitc-analog/bom.md) — analog-mic variant (codec + electret).
+  Same firmware; changes only the mic front-end. It does **not** uniquely enable a remote mic —
+  the INMP441 here is remote too, on a ≤ 30 cm I2S run. What analog buys is one harness connector
+  instead of two, a thin shielded 2–3-conductor boom cable instead of 8, and runs beyond ~30 cm.
+  **The column is decided: digital (this file) is the default**; analog is the documented
+  fallback, built only if the omni MEMS loses to wind at road speed — see
+  [`../README.md`](../README.md) → column decision.
 - [`production/bom.md`](../production/bom.md) — custom-PCB node with bare modules + 1S battery,
   charger, protection (PCM) and fuel gauge. Build after the prototype validates the link.
 

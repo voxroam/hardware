@@ -76,7 +76,9 @@ Shared bit clock and word-select drive both the mic (data in) and the amp (data 
 > defaulted.
 >
 > **Long-press → provisioning.** A deliberate long-press enters the SoftAP captive-portal
-> config mode used to set the binding phrase (see `firmware/security.md` → Provisioning).
+> config mode used to set the binding phrase (see
+> [`security.md`](https://github.com/voxroam/firmware/blob/main/security.md) → Provisioning, in
+> the separate firmware repo).
 > This is **manual-only** (no auto-timeout into config), takes the node off the voice mesh
 > while active, and must show a **distinct LED state** (AP/config ≠ searching ≠ joined). The
 > long-press gesture is clearly separated from any short-press/hold talk-gate use so it

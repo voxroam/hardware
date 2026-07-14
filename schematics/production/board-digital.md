@@ -6,11 +6,11 @@ track — no codec, no I2C audio, no analog routing. **The mic is remote**, on a
 carries **mic + speakers** — see [`../harness.md`](../harness.md).
 
 **Common platform** (compute, power/charge/BEC, RF, USB, stackup) — see
-[`README.md`](platform.md). This file is the **audio-section delta + external connector + layout
-notes** only. Schematic-level, not Gerbers (see README scope note).
+[`platform.md`](platform.md). This file is the **audio-section delta + external connector + layout
+notes** only. Schematic-level, not Gerbers (see the `platform.md` scope note).
 
-Front-end logic: [`../schematics/devkitc-digital/wiring.md`](../devkitc-digital/wiring.md) →
-Stage A. Parts: [`../schematics/devkitc-digital/bom.md`](../devkitc-digital/bom.md).
+Front-end logic: [`devkitc-digital/wiring.md`](../devkitc-digital/wiring.md) →
+Stage A. Parts: [`devkitc-digital/bom.md`](../devkitc-digital/bom.md).
 
 ---
 
@@ -41,7 +41,7 @@ loopback wire**.
 ### Amp power / boost
 
 A1 `VIN` = system node (+VBAT, 2.5–5.5 V). If the in-helmet SPL test fails, populate **U7
-(TPS61023 5 V boost)** from the README and feed A1 `VIN` from +5V instead. Footprint present,
+(TPS61023 5 V boost)** from [`platform.md`](platform.md) and feed A1 `VIN` from +5V instead. Footprint present,
 DNP by default.
 
 **Measured (bench, 2026-07-14 — 2× 8 Ω = 4 Ω, GAIN float, VIN = 5 V over USB):** clean output was
@@ -72,11 +72,16 @@ not restate them here, or the two will drift.
 
 - Bench: **one 8 Ω** speaker.
 - Production: **two 8 Ω speakers in parallel = 4 Ω** (MAX98357A min load, loudest) driven mono
-  — both ears same signal. **Do not** go below 4 Ω. Each speaker sees ~1.6 W of the 3.2 W.
+  — both ears same signal. **Do not** go below 4 Ω. The 3.2 W figure is the datasheet number
+  **at VIN = 5 V**; this board runs A1 on **VBAT-direct (3.0–4.2 V)**, so available power is
+  lower and falls as the cell sags — and the bench note above shows clean output is capped by
+  **sustained supply current** below even the 5 V figure. Do not size the speakers from a
+  per-driver power split; **in-helmet SPL at road speed is the open gate**, and it decides the
+  bulk cap / U7 boost.
 - A 32 Ω helmet driver pair (= 16 Ω) is too quiet on this amp — revisit the amp if 32 Ω is
   required (see devkitc-digital/bom.md speaker note).
 
-## Layout notes (delta over README)
+## Layout notes (delta over `platform.md`)
 
 - INMP441 is I2S digital — **no analog-shielding burden** (this is the whole advantage over the
   analog board, whose electret run must be shielded). Keep the I2S stubs from U1 to **J4** short,
@@ -87,13 +92,14 @@ not restate them here, or the two will drift.
 - A1 is a class-D switcher: keep its output/speaker traces and the switching return away from
   the antennas; a small ferrite/LC on the speaker leads reduces radiated EMI if range testing
   shows amp noise coupling into the 2.4 GHz front-end.
-- Otherwise this board is the README common platform + the two parts above — the least RF-risky
-  of the two tracks.
+- Otherwise this board is the [`platform.md`](platform.md) common platform + the two parts above
+  — the least RF-risky of the two tracks.
 
 ## Board-unique BOM delta
 
-Add to the common platform: MK1 (INMP441, **off-board on J4**), A1 (MAX98357A), J3 (JST-PH
-2-pin), **J4 (JST-GH 8-pin)**, 2× 33 Ω series (BCLK/WS). **Remove** any codec / I2C-audio /
+Add to the common platform: MK1 (INMP441, **off-board on J4**), A1 (MAX98357A), **J3** (speaker
+out) and **J4** (remote mic) — connector parts per [`../harness.md`](../harness.md), pin
+assignment per the table above — plus 2× 33 Ω series (BCLK/WS). **Remove** any codec / I2C-audio /
 TRRS parts — those are the analog board only. Fuel-gauge I2C (GPIO8/9) is the only I2C
 consumer here.
 

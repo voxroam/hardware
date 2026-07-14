@@ -18,15 +18,9 @@ cell; each folder holds the same file set so any two variants diff cleanly.
 
 ## Layering — which file owns which fact
 
-Four layers, each fact in exactly one. This is not bookkeeping: the 2026-07-14 mic correction
-happened because a board doc and a diagram both owned "where the mic sits" and drifted apart.
-
-| Layer | Owner | Fact |
-|---|---|---|
-| **Net** | `<variant>/wiring.svg` + `wiring.md` | pin → pin, **connector-agnostic** |
-| **Cable + socket** | [`harness.md`](harness.md) | cable class, gauge, twist/shield, connector part, distinctness |
-| **Board side** | `production/board-*.md`, `production/platform.md` | connector ref (J2/J3/J4) + pin assignment + footprint |
-| **Spatial** | [`../enclosure/assembly-cable-map.svg`](../enclosure/assembly-cable-map.svg) | lengths, placement, EMI routing (**authoritative for lengths**) |
+Four layers, each fact in exactly one. The table is owned by
+[`harness.md`](harness.md) → **Who owns what** — read it there; it is not repeated here, for the
+same reason it exists.
 
 **Do not encode a connector part into `wiring.svg`.** A net diagram survives connector changes
 untouched — `devkitc-digital/wiring.svg` needed zero edits when the mic went remote. A diagram
@@ -41,7 +35,7 @@ no pole count, since that is still SPL-gated.
 
 | stage ↓ / front-end → | **digital** — INMP441 I2S mic + MAX98357A | **analog** — ES8388 codec + electret boom + TRRS |
 |---|---|---|
-| **devkitc** — ESP32-S3-DevKitC (WROOM-1U), reference prototype | [`devkitc-digital/`](devkitc-digital/) — complete | [`devkitc-analog/`](devkitc-analog/) — no `bom.csv` |
+| **devkitc** — ESP32-S3-DevKitC (WROOM-1U), reference prototype | [`devkitc-digital/`](devkitc-digital/) — complete | [`devkitc-analog/`](devkitc-analog/) — `bom.csv` is a stub |
 | **xiao** — Seeed XIAO ESP32-S3, compact prototype | [`xiao-digital/`](xiao-digital/) — complete | [`xiao-analog/`](xiao-analog/) — **stub, unspecified** |
 | **production** — custom PCB + 1S battery | [`production/board-digital.md`](production/board-digital.md) | [`production/board-analog.md`](production/board-analog.md) |
 

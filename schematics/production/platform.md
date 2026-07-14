@@ -13,8 +13,8 @@ Two boards, one per audio front-end (separate tracks, **not** a dual-footprint m
 Everything below is **identical on both boards.** The board files detail only their audio
 section, external connector, and layout deltas.
 
-Parts and rationale: [`../schematics/production/bom.md`](bom.md).
-Signal-level pin logic: [`../schematics/devkitc-digital/wiring.md`](../devkitc-digital/wiring.md) and
+Parts and rationale: [`bom.md`](bom.md).
+Signal-level pin logic: [`devkitc-digital/wiring.md`](../devkitc-digital/wiring.md) and
 [`devkitc-analog/wiring.md`](../devkitc-analog/wiring.md).
 
 ---
@@ -71,7 +71,7 @@ on-PCB (no standalone module — see production/bom.md decision).
 |---|---|---|
 | J1 | **USB-C receptacle** | VBUS, GND, CC1/CC2 each via **5.1 kΩ** to GND (mandatory sink), D+/D− → **U1 native USB** (S3 flashing) |
 | U4 | **BQ24074** power-path charger | VBUS in; **BAT** ↔ protected cell; **OUT** = system node (powers load while charging); ISET resistor → ~1–1.5 A; TS thermistor or defeat per datasheet |
-| BT1/J2 | **1S cell** + connector | **JST-VH 3.96** (pouch) — footprint also lands 18650-holder pads. Form factor is enclosure-gated. **Not JST-PH**: that is the speaker connector (J3), and a 2-pin PH cell lead would mate with the amp output — 4.2 V into SPK+/−. Pitch is the guard, pole count is not ([`../harness.md`](../harness.md)) |
+| BT1/J2 | **1S cell** + connector | **JST-VH 3.96** (pouch) — footprint also lands 18650-holder pads. Form factor is enclosure-gated. **Not JST-PH** — the distinctness rationale is owned by [`../harness.md`](../harness.md) → Connector distinctness |
 | U-PCM | **1S protection (DW01A + FS8205)** | at the **cell terminals**: B+/B− → P+/P− → U4 BAT/GND. 1S ⇒ protection, not balancing |
 | U5 | **3.3 V buck — the BEC** (AP63203, ≥1.5 A) | in ← U4 OUT; out → **3V3 rail** (both ESP32 + fuel gauge + [analog: codec]). Buck, not LDO |
 | U6 | **MAX17048 fuel gauge** | VBAT sense; I2C → U1 (GPIO8/9). Enables low-battery **audio cue**, not silent death |
@@ -114,11 +114,20 @@ on-PCB (no standalone module — see production/bom.md decision).
 
 ---
 
-## What's still parameterized (measurement-gated — see the three hardware gates)
+## What's still parameterized
 
-- **Battery footprint** (JST pouch vs. 18650 holder) — enclosure/draw gated. J2 lands both.
-- **U7 5 V boost** — populated only if SPL test fails on VBAT-direct amp.
-- **Audio front-end + external connector** — the whole reason there are two board files.
+**Two open measurement gates** — full list and ownership in [`../harness.md`](../harness.md) →
+What is gated:
+
+1. **Node average draw** (current shunt on a live 2-node link) → **cell capacity**, and through
+   it the battery footprint (JST pouch vs. 18650 holder — J2 lands both) and the enclosure.
+2. **In-helmet SPL at road speed** → the **output stage** and the harness **connector poles**;
+   on this platform it also decides whether **U7 (5 V boost)** is populated or the amp stays
+   VBAT-direct.
+
+The **audio front-end is no longer gated** — decided 2026-07-14: digital is the default, analog
+the fallback ([`../README.md`](../README.md) → column decision). Both board files remain because
+the fallback stays specified, not because the column is open.
 
 ## Deliverable status
 

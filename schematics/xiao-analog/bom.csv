@@ -1,3 +1,4 @@
 ref,item,key_spec,stage,qty_per_node,approx_unit_usd,example_source
 # STUB — permutation not specified; see bom.md. Blocked on the XIAO pin budget
-# (11 header pins, all used by xiao-digital; ES8388 needs I2C on top of I2S).
+# (11 header pins; xiao-digital uses 10, leaving only the strapping-restricted D2/GPIO3
+# spare, while ES8388 needs an I2C pair on top of I2S).

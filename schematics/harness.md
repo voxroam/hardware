@@ -28,7 +28,7 @@ below anything that matters:
 
 | Line | Worst case | Drop | Verdict |
 |---|---|---|---|
-| Speaker | 24 AWG, 35 cm, 0.9 A | ~0.03 Ω series vs a 4 Ω load ≈ **0.06 dB** | inaudible |
+| Speaker | 24 AWG, 35 cm, 0.9 A | round trip = 0.7 m of conductor → ~**0.06 Ω** series vs a 4 Ω load ≈ **0.13 dB** | inaudible |
 | Cell | 20 AWG, ~10 cm, 2 A | **~5 mV** | irrelevant |
 
 So gauge is set by **flex-fatigue, crimp fit and EMI practice**, not by current — and one gauge
@@ -49,11 +49,17 @@ it applies to every line below without exception.
 
 These do not change across any cell of the [variant matrix](README.md).
 
-| Line | Conductors | Cable | Gauge | Connector | Length |
-|---|---|---|---|---|---|
-| **Antenna** | coax | **RG178** | n/a | U.FL → **SMA/RP-SMA bulkhead** | ≤ 20 cm |
-| **Inter-board** (S3 ↔ WROOM: I2S bridge + UART) | 6–8 | twisted | **28–30 AWG** | **JST-GH** locking, per board edge | internal, short |
-| **Prog / debug** | 6 | — | **28 AWG** | 6-pin 0.1″, FTDI-basic pinout | internal, faces the lid |
+**Lengths are not listed in this file.** They are owned by
+[`../enclosure/assembly-cable-map.svg`](../enclosure/assembly-cable-map.svg), which the table at
+the top of this file names authoritative for them — restating them here is exactly the two-owners
+pattern that produced the mic correction. Where a length is discussed below it is as *rationale*
+for a cable-class choice, not as the spec.
+
+| Line | Conductors | Cable | Gauge | Connector |
+|---|---|---|---|---|
+| **Antenna** | coax | **RG178** | n/a | U.FL → **SMA/RP-SMA bulkhead** |
+| **Inter-board** (S3 ↔ WROOM: I2S bridge + UART) | 6–8 | twisted | **28–30 AWG** | **JST-GH** locking, per board edge |
+| **Prog / debug** | 6 | — | **28 AWG** | 6-pin 0.1″, FTDI-basic pinout |
 
 - **Antenna:** strain-relieve the U.FL end — it is the fragile connector, and the cable map
   already routes the feed vertically up the rear shell, off the skull.
@@ -66,10 +72,10 @@ These do not change across any cell of the [variant matrix](README.md).
 
 ### Digital (INMP441 I2S mic + MAX98357A)
 
-| Line | Conductors | Cable | Gauge | Connector | Length |
-|---|---|---|---|---|---|
-| **Mic (I2S, remote)** | 8 | **4 twisted pairs**: BCLK/GND, WS/GND, SD/GND, VDD/GND | **28 AWG** | **JST-GH 8-pin** (1.25 mm, locking) | **~15–20 cm typical**, ≤ 30 cm max |
-| **Speaker** | 2 | twisted pair | **24 AWG** | **JST-PH 2-pin** (2.0 mm) | ~15 cm (L) · ~35 cm (R, crosses) |
+| Line | Conductors | Cable | Gauge | Connector |
+|---|---|---|---|---|
+| **Mic (I2S, remote)** | 8 | **4 twisted pairs**: BCLK/GND, WS/GND, SD/GND, VDD/GND | **28 AWG** | **JST-GH 8-pin** (1.25 mm, locking) |
+| **Speaker** | 2 | twisted pair | **24 AWG** | **JST-PH 2-pin** (2.0 mm) |
 
 **Geometry.** Module on the **left cheek, external clamp**; mic at the **left mouth corner,
 off-axis** (off the breath axis — that is what defeats plosives; the foam windscreen and
@@ -95,18 +101,24 @@ Mic run rules (from the cable map — honor all of them):
 
 ### Analog (ES8388 codec + electret boom)
 
-| Line | Conductors | Cable | Gauge | Connector | Length |
-|---|---|---|---|---|---|
-| **Mic (electret, remote)** | 2–3 **+ shield** | **shielded** — mandatory | 28 AWG | on the harness connector below | boom length |
-| **Speaker** | 2 | twisted pair | **24 AWG** | on the harness connector below | ~15 cm (L) · ~35 cm (R) |
-| **Harness (mic + speakers, one connector)** | 4 or 6 pole | — | — | **4-pole TRRS** (output A/B) · **6-pole** (output C) | — |
+| Line | Conductors | Cable | Gauge | Connector |
+|---|---|---|---|---|
+| **Mic (electret, remote)** | 2–3 **+ shield** | **shielded** — mandatory | 28 AWG | on the harness connector below |
+| **Speaker** | **2 per channel + shared GND** (output A/B) · **4 total, 2 dedicated per channel** (output C — no shared GND) | twisted pair | **24 AWG** | on the harness connector below |
+| **Harness (mic + speakers, one connector)** | 4 or 6 pole | — | — | **4-pole TRRS** (output A/B) · **6-pole** (output C) |
 
 - **Shielding is a cable-class requirement, not a gauge one.** The electret is a high-impedance
   analog source next to a class-D switcher and a 2.4 GHz radio. Ground the shield at the
   **board end only** — both ends makes a ground loop.
-- **Connector poles are output-stage-gated:** A/B (ES8388 HP-out / single-ended amp) keep the
-  4-pole TRRS; C (PAM8403 BTL) has no shared ground and needs 6. Undecided — see
-  [What is gated](#what-is-gated).
+- **The output stage changes the speaker NET, not just the pole count.** A/B (ES8388 HP-out /
+  single-ended amp) are ground-referenced: both speakers and the mic share one return, which is
+  the whole reason 4 poles suffice. C (PAM8403 **BTL**) has **no shared ground** — each speaker
+  is driven between two anti-phase pins, so L and R each need their **own pair** and the mic has
+  no speaker ground to share. That is 6 poles *because the wiring is different*, not a wider
+  plug on the same wires. **A C-option amp must never be plugged into an A/B shared-GND
+  harness** — the sleeve would short one output pin per channel to the mic return. Build the
+  harness only after the stage is decided; see [What is gated](#what-is-gated) and the A/B/C
+  table in [`production/board-analog.md`](production/board-analog.md) → Output stage A2.
 
 ## Stage deltas
 
@@ -114,7 +126,7 @@ Mic run rules (from the cable map — honor all of them):
 |---|---|
 | **devkitc** | **None.** Runs on USB bench power — there is no cell, so no cell lead and no gauge. |
 | **xiao** | **Not ours.** The board charges its own cell at its onboard BAT pads. |
-| **production** | 2 cond · **20 AWG** · **JST-VH 2-pin** (3.96 mm) · ~10 cm internal. ~1.5–2 A peak as the cell sags. |
+| **production** | 2 cond · **20 AWG** · **JST-VH 2-pin** (3.96 mm) · internal, inside the enclosure. ~1.5–2 A peak as the cell sags. |
 
 ## Connector distinctness — cross-plug prevention
 

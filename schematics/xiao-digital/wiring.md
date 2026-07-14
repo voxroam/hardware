@@ -124,7 +124,8 @@ hardware-AEC codec on this board.
 
 ## Connection diagram
 
-Stage A = intercom core, Stage B = consumer link. All 11 header pins used (D2/GPIO3 spare).
+Stage A = intercom core, Stage B = consumer link. 10 of 11 header pins used; D2/GPIO3 spare
+(strapping-restricted).
 
 ![XIAO ESP32-S3 digital node — pin-to-pin wiring](wiring.svg)
 
