@@ -11,7 +11,7 @@
   <rect x="40" y="290" width="175" height="52" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
   <text x="127" y="312" text-anchor="middle" font-weight="bold" fill="#1f2d3d">output amp</text>
   <text x="127" y="330" text-anchor="middle" font-size="11" fill="#5b6b7b">Opt A/B (SE, shared GND)</text>
-  <!-- TRRS -->
+  <!-- harness connector (part/poles: harness.md, not here) -->
   <rect x="40" y="400" width="175" height="44" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
   <text x="127" y="418" text-anchor="middle" font-weight="bold" fill="#1f2d3d">harness connector</text>
   <text x="127" y="434" text-anchor="middle" font-size="10" fill="#5b6b7b">shared GND · poles → harness.md</text>
@@ -103,17 +103,17 @@
   <path d="M615 450 H600 V635" stroke="#2a4d80" stroke-width="2" fill="none"/>
   <text x="606" y="628" font-size="10" fill="#2a4d80">active-low</text>
 
-  <!-- ===== Analog audio: codec <-> mic / amp / TRRS / speakers (blue) ===== -->
+  <!-- ===== Analog audio: codec <-> mic / amp / harness / speakers (blue) ===== -->
   <g stroke="#2a4d80" stroke-width="2" fill="none">
     <path d="M300 214 H240 V213 H215"/>   <!-- MICBIAS -> mic -->
     <path d="M300 240 H230 V231 H215"/>   <!-- LINPUT1 -> mic signal -->
     <path d="M300 300 H215"/>             <!-- LOUT1 -> amp -->
     <path d="M300 326 H235 V330 H215"/>   <!-- ROUT1 -> amp -->
-    <path d="M127 342 V400"/>             <!-- amp -> TRRS -->
-    <path d="M81 444 V505"/>              <!-- TRRS -> SPK L -->
-    <path d="M174 444 V505"/>             <!-- TRRS -> SPK R -->
+    <path d="M127 342 V400"/>             <!-- amp -> harness -->
+    <path d="M81 444 V505"/>              <!-- harness -> SPK L -->
+    <path d="M174 444 V505"/>             <!-- harness -> SPK R -->
   </g>
-  <!-- mic also rides the TRRS (dashed) -->
+  <!-- mic rides the same shared-GND connector (dashed) -->
   <path d="M100 239 V400" stroke="#5b6b7b" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
   <text x="104" y="376" font-size="10" fill="#5b6b7b">mic on same connector</text>
   <!-- codec AGND / CE earth symbols -->
