@@ -43,6 +43,14 @@ A1 `VIN` = system node (+VBAT, 2.5–5.5 V). If the in-helmet SPL test fails, po
 (TPS61023 5 V boost)** from the README and feed A1 `VIN` from +5V instead. Footprint present,
 DNP by default.
 
+**Measured (bench, 2026-07-14 — 2× 8 Ω = 4 Ω, GAIN float, VIN = 5 V over USB):** clean output was
+capped by **sustained supply current**, not the amp — dense audio sagged the 5 V rail and clipped
+before peak-clipping (firmware limiter holds ~−23.5 dBFS; clean to full phone volume on normal
+content, ~95 % on the loudest). Provision a **local bulk cap on A1 `VIN`** (≥220 µF low-ESR + a
+0.1 µF close to the pin) so the class-D current transients don't sag VBAT/5V — this is the cheap
+first lever before the U7 boost. Sustained SPL is what to check in the helmet, not just peak.
+Firmware knobs: `OMI_SPK_GAIN_Q15` / `OMI_LIM_CEIL` in `mesh-node/main/app_main.c`.
+
 ## External connector — speakers only
 
 Mic is on-board, so the harness is speaker-only (simpler than the analog board's).

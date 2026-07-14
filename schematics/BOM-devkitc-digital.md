@@ -52,7 +52,12 @@ than Mouser/DigiKey, which carry the authentic ESP32 boards).
 - **Get module boards with headers** (INMP441/MAX98357A come as small breakouts). If they
   ship with loose header strips, solder them, or buy pre-soldered.
 - **MAX98357A powered at 5 V** for full output — the S3 DevKitC exposes a 5 V (VBUS) pin
-  when USB-powered. Its logic inputs are driven at 3.3 V from the S3 (fine).
+  when USB-powered. Its logic inputs are driven at 3.3 V from the S3 (fine). **Measured
+  (2026-07-14):** clean loudness is capped by the **5 V rail's sustained power**, not the amp —
+  the bench USB 5 V sags under dense audio, so the firmware limiter is set to a ~−23.5 dBFS
+  ceiling (clean to full phone volume on normal content, ~95 % on the loudest). Louder needs a
+  **bulk cap on VIN + a stiffer 5 V source**, or **GAIN tied to 3/6 dB** (not floating 9 dB) with
+  more digital level — see the measured-output note in `wiring-devkitc-digital.md`.
 - **Speaker: 8 Ω, both ears in parallel.** One 8 Ω speaker per node for bench debugging
   (fewer variables while bringing up the audio path + AEC). Production drives **both ears from
   the single mono MAX98357A** by wiring **two 8 Ω speakers in parallel = 4 Ω** — the amp's

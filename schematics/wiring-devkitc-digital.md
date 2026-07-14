@@ -50,6 +50,18 @@ Shared bit clock and word-select drive both the mic (data in) and the amp (data 
 > <0.16 V = shutdown. Driving it from GPIO11 gives firmware amp on/off (pop suppression,
 > idle power) while selecting the Left slot — matching the mic's Left-slot data.
 
+> **Measured output level (bench, 2026-07-14 — 2× 8 Ω 3 W parallel = 4 Ω, GAIN floating = 9 dB,
+> VIN = 5 V from S3 VBUS over USB).** The bridged phone source is hot (~−6 dBFS peak) and the amp
+> adds 9 dB, so a flat digital drive clips the speaker above ~−18 dBFS. The firmware output stage
+> (`OMI_SPK_GAIN_Q15` drive → soft limiter `OMI_LIM_CEIL`, in `mesh-node/main/app_main.c`) is
+> tuned to a ~−23.5 dBFS ceiling: **clean to 100 % phone volume on normal/quiet content, ~95 % on
+> the loudest**. The binding limit is the **5 V supply's SUSTAINED power**, not the amp's peak —
+> dense/compressed audio sags the USB 5 V rail before peak-clipping. To go louder cleanly: a
+> **stiffer 5 V supply + bulk cap on VIN** (production battery/boost path), or tie **GAIN lower**
+> (3/6 dB) and raise the digital level to reclaim SNR — *not* more firmware gain. Phone volume works
+> via AVRCP (0..127). This is bench distance; **near the ear it is much louder** — set the final
+> level in the helmet ear-cup against real riding noise, not on the bench.
+
 ### PTT button
 
 | S3 pin | Net | To |
