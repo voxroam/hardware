@@ -54,19 +54,21 @@ Firmware knobs: `OMI_SPK_GAIN_Q15` / `OMI_LIM_CEIL` in `mesh-node/main/app_main.
 
 ## External connectors — mic + speakers
 
-| Ref | Connector | Pinout |
+**This table owns the board-side ref and pin assignment only.** Connector parts, cable class,
+gauge and the cross-plug distinctness rule are owned by [`../harness.md`](../harness.md) — do
+not restate them here, or the two will drift.
+
+| Ref | Function | Pin assignment |
 |---|---|---|
-| J3 | **JST-PH 2-pin** (2.0 mm) | SPK+ / SPK− |
-| J4 | **JST-GH 8-pin** (1.25 mm, locking) | BCLK/GND · WS/GND · SD/GND · VDD/GND — 4 twisted pairs to MK1 |
+| J3 | speaker out | SPK+ / SPK− |
+| J4 | mic (I2S, remote → MK1) | BCLK · GND · WS · GND · SD · GND · VDD · GND |
 
-Distinct pitch **and** pole count on J3/J4 (and on the cell, see below) so no two harness
-connectors can mate — [`../harness.md`](../harness.md) → connector distinctness.
-
-- **33 Ω series on BCLK/WS at the board end** of J4. The mic run passes inches from A1's
-  class-D switching output and the 2.4 GHz antenna — that proximity, not the ~20 cm length, is
-  what the twisted pairs and series resistors are for.
-- **Cell connector is JST-VH**, not JST-PH — otherwise it would mate with J3 and a 4.2 V cell
-  could be plugged into the amp output. See [`platform.md`](platform.md) J2.
+- **33 Ω series on BCLK/WS at the board end** of J4 — the board-side half of the mic run rules
+  (the rest, including the pairing scheme, is in `../harness.md`). The run passes inches from
+  A1's class-D switching output and the 2.4 GHz antenna; that proximity, not the ~20 cm length,
+  is what they are for.
+- **The cell connector must not mate with J3.** See [`platform.md`](platform.md) J2 and the
+  distinctness table in [`../harness.md`](../harness.md).
 
 - Bench: **one 8 Ω** speaker.
 - Production: **two 8 Ω speakers in parallel = 4 Ω** (MAX98357A min load, loudest) driven mono

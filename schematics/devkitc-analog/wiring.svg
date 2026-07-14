@@ -10,10 +10,11 @@
   <!-- output amp -->
   <rect x="40" y="290" width="175" height="52" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
   <text x="127" y="312" text-anchor="middle" font-weight="bold" fill="#1f2d3d">output amp</text>
-  <text x="127" y="330" text-anchor="middle" font-size="11" fill="#5b6b7b">SE, Opt A/B (or none)</text>
+  <text x="127" y="330" text-anchor="middle" font-size="11" fill="#5b6b7b">Opt A/B (SE, shared GND)</text>
   <!-- TRRS -->
   <rect x="40" y="400" width="175" height="44" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
-  <text x="127" y="426" text-anchor="middle" font-weight="bold" fill="#1f2d3d">4-pole TRRS harness</text>
+  <text x="127" y="418" text-anchor="middle" font-weight="bold" fill="#1f2d3d">harness connector</text>
+  <text x="127" y="434" text-anchor="middle" font-size="10" fill="#5b6b7b">shared GND · poles → harness.md</text>
   <!-- speakers -->
   <rect x="40" y="505" width="82" height="44" rx="8" fill="#f4f6f8" stroke="#5b6b7b" stroke-width="2"/>
   <text x="81" y="531" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2d3d">SPK L</text>
@@ -114,7 +115,7 @@
   </g>
   <!-- mic also rides the TRRS (dashed) -->
   <path d="M100 239 V400" stroke="#5b6b7b" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
-  <text x="104" y="376" font-size="10" fill="#5b6b7b">mic on same TRRS</text>
+  <text x="104" y="376" font-size="10" fill="#5b6b7b">mic on same connector</text>
   <!-- codec AGND / CE earth symbols -->
   <path d="M300 404 H286 M279 404 V411 M272 411 H286 M275 414 H283 M277 417 H281" stroke="#2a4d80" stroke-width="1.6" fill="none"/>
   <path d="M300 430 H286 M279 430 V437 M272 437 H286 M275 440 H283 M277 443 H281" stroke="#2a4d80" stroke-width="1.6" fill="none"/>
@@ -139,6 +140,7 @@
   </g>
   <text x="1048" y="228" font-size="11" fill="#5b6b7b">A2DP/HFP</text>
 
-  <text x="590" y="770" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">Mic + both speakers are analog on one 4-pole TRRS; the ES8388 does mic bias/PGA/ADC and DAC over a single I2S + I2C + MCLK bus. Stage B (WROOM → I2S1) is identical to the digital build.</text>
-  <text x="590" y="788" text-anchor="middle" font-size="11" fill="#5b6b7b">● Output stage A/B/C sets the connector (TRRS vs 6-pole) and speaker impedance — decide by in-helmet SPL test. Pin map &amp; tables: wiring-devkitc-analog.md</text>
+  <text x="590" y="770" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">Mic + both speakers are analog on one shared-GND harness connector; the ES8388 does mic bias/PGA/ADC and DAC over a single I2S + I2C + MCLK bus. Stage B (WROOM → I2S1) is identical to the digital build.</text>
+  <text x="590" y="788" text-anchor="middle" font-size="11" fill="#5b6b7b">● This diagram shows the Opt A/B (single-ended, shared-GND) topology. Opt C (PAM8403 BTL) has no shared ground — SPK L/R each need their own pair, so the net AND the connector change (6-pole); that branch is not drawn. Decide by in-helmet SPL test.</text>
+  <text x="590" y="806" text-anchor="middle" font-size="11" fill="#5b6b7b">Pin map &amp; tables: wiring.md · cable class/gauge/connector parts: ../harness.md · lengths &amp; EMI routing: ../../enclosure/assembly-cable-map.svg</text>
 </svg>

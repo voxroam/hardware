@@ -118,5 +118,5 @@
   <text x="972" y="232" font-size="11" fill="#5b6b7b">A2DP/HFP</text>
 
   <text x="560" y="765" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">QT Py audio reaches the speaker via the I2S bridge (I2S1); mic + amp share full-duplex I2S0. The XIAO and QT Py must share GND — the common reference for the digital bridge.</text>
-  <text x="560" y="783" text-anchor="middle" font-size="11" fill="#5b6b7b">● junction · a line hopping over another is not connected · 3V3 · 5V · ⏚GND flags of the same name are one net (mic, amp and XIAO share these rails) · Pin map: wiring-xiao-digital.md</text>
+  <text x="560" y="783" text-anchor="middle" font-size="11" fill="#5b6b7b">● junction · a line hopping over another is not connected · 3V3 · 5V · ⏚GND flags of the same name are one net (mic, amp and XIAO share these rails) · Pin map: wiring.md</text>
 </svg>

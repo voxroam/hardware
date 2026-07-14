@@ -16,10 +16,24 @@ cell; each folder holds the same file set so any two variants diff cleanly.
 `wiring.*` it carries `platform.md` (shared common-platform spec) + `board-digital.md` /
 `board-analog.md` (net-by-net board designs).
 
-**Cross-cutting:** [`harness.md`](harness.md) specifies the wire *between* the connectors —
-cable class, gauge, and connector distinctness — with an invariant core plus per-variant
-deltas. Lengths and EMI routing live in
-[`../enclosure/assembly-cable-map.svg`](../enclosure/assembly-cable-map.svg).
+## Layering — which file owns which fact
+
+Four layers, each fact in exactly one. This is not bookkeeping: the 2026-07-14 mic correction
+happened because a board doc and a diagram both owned "where the mic sits" and drifted apart.
+
+| Layer | Owner | Fact |
+|---|---|---|
+| **Net** | `<variant>/wiring.svg` + `wiring.md` | pin → pin, **connector-agnostic** |
+| **Cable + socket** | [`harness.md`](harness.md) | cable class, gauge, twist/shield, connector part, distinctness |
+| **Board side** | `production/board-*.md`, `production/platform.md` | connector ref (J2/J3/J4) + pin assignment + footprint |
+| **Spatial** | [`../enclosure/assembly-cable-map.svg`](../enclosure/assembly-cable-map.svg) | lengths, placement, EMI routing (**authoritative for lengths**) |
+
+**Do not encode a connector part into `wiring.svg`.** A net diagram survives connector changes
+untouched — `devkitc-digital/wiring.svg` needed zero edits when the mic went remote. A diagram
+that names a part goes stale silently, because nobody diffs an SVG. The one exception is
+*topology* that is electrically load-bearing: `devkitc-analog/wiring.svg` shows a shared-GND
+harness because the shared ground is exactly why a BTL output stage does not fit — but it names
+no pole count, since that is still SPL-gated.
 
 ## The grid
 

@@ -1,10 +1,25 @@
 # Harness — cable class, gauge, connectors
 
-The **wire between the connectors**. Connectors themselves are specified per board
-([`production/platform.md`](production/platform.md), [`production/board-digital.md`](production/board-digital.md),
-[`production/board-analog.md`](production/board-analog.md)); **lengths, routing and EMI
-separation** are specified in [`../enclosure/assembly-cable-map.svg`](../enclosure/assembly-cable-map.svg)
-and are **authoritative** — this file does not duplicate them, it sizes the wire that runs them.
+The **cable, and the socket it terminates in**. This file is authoritative for connector
+*selection* (part, pitch, poles), cable class, gauge, twist/shield scheme, and the cross-plug
+distinctness rule.
+
+## Who owns what — do not restate across layers
+
+Each fact lives in exactly one layer. The mic contradiction that produced the 2026-07-14
+correction (a board doc claiming "mic on-board" while the cable map drew a 30 cm remote run)
+came from two files owning one fact. Keep the split:
+
+| Layer | Owner | Fact |
+|---|---|---|
+| **Net** | `<variant>/wiring.svg` + `wiring.md` | pin → pin. **Connector-agnostic** — a net diagram does not change when a wire moves onto a connector |
+| **Cable + socket** | **this file** | class, gauge, twist/shield, connector part, distinctness |
+| **Board side** | `production/board-*.md`, `production/platform.md` | connector **ref** (J2/J3/J4) + **pin assignment** + footprint/keepout |
+| **Spatial** | [`../enclosure/assembly-cable-map.svg`](../enclosure/assembly-cable-map.svg) | lengths, placement, EMI routing — **authoritative for lengths** |
+
+Evidence the split works: when the digital mic moved from on-board to remote,
+`devkitc-digital/wiring.svg` needed **zero** edits (it is a pure net), while the board doc that
+owned the physical claim needed four.
 
 ## Gauge here is a mechanical choice, not an electrical one
 
