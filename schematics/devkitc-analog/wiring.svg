@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" font-family="Helvetica, Arial, sans-serif" font-size="13">
-  <rect x="0" y="0" width="1180" height="820" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 850" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect x="0" y="0" width="1180" height="850" fill="#ffffff"/>
   <text x="590" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Open Mesh Intercom — DevKitC Node Wiring (analog mic, ES8388 codec)</text>
   <text x="590" y="56" text-anchor="middle" font-size="12" fill="#5b6b7b">Only Stage A changes vs. the digital build: mic + speakers are analog, via the ES8388 codec.  Blue = Stage A   ·   Orange = Stage B (consumer link)   ·   Brown = power</text>
 
@@ -140,7 +140,9 @@
   </g>
   <text x="1048" y="228" font-size="11" fill="#5b6b7b">A2DP/HFP</text>
 
-  <text x="590" y="770" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">Mic + both speakers are analog on one shared-GND harness connector; the ES8388 does mic bias/PGA/ADC and DAC over a single I2S + I2C + MCLK bus. Stage B (WROOM → I2S1) is identical to the digital build.</text>
-  <text x="590" y="788" text-anchor="middle" font-size="11" fill="#5b6b7b">● This diagram shows the Opt A/B (single-ended, shared-GND) topology. Opt C (PAM8403 BTL) has no shared ground — SPK L/R each need their own pair, so the net AND the connector change (6-pole); that branch is not drawn. Decide by in-helmet SPL test.</text>
-  <text x="590" y="806" text-anchor="middle" font-size="11" fill="#5b6b7b">Pin map &amp; tables: wiring.md · cable class/gauge/connector parts: ../harness.md · lengths &amp; EMI routing: ../../enclosure/assembly-cable-map.svg</text>
+  <text x="590" y="760" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">Mic + both speakers are analog on one shared-GND harness connector; the ES8388 does mic bias/PGA/ADC and DAC over a single I2S + I2C + MCLK bus.</text>
+  <text x="590" y="776" text-anchor="middle" font-size="12" fill="#8a3b0b" font-weight="bold">Stage B (WROOM → I2S1) is identical to the digital build.</text>
+  <text x="590" y="800" text-anchor="middle" font-size="11" fill="#5b6b7b">● This diagram shows the Opt A/B (single-ended, shared-GND) topology. Opt C (PAM8403 BTL) has no shared ground —</text>
+  <text x="590" y="815" text-anchor="middle" font-size="11" fill="#5b6b7b">SPK L/R each need their own pair, so the net AND the connector change (6-pole); that branch is not drawn. Decide by in-helmet SPL test.</text>
+  <text x="590" y="835" text-anchor="middle" font-size="11" fill="#5b6b7b">Pin map &amp; tables: wiring.md · cable class/gauge/connector parts: ../harness.md · lengths &amp; EMI routing: ../../enclosure/assembly-cable-map.svg</text>
 </svg>
