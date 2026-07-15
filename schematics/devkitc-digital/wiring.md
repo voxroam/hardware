@@ -7,7 +7,23 @@ intercom core, B = consumer link). See `devkitc-digital/bom.md` for parts.
 > independent I2S ports and only a priority GPIO between the two MCUs — with **no path for
 > the WROOM's Bluetooth audio to reach the speaker**. This design fixes that: mic + amp
 > share **one full-duplex I2S port (I2S0)**, freeing **I2S1** to receive a digital audio
-> bridge from the WROOM. Pin numbers below are the authoritative set.
+> bridge from the WROOM. The mapping below is the authoritative set.
+
+> ## ⚠ Every number in this file is a **GPIO number**, never a header position
+>
+> `GPIO10` means the pad **silkscreened `10`** on the board. It is **not** the 10th pin, and it
+> is **not** physical pin 10 of the header — devkit headers do not run in GPIO order, and the
+> two numbering schemes disagree almost everywhere.
+>
+> This bit us on 2026-07-15: PRIO was landed on **physical pin 40** instead of **GPIO10**. The
+> phone bridge went silent with no error anywhere — the classic streamed happily
+> (`streaming=1`, 16 kHz), and the S3 reported `phone=idle`, because PRIO is **active-low with
+> an internal pull-up**, so a wire on the wrong pad reads *exactly* like "not streaming".
+>
+> **Always read the silkscreen, never count pins.** Before power, buzz each line out
+> board-pad → board-pad against this table. That check costs five minutes and is the only thing
+> standing between a mis-landed wire and a dead board — the 2026-07-14 3V3 miswire that killed a
+> module was the same class of error, and it was *not* survivable.
 
 ## Why two MCUs
 
