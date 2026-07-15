@@ -45,6 +45,67 @@ waiting on a bench result; they are not.
 repeated helmet flex is a flex-fatigue environment; stranded silicone is the requirement, and
 it applies to every line below without exception.
 
+> **Pre-made pigtails are PVC ribbon.** Buying a pre-crimped JST pigtail (the usual way to dodge
+> a crimp tool) gets you thin PVC hookup wire, parallel and untwisted — it satisfies neither this
+> rule nor the twist rules below. Acceptable on an open bench rig; **not** spec for anything that
+> goes in a helmet. To build to spec you crimp your own silicone wire.
+
+## Grounds, twist and interleave — what they do, and how to terminate them
+
+The tables below say "twisted" and "interleave GND", which are **two different fixes for two
+different problems**, and neither works if the ground is terminated wrong. Written out because
+getting this wrong is silent: the link still works, it just couples.
+
+### Common ground is the reference, not a nicety
+
+A signal is a voltage **relative to a reference**. If two boards do not share a ground, "3.3 V"
+has no meaning at the receiver and the link does not work at all. That is why the ground is
+marked mandatory, independent of any noise argument.
+
+The subtlety: **the boards are usually already grounded to each other** — through the shared cell,
+or on the bench through both USB cables and the laptop chassis. That path is a metre long. The
+ground *in the cable* exists to give the return current a path **millimetres** from its signal
+instead of a metre-long excursion. This is why the Stage-B bridge worked before ground returns
+were added, and why adding them fixed the crosstalk rather than enabling the link.
+
+### Every ground wire is the same net — the copies are for geometry
+
+The multiple GND conductors in one cable are **not** separate returns for separate circuits. They
+are parallel copies of a single net, placed for EMI. This is the fact that makes the rest obvious.
+
+### Interleave ≠ twist
+
+| | What it is | What it fixes |
+|---|---|---|
+| **Interleave** | alternate GND *pins* between signal *pins* in the connector, so no two signals sit adjacent | **signal-to-signal** coupling inside the bundle — the ground pin is a barrier, so a clock edge does not couple into its neighbour |
+| **Twist** | wrap each signal around a ground wire along the *cable* | coupling **with the outside world** — the twist shrinks the signal/return loop area, so the pair radiates and picks up less |
+
+Interleave is a **connector** property; twist is a **cable** property. The Stage-B crosstalk fix
+was interleaved ground returns, not twisting.
+
+### Terminate every ground at BOTH ends
+
+A ground wire connected at **one** end is a shield and little else. To be a **return path** — the
+entire point — it must land on ground at **both** boards, so the outbound current has an adjacent
+path home. "Three grounds at one end, one at the other" throws the benefit away.
+
+- **Land each ground on its own nearby GND pad** where pads allow (devkit headers have several).
+  Shortest, most independent return per signal.
+- **Joining them is acceptable** — but join **at the board**, not mid-cable. Merging three grounds
+  into one blob 5 cm back and running a single wire in re-creates the long shared return you were
+  paying three wires to avoid.
+- **Any GND pad is electrically identical** (one pour, one net). Choose the one **physically
+  closest** to the connector: the return follows the wire and then the copper, so a detour to a far
+  pad partly undoes the work.
+
+### Where the effort actually belongs
+
+- **Inter-board (S3 ↔ WROOM):** short, inside the shell. **Interleave; do not bother twisting.**
+  No power crosses it — each board is fed separately — so it carries only signal return current
+  (mA). Gauge is irrelevant here; **geometry is everything**.
+- **Mic (remote):** 15–20 cm passing inches from a 2.4 GHz antenna and a class-D switcher.
+  **Twist, per pair, no exceptions** — see the front-end delta below.
+
 ## Invariant core — all variants
 
 These do not change across any cell of the [variant matrix](README.md).
@@ -58,13 +119,28 @@ for a cable-class choice, not as the spec.
 | Line | Conductors | Cable | Gauge | Connector |
 |---|---|---|---|---|
 | **Antenna** | coax | **RG178** | n/a | U.FL → **SMA/RP-SMA bulkhead** |
-| **Inter-board** (S3 ↔ WROOM: I2S bridge + UART) | 6–8 | twisted | **28–30 AWG** | **JST-GH** locking, per board edge |
+| **Inter-board** (S3 ↔ WROOM: I2S bridge + PRIO) | **7** | interleaved, untwisted | **28–30 AWG** | **JST-GH 7-pin** locking, per board edge |
 | **Prog / debug** | 6 | — | **28 AWG** | 6-pin 0.1″, FTDI-basic pinout |
 
 - **Antenna:** strain-relieve the U.FL end — it is the fragile connector, and the cable map
   already routes the feed vertically up the rear shell, off the skull.
 - **Inter-board:** interleave **GND between BCLK / WS / DATA**. This is not theory — it is the
   fix that resolved the Stage-B bridge crosstalk on the bench. Keep the run short.
+
+  > **Pole count RESOLVED 2026-07-16: 7, was "6–8".** The range was unbuildable — it never said
+  > what chose between them, and its "+ UART" reserved conductors for a control link that
+  > `devkitc-digital/wiring.md` shows was never built. 7 = the 4 real signals (BCLK, WS, DATA,
+  > PRIO) + 3 interleaved grounds: `GND · BCLK · GND · WS · GND · DATA · PRIO`. Both clocks are
+  > flanked by ground; DATA takes ground on one side and PRIO on the other, which is harmless
+  > because **PRIO is a static level, not a clock** — it does not switch, so it injects nothing.
+  >
+  > **7 is also the cross-plug guard.** The mic is **GH-8** at the same 1.25 mm pitch, so an 8-pin
+  > inter-board cable would be **mate-compatible with the mic** — two identical sockets on one
+  > node. The distinctness table below covers only *external* connectors on the reasoning that
+  > this one is internal; that holds in a sealed shell but not on an open bench rig, which is the
+  > unit that gets handed to a tester. A cross-plug would drive the classic's outputs onto the
+  > mic's VDD / L-R pins. Same lesson as the cell-vs-speaker mis-mate: **make them physically
+  > unable to mate**, do not rely on care.
 - **Prog:** every variant keeps the WROOM consumer link, so every variant has this. Must remain
   reachable with the case open without prying the board sandwich apart.
 
@@ -139,6 +215,7 @@ Every external connector differs in **both pitch and pin count**, so none can ma
 | Mic (digital) | JST-GH | 1.25 mm | 8 |
 | Antenna | SMA / RP-SMA | screw | — |
 | Charge | USB-C | — | — |
+| *(internal)* Inter-board | JST-GH | 1.25 mm | **7** — see above: **not 8**, so it cannot mate with the mic |
 
 > **Why the cell is VH — do not "simplify" it back to PH.** The design originally specified
 > **JST-PH 2.0** for the cell (`platform.md` J2) *and* a 2-pin JST for the speaker
