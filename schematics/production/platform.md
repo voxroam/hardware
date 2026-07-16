@@ -1,5 +1,7 @@
 # PCB — common platform spec (shared by both node boards)
 
+> **PAPER ONLY — nothing built, fabricated, or procured.** See [`README.md`](README.md) → *Status*.
+
 Schematic-level design shared by the two production boards. **This is schematic capture +
 layout constraints, not final copper/Gerbers** — placement, routing, the 2.4 GHz antenna
 keepout and controlled-impedance traces must be done in KiCad with DRC and a human review. Do
@@ -131,7 +133,6 @@ the fallback stays specified, not because the column is open.
 
 ## Deliverable status
 
-This spec + the two board files are **schematic-capture-ready**. Next artifact on request: a
-KiCad project skeleton (symbols, footprints, netlist, ERC) per board. Copper layout and Gerbers
-are a KiCad + human step, gated on the prototype validating the 2-node link and the draw
-measurement (`production/bom.md`).
+Owned by [`README.md`](README.md) → *Status* and *Deliverable state*. Short version: **paper
+only — nothing built or procured**, and capture should not start before the prototype gates
+close (2-node link + AEC, draw measurement, in-helmet SPL).

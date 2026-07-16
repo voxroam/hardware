@@ -1,5 +1,8 @@
 # BOM — Production Node (custom PCB, battery, charge + protection)
 
+> **PAPER ONLY — nothing built, fabricated, or procured. No part here has been ordered.**
+> See [`README.md`](README.md) → *Status*.
+
 Successor to the [prototype BOM](../devkitc-digital/bom.md). The prototype runs from **USB bench power on dev
 boards**; production is a **custom PCB with bare modules and a battery subsystem.** This is a
 substantial jump, not a re-solder: the dev boards gave you regulation, USB-serial, reset/boot

@@ -97,8 +97,9 @@ measured, treat "the cap will fix the volume" as an assumption, not a plan.
   (2026-07-14):** clean loudness is capped by the **5 V rail's sustained power**, not the amp —
   the bench USB 5 V sags under dense audio, so the firmware limiter is set to a ~−23.5 dBFS
   ceiling (clean to full phone volume on normal content, ~95 % on the loudest). Louder needs a
-  **bulk cap on VIN + a stiffer 5 V source**, or **GAIN tied to 3/6 dB** (not floating 9 dB) with
-  more digital level — see the measured-output note in `devkitc-digital/wiring.md`.
+  **stiffer 5 V source (#13)** — *not* the bulk cap (#12), per the conflation note above — or
+  **GAIN tied to 3/6 dB** (not floating 9 dB) with more digital level — see the measured-output
+  note in `devkitc-digital/wiring.md`.
 - **Speaker: 8 Ω, both ears in parallel.** One 8 Ω speaker per node for bench debugging
   (fewer variables while bringing up the audio path + AEC). Production drives **both ears from
   the single mono MAX98357A** by wiring **two 8 Ω speakers in parallel = 4 Ω** — the amp's

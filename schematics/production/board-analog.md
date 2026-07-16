@@ -1,5 +1,7 @@
 # PCB — Analog-mic node board
 
+> **PAPER ONLY — nothing built, fabricated, or procured.** See [`README.md`](README.md) → *Status*.
+
 Production board, **analog audio front-end**: ES8388 codec + analog electret on a boom +
 speakers on one swappable harness connector (COTS-style). Buys **one connector instead of two**
 (mic + both speakers share it), a **thin shielded 2–3-conductor** boom cable instead of the

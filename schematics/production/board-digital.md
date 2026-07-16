@@ -1,5 +1,7 @@
 # PCB — Digital-mic node board
 
+> **PAPER ONLY — nothing built, fabricated, or procured.** See [`README.md`](README.md) → *Status*.
+
 Production board, **digital audio front-end**: INMP441 I2S mic + MAX98357A I2S amp. Simplest
 track — no codec, no I2C audio, no analog routing. **The mic is remote**, on a ≤ 30 cm I2S run
 (~15–20 cm actual: left-cheek module → left mouth corner, off-axis), so the external harness
@@ -47,9 +49,16 @@ DNP by default.
 **Measured (bench, 2026-07-14 — 2× 8 Ω = 4 Ω, GAIN float, VIN = 5 V over USB):** clean output was
 capped by **sustained supply current**, not the amp — dense audio sagged the 5 V rail and clipped
 before peak-clipping (firmware limiter holds ~−23.5 dBFS; clean to full phone volume on normal
-content, ~95 % on the loudest). Provision a **local bulk cap on A1 `VIN`** (≥220 µF low-ESR + a
-0.1 µF close to the pin) so the class-D current transients don't sag VBAT/5V — this is the cheap
-first lever before the U7 boost. Sustained SPL is what to check in the helmet, not just peak.
+content, ~95 % on the loudest). **That sag was the bench USB supply, and does not transfer here** —
+a protected cell does 8–10 A continuous against a node wanting ~1–1.5 A, so sustained *current* is
+not this board's limit. Its limit is **voltage**: A1 runs VBAT-direct at ~3.7 V, not 5 V, so U7 is
+the loudness lever — gated on the SPL test, not on this bench number.
+
+Provision a **local bulk cap on A1 `VIN`** (≥220 µF low-ESR + a 0.1 µF close to the pin) regardless:
+its job is the ~300 kHz class-D switching transient, a local ripple problem worth solving on its own
+terms. It is **not** a substitute for U7 and not a loudness lever — no practical cap holds a
+sustained sag ([`../devkitc-digital/bom.md`](../devkitc-digital/bom.md) → *the cap and the supply fix
+DIFFERENT things*). Sustained SPL is what to check in the helmet, not just peak.
 Firmware knobs: `OMI_SPK_GAIN_Q15` / `OMI_LIM_CEIL` in `mesh-node/main/app_main.c`.
 
 ## External connectors — mic + speakers
