@@ -42,7 +42,7 @@ topology on purpose: bare modules at 3.3 V and the amp straight off the cell.
 | # | Item | Key spec | Stage | Qty | ~USD | Example source |
 |---|---|---|---|---|---|---|
 | 1 | **ESP32-S3-DevKitC-1 (N16R8, U.FL/IPEX, soldered)** | 16 MB flash / 8 MB PSRAM, USB-C, **WROOM-1U** module (external-antenna, **no PCB antenna**), headers pre-soldered | A | 1 | 11 | AliExpress / generic |
-| 2 | **2.4 GHz U.FL/IPEX antenna** | mandatory for the WROOM-1U — it has no PCB antenna; **2.4 GHz, not 5.8 GHz** | A | 1 | 1.5 | generic / FPV supply (ELRS-type) |
+| 2 | **2.4 GHz U.FL/IPEX antenna** | mandatory for the WROOM-1U — it has no PCB antenna. **Check the band: 2.4 GHz, not 5.8 GHz** — both are sold on the same U.FL connector and look identical | A | 1 | 1.5 | generic |
 | 3 | **INMP441** I2S MEMS mic module | I2S digital, 1.8–3.3 V, omni | A | 1 | 3 | AliExpress / Amazon |
 | 4 | **MAX98357A** I2S amp module | I2S class-D, 3.2 W @4Ω/5V | A | 1 | 3 | Adafruit #3006 / generic |
 | 5 | **Speaker** (8 Ω 3 W, ~40 mm) | **1/node for bench**; **2/node wired parallel (= 4 Ω)** for both ears in production | A | 1 (2 prod) | 2 | generic; helmet driver for final fit |
@@ -52,7 +52,7 @@ topology on purpose: bare modules at 3.3 V and the amp straight off the cell.
 | 9 | USB-C cable (data) | for S3 power + flashing | A | 1 | 2 | generic |
 | 10 | **ESP32-WROOM-32 DevKit** | 38-pin, CP2102, USB-C, 4 MB flash, **BT Classic** | B | 1 | 8 | AliExpress / generic |
 | 11 | USB-C cable (data) | for WROOM power + flashing | B | 1 | 1.5 | generic |
-| 12 | **Bulk cap — amp VIN/GND** | **470 µF (≥220 µF min), 16 V, LOW-ESR** (≤ ~100 mΩ @ 100 kHz) aluminium-electrolytic or polymer. **Low-ESR is the spec that matters — not the µF.** 16 V, *not* 6.3 V: derate ≥2× on a 5 V rail. Fit **across the MAX98357A module's VIN/GND, leads ≤ 10 mm.** Polarised: stripe = GND. | A | 1 | 0.3 | generic / **an FPV low-ESR cap is the right part** (they exist for exactly this job) — but check the rating: FPV stock is usually 25–35 V for 4–6S, which works but is needlessly large |
+| 12 | **Bulk cap — amp VIN/GND** | **470 µF (≥220 µF min), 16 V, LOW-ESR** (≤ ~100 mΩ @ 100 kHz). **Low-ESR is the spec that matters — not the µF**: a general-purpose electrolytic of the same value has several times the ESR and will not do this job. Ask for a **"low-ESR" / "low-impedance" series** (Panasonic FR/FM, Nichicon HE/HZ/PW, Rubycon ZLH/ZLJ) or a **polymer** type. 16 V, *not* 6.3 V: derate ≥2× on a 5 V rail. Fit **across the MAX98357A module's VIN/GND, leads ≤ 10 mm.** Polarised: stripe = GND. | A | 1 | 0.3 | generic — **specify the series, not just the µF**. A higher voltage rating (25–35 V) is harmless if that is what you have, just physically larger |
 | 13 | **Bench 5 V supply** (see note) | **≥2 A** USB charger + a **short, thick** USB-C cable — *not* a hub, not a laptop port, not the flaky powerbank. This is what a cap cannot substitute for. A **bench PSU** is better still: its ammeter *is* the draw measurement. | A | 1 | 5 | generic |
 | 14 | **Power inlet — J1** | **JST-VH 2-pin (3.96 mm)** socket + pigtail, **20 AWG silicone**. Carries **5 V**, not cell voltage. Keyed — that keying is the only thing between you and a reversed feed into an unprotected 5 V pin. | A | 1 | 0.5 | generic |
 | 15 | **5 V boost module** (portable only) | 1S → **5 V, ≥2 A OUTPUT**. **Read the rating carefully — many modules quote INPUT current**; an "MT3608 2 A" is ~1.2 A out at 5 V and is *not* enough. | A | 1 | 2 | generic |
@@ -108,9 +108,10 @@ measured, treat "the cap will fix the volume" as an assumption, not a plan.
   (16 Ω) — using 32 Ω for both ears means revisiting the amp topology.
 - **Antenna is mandatory on this board.** The chosen S3 variant is the **WROOM-1U (U.FL/IPEX)**
   module, which has **no PCB antenna** — the U.FL connector is the only RF path. Without a
-  2.4 GHz antenna attached, ESP-NOW range is centimeters. Use a **2.4 GHz** U.FL/IPEX antenna
-  (an ELRS-type control-link antenna is ideal); **not** a 5.8 GHz FPV video antenna. Upside:
-  external antenna makes real range testing possible from day one — no board swap needed.
+  2.4 GHz antenna attached, ESP-NOW range is centimeters. **Check the band before buying: 2.4 GHz,
+  not 5.8 GHz.** Both bands are sold with the same U.FL connector, in the same shapes, at the same
+  price — a 5.8 GHz part will fit perfectly and radiate almost nothing here. Upside of the
+  external antenna: real range testing from day one, no board swap needed.
 - **No level shifters, no pull-up resistors needed** — everything is 3.3 V logic and uses
   the ESP32 internal pull-ups.
 - **Mesh strategy is firmware-only — it does not affect this BOM.** The minimal bring-up

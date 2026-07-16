@@ -3,11 +3,12 @@
 Pin-by-pin connections for one node. Dev-board build, USB bench power. Two stages (A =
 intercom core, B = consumer link). See `devkitc-digital/bom.md` for parts.
 
-> **Correction vs. the original PDF spec.** The original mapping had mic and amp on two
-> independent I2S ports and only a priority GPIO between the two MCUs — with **no path for
-> the WROOM's Bluetooth audio to reach the speaker**. This design fixes that: mic + amp
-> share **one full-duplex I2S port (I2S0)**, freeing **I2S1** to receive a digital audio
-> bridge from the WROOM. The mapping below is the authoritative set.
+> **Why the I2S ports are split this way.** Mic **and** amp share **one full-duplex port
+> (I2S0)** — not one port each. That frees **I2S1** to receive the audio bridge from the WROOM,
+> which is the only path by which the phone's Bluetooth audio can reach the speaker at all. Give
+> mic and amp a port each and there is nowhere left for that bridge: the consumer link can then
+> signal *"duck now"* over a GPIO but can never actually deliver audio. The mapping below is the
+> authoritative set.
 
 > ## ⚠ Every number in this file is a **GPIO number**, never a header position
 >

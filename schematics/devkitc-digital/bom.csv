@@ -1,6 +1,6 @@
 ref,item,key_spec,stage,qty_per_node,approx_unit_usd,example_source
 1,ESP32-S3-DevKitC-1 N16R8 U.FL/IPEX soldered,16MB flash / 8MB PSRAM USB-C WROOM-1U no-PCB-antenna headers-soldered,A,1,11,AliExpress/generic
-2,2.4GHz U.FL/IPEX antenna,mandatory for WROOM-1U (no PCB antenna) 2.4GHz not 5.8GHz,A,1,1.5,generic/FPV-ELRS
+2,2.4GHz U.FL/IPEX antenna,mandatory for WROOM-1U (no PCB antenna); CHECK THE BAND: 2.4GHz not 5.8GHz - both sold on the same U.FL connector and look identical,A,1,1.5,generic
 3,INMP441 I2S MEMS mic module,I2S digital 1.8-3.3V omni,A,1,3,AliExpress/Amazon
 4,MAX98357A I2S amp module,I2S class-D 3.2W 4ohm 5V,A,1,3,Adafruit-3006/generic
 5,Speaker,8ohm 3W ~40mm; 1/node bench 2/node parallel=4ohm both-ears production,A,1,2,generic/helmet-driver
@@ -10,7 +10,7 @@ ref,item,key_spec,stage,qty_per_node,approx_unit_usd,example_source
 9,USB-C cable (data),S3 power+flash,A,1,2,generic
 10,ESP32-WROOM-32 DevKit,38-pin CP2102 USB-C 4MB-flash BT-Classic,B,1,8,AliExpress/generic
 11,USB-C cable (data),WROOM power+flash,B,1,1.5,generic
-12,Bulk cap amp VIN/GND,470uF (>=220uF min) 16V LOW-ESR (<=~100mohm@100kHz) alu-electrolytic or polymer; low-ESR is the spec not the uF; 16V not 6.3V (>=2x derate on 5V); across MAX98357A VIN/GND leads <=10mm; polarised stripe=GND,A,1,0.3,generic/FPV-low-ESR (FPV stock is 25-35V: works but oversized)
+12,Bulk cap amp VIN/GND,470uF (>=220uF min) 16V LOW-ESR (<=~100mohm@100kHz); low-ESR is the spec NOT the uF - a general-purpose electrolytic of the same value has several times the ESR and will not do this job; ask for a low-ESR/low-impedance series (Panasonic FR/FM Nichicon HE/HZ/PW Rubycon ZLH/ZLJ) or a polymer type; 16V not 6.3V (>=2x derate on 5V); across MAX98357A VIN/GND leads <=10mm; polarised stripe=GND,A,1,0.3,generic - specify the SERIES not just the uF; a higher voltage rating (25-35V) is harmless just physically larger
 13,Bench 5V supply,>=2A USB charger + short thick USB-C cable; not a hub/laptop-port/powerbank; fixes SUSTAINED sag which a cap cannot,A,1,5,generic
 14,Power inlet J1,JST-VH 2-pin (3.96mm) socket + pigtail 20AWG silicone; carries 5V not cell voltage; keyed - the keying is the guard against a reversed feed into an unprotected 5V pin,A,1,0.5,generic
 15,5V boost module (portable only),1S -> 5V >=2A OUTPUT; read the rating - many quote INPUT current; an "MT3608 2A" is ~1.2A out at 5V and is NOT enough,A,1,2,generic
