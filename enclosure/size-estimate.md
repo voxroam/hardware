@@ -63,5 +63,5 @@ a side-by-side number is ever needed, measure a **named** unit and record the me
 - **Cell form factor** (pouch vs. 18650) — this doc and the enclosure decide it together.
 - **PCB layout density** — not done; determines whether PCB fits under or beside the cell.
 
-Not gated: the **front-end column is decided** (digital, 2026-07-14 — analog is the fallback).
+Not gated: the **front-end column is decided** (digital — analog is the fallback).
 Its size effect is minor either way (the audio block), so it does not move this envelope.

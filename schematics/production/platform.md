@@ -127,9 +127,9 @@ What is gated:
    on this platform it also decides whether **U7 (5 V boost)** is populated or the amp stays
    VBAT-direct.
 
-The **audio front-end is no longer gated** — decided 2026-07-14: digital is the default, analog
-the fallback ([`../README.md`](../README.md) → column decision). Both board files remain because
-the fallback stays specified, not because the column is open.
+The **audio front-end is no longer gated** — digital is the default, analog the fallback
+([`../README.md`](../README.md) → column decision, which owns the reasoning). Both board files
+remain because the fallback stays specified, not because the column is open.
 
 ## Deliverable status
 

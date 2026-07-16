@@ -3,7 +3,7 @@
 Alternate to the [prototype BOM](../devkitc-digital/bom.md). Same ESP32-S3 track, same mesh, same firmware
 audio policy — **only the mic front-end and the speaker/mic harness change.**
 
-> **Status: fallback, not the default (2026-07-14).** The digital column is the pick — it is
+> **Status: fallback, not the default.** The digital column is the pick — it is
 > validated, EMI-immune, and its cable-length weakness does not bite at the ~15–20 cm
 > cheek-to-mouth run. This track stays specified because **one test can flip it**: whether the
 > omni MEMS survives wind at road speed, where a noise-cancelling electret would win. See
@@ -12,12 +12,11 @@ audio policy — **only the mic front-end and the speaker/mic harness change.**
 
 ## Why this variant exists
 
-> **Corrected 2026-07-14.** This section previously claimed I2S is "clocked at MHz" and cannot
-> run down a boom, so the digital mic "must sit on the module." **Both claims were wrong.** At
-> 16 kHz / 16-bit stereo the BCLK is **512 kHz**, not MHz, and the digital variant now runs a
-> **remote mic at ~15–20 cm** (left-cheek module → left mouth corner) — see
-> [`../harness.md`](../harness.md). The case for this variant is real but **narrower** than
-> what was written here.
+> **I2S is not too fast to run down a boom — so "the digital mic must sit on the module" is
+> false.** At 16 kHz / 16-bit stereo the BCLK is **512 kHz**, not the MHz sometimes assumed, and
+> the digital variant runs a **remote mic at ~15–20 cm** (left-cheek module → left mouth corner)
+> — see [`../harness.md`](../harness.md). The case for this variant is real but **narrower** than
+> that argument would make it.
 
 The prototype uses an **INMP441 — a digital I2S MEMS mic.** I2S is a clocked multi-wire bus
 (BCLK/WS/DATA + power + a GND return per clock ≈ 8 conductors). It runs fine at helmet
@@ -46,8 +45,8 @@ mic + I2S reference regardless of whether the mic is digital or analog upstream)
 shielded** (high-Z analog beside a switcher and a radio) — a burden the digital board simply
 does not have. **This is a genuine trade, not a strict upgrade.** If a ~20 cm cheek-to-mouth
 run and two connectors are acceptable, the [digital path](../devkitc-digital/bom.md) is
-simpler and less RF-risky. **Already decided — digital** (2026-07-14); this track builds only if
-the wind test flips it.
+simpler and less RF-risky. **Already decided — digital**; this track builds only if the wind
+test flips it.
 
 ## What changes vs. the prototype BOM
 
@@ -102,8 +101,8 @@ prototype, plus the codec's analog design work.
 ## Open items
 
 - Analog vs. digital mic is a **BOM-level decision**, not a wire swap — and it is **decided:
-  digital** (2026-07-14). This track builds only if the wind test flips it; see the status block
-  at the top of this file.
+  digital**. This track builds only if the wind test flips it; see the status block at the top of
+  this file.
 - TRRS is fine for a 4-pole analog harness; do **not** attempt to carry I2S over it.
 - Mic bias voltage and PGA gain must be set for the chosen electret — no default; measure the
   capsule and set explicitly.

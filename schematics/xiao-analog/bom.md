@@ -22,7 +22,7 @@ gated — see [`../harness.md`](../harness.md)) instead of INMP441/MAX98357A.
   the only spare is **D2/GPIO3**, which is strapping-restricted (`../xiao-digital/wiring.md`).
   ES8388 adds an I2C control bus (SDA/SCL) on top of I2S — two pins, against one restricted
   spare — so **this may not fit.** That must be worked out before this BOM means anything.
-- **It is the fallback column.** The front-end decision is **made — digital** (2026-07-14); this
+- **It is the fallback column.** The front-end decision is **made — digital**; this
   cell is the analog column *and* the compact row, so it is the lowest-priority variant in the
   matrix. Spec it only if the wind test flips the column — see
   [`../README.md`](../README.md) → column decision.

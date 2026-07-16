@@ -11,7 +11,7 @@ Build is staged so you can validate the intercom link before adding the consumer
 - **Stage B — consumer link:** add ESP32-WROOM-32 (Bluetooth A2DP/HFP) + the audio bridge
   and priority line. Buy the parts now; assemble after Stage A works.
 
-**Power (updated 2026-07-16).** The node has a **5 V inlet (J1, JST-VH 2-pin)** — items #14–17.
+**Power.** The node has a **5 V inlet (J1, JST-VH 2-pin)** — items #14–17.
 USB still works at the desk, but the inlet is what lets the node leave it, and what makes the
 current measurable (a bench PSU's ammeter, rather than a cut USB cable). **A 1S cell cannot feed
 it directly** — the devkit's 5 V pin sits in LDO dropout at 3.7 V and browns out — so portable

@@ -31,7 +31,7 @@ cell_capacity_mAh = measured_avg_draw_mA × target_runtime_hours
 mesh active, open-mic, phone A2DP streaming — and record average and peak draw. Only then
 pick a cell.
 
-> **The devkit now has an inlet that makes this nearly free (2026-07-16).** `J1` — a 5 V
+> **The devkit's inlet makes this nearly free.** `J1` — a 5 V
 > `JST-VH 2-pin` — feeds the whole prototype node
 > ([`../devkitc-digital/wiring.md`](../devkitc-digital/wiring.md) → *Power inlet*). Run it from a
 > **bench PSU at 5 V and read the ammeter**: no shunt, no cut cable, and a stiff supply removes
@@ -189,7 +189,7 @@ certified radios — builders/distributors own compliance. See `../../README.md`
   (pouch on a JST in a serviceable compartment = field-replaceable middle path). Ties to the
   enclosure design; see the form-factor note under P1/P2.
 - **Amp on VBAT-direct vs. 5 V boost** — decide by in-helmet SPL test at speed (P8).
-- ~~Digital vs. analog mic front-end~~ — **decided 2026-07-14: digital is the default**, analog
+- ~~Digital vs. analog mic front-end~~ — **decided: digital is the default**, analog
   is the fallback; flips only if the omni MEMS loses to wind at road speed. Picks the
   audio/harness half of this BOM. See [`../README.md`](../README.md) → column decision.
 - **RF platform** is still open (see [`../../README.md`](../../README.md) → Status; trade study

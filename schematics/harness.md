@@ -127,8 +127,8 @@ for a cable-class choice, not as the spec.
 - **Inter-board:** interleave **GND between BCLK / WS / DATA**. This is not theory — it is the
   fix that resolved the Stage-B bridge crosstalk on the bench. Keep the run short.
 
-  > **Pole count RESOLVED 2026-07-16: 7, was "6–8".** The range was unbuildable — it never said
-  > what chose between them, and its "+ UART" reserved conductors for a control link that
+  > **Pole count: 7 — not a "6–8" range.** A range is unbuildable here: it never says what chooses
+  > between them, and the extra conductor only ever served a "+ UART" control link that
   > `devkitc-digital/wiring.md` shows was never built. 7 = the 4 real signals (BCLK, WS, DATA,
   > PRIO) + 3 interleaved grounds: `GND · BCLK · GND · WS · GND · DATA · PRIO`. Both clocks are
   > flanked by ground; DATA takes ground on one side and PRIO on the other, which is harmless
@@ -206,9 +206,8 @@ Mic run rules (from the cable map — honor all of them):
 
 ### devkitc power inlet — 5 V, and why it is not the cell
 
-Added 2026-07-16. The devkit row used to read *"None. Runs on USB bench power"*, which stopped
-being true the moment the node had to leave the desk: a rider cannot be USB-tethered, and
-measuring draw through a USB cable means cutting one.
+USB bench power is not enough on its own: a rider cannot be USB-tethered, and measuring draw
+through a USB cable means cutting one. Hence a dedicated inlet.
 
 **One inlet, `JST-VH 2-pin`, carrying 5 V.** Whatever supplies it lives on the far side of the
 plug:
@@ -253,8 +252,8 @@ Every external connector differs in **both pitch and pin count**, so none can ma
 > **Why the cell is VH — do not "simplify" it back to PH.** The design originally specified
 > **JST-PH 2.0** for the cell (`platform.md` J2) *and* a 2-pin JST for the speaker
 > (`board-digital.md` J3) — the same connector. They were mate-compatible: a 4.2 V cell could be
-> plugged into the amp output, or the speaker across the cell terminals. Corrected 2026-07-14:
-> **the cell (J2) moved to VH; the speaker (J3) stays PH and must** — moving *both* to VH would
+> plugged into the amp output, or the speaker across the cell terminals. Hence:
+> **the cell (J2) is VH; the speaker (J3) stays PH and must** — moving *both* to VH would
 > just recreate the mis-mate at a new pitch. **Distinct pitch is the guard — pole count is not**,
 > because cell and speaker are both 2-pin and always will be.
 

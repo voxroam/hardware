@@ -33,11 +33,35 @@ no pole count, since that is still SPL-gated.
 
 **Axes:** stage/board (how it's built) × audio front-end (how mic/speaker attach).
 
+> **Exactly one cell has ever been powered on: `devkitc-digital`.** Everything else in this
+> matrix is paper — no board procured, nothing assembled, nothing measured. A folder being
+> *complete* means its **documentation** is complete; it does not mean the variant works. The
+> **analog column has no working firmware either** — its `audio_es8388.c` backend is a TODO, so
+> those cells cannot be built even with parts in hand.
+
 | stage ↓ / front-end → | **digital** — INMP441 I2S mic + MAX98357A | **analog** — ES8388 codec + electret boom + TRRS |
 |---|---|---|
-| **devkitc** — ESP32-S3-DevKitC (WROOM-1U), reference prototype | [`devkitc-digital/`](devkitc-digital/) — complete | [`devkitc-analog/`](devkitc-analog/) — `bom.csv` is a stub |
-| **xiao** — Seeed XIAO ESP32-S3, compact prototype | [`xiao-digital/`](xiao-digital/) — complete | [`xiao-analog/`](xiao-analog/) — **stub, unspecified** |
-| **production** — custom PCB + 1S battery | [`production/board-digital.md`](production/board-digital.md) | [`production/board-analog.md`](production/board-analog.md) |
+| **devkitc** — ESP32-S3-DevKitC (WROOM-1U), reference prototype | [`devkitc-digital/`](devkitc-digital/) — **BUILT · the only tested cell** | [`devkitc-analog/`](devkitc-analog/) — **paper.** Docs partial (`bom.csv` stub); firmware `audio_es8388.c` is TODO |
+| **xiao** — Seeed XIAO ESP32-S3, compact prototype | [`xiao-digital/`](xiao-digital/) — **paper.** Docs complete + pin map exists, but no XIAO or QT Py procured | [`xiao-analog/`](xiao-analog/) — **paper, stub, may be infeasible** |
+| **production** — custom PCB + 1S battery | [`production/board-digital.md`](production/board-digital.md) — **paper** | [`production/board-analog.md`](production/board-analog.md) — **paper** |
+
+### What "BUILT" covers, and what it doesn't
+
+`devkitc-digital` is two bench units (ESP32-S3 DevKitC + classic ESP32-WROOM each). Even here,
+built ≠ finished — the honest per-feature split (works / rough / broken) is owned by
+[`firmware/mesh-node/README.md`](https://github.com/voxroam/firmware/blob/main/mesh-node/README.md).
+Notably the **AEC runs but does not cancel real acoustic echo**, and the mesh is proven at **two**
+nodes, not eight.
+
+### Why the others are paper
+
+- **`xiao-*`** — nothing blocks them technically; the XIAO pin map is written and `xiao-digital`
+  shares 100 % of firmware logic with the reference. They are simply **not the priority**: the
+  compact board buys enclosure volume, and volume is gated on the draw measurement that has not
+  happened. `xiao-analog` additionally may not fit the pin budget at all.
+- **`*-analog`** — the analog column is the **fallback, not the plan** (see below). Building it
+  before the wind test would be building the branch you expect not to take.
+- **`production/`** — gated on the prototype. See [`production/README.md`](production/README.md).
 
 Production shares one [`production/bom.md`](production/bom.md) (power/compute) +
 [`production/platform.md`](production/platform.md) across both front-ends; only the board file
@@ -54,7 +78,7 @@ Marked here rather than silently absent — per the project's no-silent-default 
 | `xiao-analog/wiring.svg` | **Absent.** No diagram until the variant is specified. |
 | ~~Harness wire gauge (AWG)~~ | **Closed** — see [`harness.md`](harness.md). Gauge is mechanically driven at these lengths/currents; no measurement gated it. |
 
-## Column decision: **digital is the default** (2026-07-14)
+## Column decision: **digital is the default**
 
 The front-end column is decided **by default, not by proof** — build digital; keep analog as
 the documented fallback. Only one test can overturn it, and it is named below.
