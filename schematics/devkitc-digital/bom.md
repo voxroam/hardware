@@ -11,8 +11,16 @@ Build is staged so you can validate the intercom link before adding the consumer
 - **Stage B — consumer link:** add ESP32-WROOM-32 (Bluetooth A2DP/HFP) + the audio bridge
   and priority line. Buy the parts now; assemble after Stage A works.
 
-No battery/charging parts here — both boards run from USB on the bench (per the chosen
-power path). Battery, charge and protection are in the [production BOM](../production/bom.md).
+**Power (updated 2026-07-16).** The node has a **5 V inlet (J1, JST-VH 2-pin)** — items #14–17.
+USB still works at the desk, but the inlet is what lets the node leave it, and what makes the
+current measurable (a bench PSU's ammeter, rather than a cut USB cable). **A 1S cell cannot feed
+it directly** — the devkit's 5 V pin sits in LDO dropout at 3.7 V and browns out — so portable
+means cell **+ boost**. See [`../harness.md`](../harness.md) → *devkitc power inlet*.
+
+Charging, protection and a fuel gauge are **not** here: pull the cell and charge it externally
+(tool-free, commodity cell — the same repairability pick production makes). The full charge /
+PCM / gauge subsystem is in the [production BOM](../production/bom.md), which is a different
+topology on purpose: bare modules at 3.3 V and the amp straight off the cell.
 
 **Related BOMs** (this is the reference prototype — DevKitC board, digital mic):
 - [`xiao-digital/bom.md`](../xiao-digital/bom.md) — same digital front-end on the compact **Seeed
@@ -45,10 +53,15 @@ power path). Battery, charge and protection are in the [production BOM](../produ
 | 10 | **ESP32-WROOM-32 DevKit** | 38-pin, CP2102, USB-C, 4 MB flash, **BT Classic** | B | 1 | 8 | AliExpress / generic |
 | 11 | USB-C cable (data) | for WROOM power + flashing | B | 1 | 1.5 | generic |
 | 12 | **Bulk cap — amp VIN/GND** | **470 µF (≥220 µF min), 16 V, LOW-ESR** (≤ ~100 mΩ @ 100 kHz) aluminium-electrolytic or polymer. **Low-ESR is the spec that matters — not the µF.** 16 V, *not* 6.3 V: derate ≥2× on a 5 V rail. Fit **across the MAX98357A module's VIN/GND, leads ≤ 10 mm.** Polarised: stripe = GND. | A | 1 | 0.3 | generic / **an FPV low-ESR cap is the right part** (they exist for exactly this job) — but check the rating: FPV stock is usually 25–35 V for 4–6S, which works but is needlessly large |
-| 13 | **Bench 5 V supply** (see note) | **≥2 A** USB charger + a **short, thick** USB-C cable — *not* a hub, not a laptop port, not the flaky powerbank. This is what a cap cannot substitute for. | A | 1 | 5 | generic |
+| 13 | **Bench 5 V supply** (see note) | **≥2 A** USB charger + a **short, thick** USB-C cable — *not* a hub, not a laptop port, not the flaky powerbank. This is what a cap cannot substitute for. A **bench PSU** is better still: its ammeter *is* the draw measurement. | A | 1 | 5 | generic |
+| 14 | **Power inlet — J1** | **JST-VH 2-pin (3.96 mm)** socket + pigtail, **20 AWG silicone**. Carries **5 V**, not cell voltage. Keyed — that keying is the only thing between you and a reversed feed into an unprotected 5 V pin. | A | 1 | 0.5 | generic |
+| 15 | **5 V boost module** (portable only) | 1S → **5 V, ≥2 A OUTPUT**. **Read the rating carefully — many modules quote INPUT current**; an "MT3608 2 A" is ~1.2 A out at 5 V and is *not* enough. | A | 1 | 2 | generic |
+| 16 | **18650 cell — protected** (portable only) | **high-capacity, not high-drain**: 3400–3500 mAh (Samsung 35E / LG MJ1 / Molicel M35A). Any of these does **8–10 A continuous** against a node wanting ~1–1.5 A peak — **the C-rating is a non-issue; capacity buys runtime**. Buy **protected** (built-in PCB) unless you add a PCM. | A | 1 | 5 | reputable seller — 18650 counterfeits are endemic |
+| 17 | **18650 holder** (portable only) | tool-free swap with a commodity cell — same repairability pick as [production](../production/bom.md) P2. Charge by pulling the cell; no on-board charger on the devkit. | A | 1 | 0.5 | generic |
 
-**Stage A subtotal ≈ $31/node · Stage B adds ≈ $10/node · full node ≈ $41 · pair ≈ $82.**
-(#12 + #13 add ≈ $5/node; the 5 V supply is one-per-bench in practice, not per node.)
+**Stage A subtotal ≈ $32/node · Stage B adds ≈ $10/node · full node ≈ $42 · pair ≈ $84.**
+Portable extras (#15–17: boost + cell + holder) add ≈ **$7.50/node**. The 5 V supply (#13) is
+one-per-bench, not per node.
 Prices are indicative (module-grade parts vary widely; local marketplaces are often cheaper
 than Mouser/DigiKey, which carry the authentic ESP32 boards).
 

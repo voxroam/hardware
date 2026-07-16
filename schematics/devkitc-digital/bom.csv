@@ -12,3 +12,7 @@ ref,item,key_spec,stage,qty_per_node,approx_unit_usd,example_source
 11,USB-C cable (data),WROOM power+flash,B,1,1.5,generic
 12,Bulk cap amp VIN/GND,470uF (>=220uF min) 16V LOW-ESR (<=~100mohm@100kHz) alu-electrolytic or polymer; low-ESR is the spec not the uF; 16V not 6.3V (>=2x derate on 5V); across MAX98357A VIN/GND leads <=10mm; polarised stripe=GND,A,1,0.3,generic/FPV-low-ESR (FPV stock is 25-35V: works but oversized)
 13,Bench 5V supply,>=2A USB charger + short thick USB-C cable; not a hub/laptop-port/powerbank; fixes SUSTAINED sag which a cap cannot,A,1,5,generic
+14,Power inlet J1,JST-VH 2-pin (3.96mm) socket + pigtail 20AWG silicone; carries 5V not cell voltage; keyed - the keying is the guard against a reversed feed into an unprotected 5V pin,A,1,0.5,generic
+15,5V boost module (portable only),1S -> 5V >=2A OUTPUT; read the rating - many quote INPUT current; an "MT3608 2A" is ~1.2A out at 5V and is NOT enough,A,1,2,generic
+16,18650 cell protected (portable only),high-CAPACITY not high-drain: 3400-3500mAh (Samsung 35E / LG MJ1 / Molicel M35A); does 8-10A continuous vs a node wanting ~1-1.5A peak - C-rating is a non-issue capacity buys runtime; buy protected unless adding a PCM,A,1,5,reputable seller (18650 counterfeits endemic)
+17,18650 holder (portable only),tool-free swap with a commodity cell (same repairability pick as production P2); charge by pulling the cell - no on-board charger on the devkit,A,1,0.5,generic

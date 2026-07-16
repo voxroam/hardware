@@ -28,6 +28,20 @@ cell_capacity_mAh = measured_avg_draw_mA × target_runtime_hours
 mesh active, open-mic, phone A2DP streaming — and record average and peak draw. Only then
 pick a cell.
 
+> **The devkit now has an inlet that makes this nearly free (2026-07-16).** `J1` — a 5 V
+> `JST-VH 2-pin` — feeds the whole prototype node
+> ([`../devkitc-digital/wiring.md`](../devkitc-digital/wiring.md) → *Power inlet*). Run it from a
+> **bench PSU at 5 V and read the ammeter**: no shunt, no cut cable, and a stiff supply removes
+> the confound that a laptop port's own current limit is indistinguishable from a node drawing
+> too much. Then convert: the inlet is **5 V**, the cell is **~3.7 V**, so
+> `cell_mA ≈ inlet_mA × 5 / 3.7 / boost_efficiency` (~0.85–0.9).
+>
+> **Two things that keep this honest.** The devkit is *not* this topology — it boosts a cell to
+> 5 V, whereas production runs modules at 3.3 V and the amp **straight off the cell**, so the
+> amp sees ~half the power and draws proportionally less. And **runtime can simply be
+> measured** once #15–17 are fitted: run the pack flat and time it. That is the same number,
+> obtained without arithmetic.
+
 **Estimate, pending that measurement.** The architectural reason our draw is much higher than a
 single-SoC BT unit's: that unit runs **one** radio duty-cycled by a BT link; this design runs
 **two** radios, one of them (ESP-NOW) continuously.

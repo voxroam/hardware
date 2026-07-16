@@ -200,9 +200,42 @@ Mic run rules (from the cable map — honor all of them):
 
 | Stage | Cell line |
 |---|---|
-| **devkitc** | **None.** Runs on USB bench power — there is no cell, so no cell lead and no gauge. |
+| **devkitc** | 2 cond · **20 AWG** · **JST-VH 2-pin** (3.96 mm) · **carries 5 V, not cell voltage** — see below. |
 | **xiao** | **Not ours.** The board charges its own cell at its onboard BAT pads. |
 | **production** | 2 cond · **20 AWG** · **JST-VH 2-pin** (3.96 mm) · internal, inside the enclosure. ~1.5–2 A peak as the cell sags. |
+
+### devkitc power inlet — 5 V, and why it is not the cell
+
+Added 2026-07-16. The devkit row used to read *"None. Runs on USB bench power"*, which stopped
+being true the moment the node had to leave the desk: a rider cannot be USB-tethered, and
+measuring draw through a USB cable means cutting one.
+
+**One inlet, `JST-VH 2-pin`, carrying 5 V.** Whatever supplies it lives on the far side of the
+plug:
+
+| Source | Why |
+|---|---|
+| **Bench PSU @ 5 V** | the ammeter *is* the draw measurement — no shunt, no hacked cable. And a stiff supply removes the confound: a laptop port's own limit cannot be told apart from a node that draws too much. |
+| **18650 + 5 V boost (≥2 A out)** | the same inlet, for road tests. |
+
+**The inlet is 5 V because a 1S cell CANNOT feed a devkit.** The 5 V pin feeds an onboard LDO
+needing ≈4.4 V to make 3.3 V; a cell at 3.7 V nominal sits *in dropout*, the 3.3 V rail follows the
+cell down, and the board browns out — the exact signature that has already cost this project a
+module. So the cell needs a boost, and the boost's output is what the inlet carries.
+
+**Production is a different topology, deliberately.** There, bare modules take 3.3 V and the amp
+runs **straight off the cell** — no boost, no dropout. Consequence worth stating: the amp sees
+~3.7 V there vs 5 V here, i.e. **roughly half the power**. Any output level tuned against this
+5 V inlet is optimistic for production.
+
+**Same connector as the production cell line, on purpose** — VH 2-pin, 20 AWG, keyed. Bench PSU
+and battery pack swap without touching the node, and the keying is what stops a reversed feed:
+**the devkit's 5 V pin bypasses the USB input protection**, so reverse polarity there is fatal,
+not a fuse event.
+
+> **The mux quirk applies to this line.** A devkit flips to USB power the moment a cable is
+> plugged in, starving a 5 V-pin feed. While running from the inlet, use a **data-only** USB cable
+> for serial — otherwise you are silently back on USB and measuring the wrong thing.
 
 ## Connector distinctness — cross-plug prevention
 
@@ -231,7 +264,7 @@ Recorded explicitly rather than left as silent absence.
 
 | Parameter | Gated on | Where |
 |---|---|---|
-| Cell **capacity** (not gauge) | node average draw — current shunt on a live 2-node link | [`production/bom.md`](production/bom.md) |
+| Cell **capacity** (not gauge) | node average draw — **now just a bench PSU on the devkit's J1 inlet; its ammeter is the measurement** (no shunt, no cut cable) | [`production/bom.md`](production/bom.md) |
 | Output **stage** + harness **connector poles** (not gauge) | in-helmet SPL test at road speed | [`production/board-analog.md`](production/board-analog.md) A3 |
 | **Nothing about gauge** | — | see the top of this file |
 

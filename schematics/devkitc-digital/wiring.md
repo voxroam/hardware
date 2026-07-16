@@ -128,10 +128,43 @@ color (optional, secondary).
 > The audio-cue set is an open firmware item; the LED table above is authoritative for
 > bench/setup.
 
-### Power (bench)
+### Power
 
-USB-C into the S3 DevKitC powers and flashes it. The 5 V pin (VBUS) feeds the amp; 3V3
-feeds the mic.
+Two ways in. **USB-C** into the S3 DevKitC powers and flashes it (5 V pin = VBUS feeds the amp,
+3V3 feeds the mic) — fine at the desk. For anything that leaves the desk, or any current
+measurement, use the **inlet** below instead.
+
+---
+
+## Power inlet — J1 (5 V) — bench PSU or battery
+
+One inlet feeds the whole node. `../harness.md` → *devkitc power inlet* owns the cable and
+connector and explains **why 5 V and not the cell**; this section owns the net.
+
+| J1 (JST-VH 2-pin) | Net | → goes to |
+|---|---|---|
+| pin 1 | **+5 V** | S3 **5V** pin · WROOM **5V** pin · MAX98357A **VIN** |
+| pin 2 | **GND** | S3 GND · WROOM GND · MAX98357A GND · (the common-ground net below) |
+
+- **Bulk cap across the MAX98357A's VIN/GND, leads ≤ 10 mm** (BOM #12). At the amp — not at the
+  inlet, not at the S3. Its job is the amp's ~300 kHz switching burst, which is a local problem;
+  30 cm away it does nothing.
+- **One 5 V net, one GND net.** Both boards and the amp sit on it. This also satisfies the
+  Stage-B common-ground requirement below by construction.
+- **Polarity is not recoverable.** The devkit's 5 V pin is downstream of the USB input
+  protection, so a reversed feed kills the board rather than blowing a fuse. VH is keyed —
+  that is the guard. **Buzz +5 V and GND at J1 before the first power-up.**
+
+> **Do not feed J1 and USB at the same time and expect the inlet to win.** A devkit flips to USB
+> power when a cable is plugged in and starves the 5 V-pin feed. Running on the inlet + serial ⇒
+> **data-only USB cable**.
+
+### Sources that plug into J1
+
+| Source | Notes |
+|---|---|
+| **Bench PSU, 5 V, ≥2 A** | its ammeter is the draw measurement — no shunt, no cut cable. Start current-limited at ~2 A. |
+| **18650 + 5 V boost (≥2 A output)** | for road tests. A 1S cell **cannot** feed J1 directly — it would sit in LDO dropout and brown out. |
 
 ---
 
@@ -160,11 +193,17 @@ The WROOM decodes Bluetooth audio and streams it to the S3, which resamples (44.
 
 Tie the two boards' grounds together with a dedicated wire. Do **not** rely on both USB
 cables sharing the host PC ground — the I2S bridge and priority line need a solid common
-reference.
+reference. (`../harness.md` → *Grounds, twist and interleave* explains why a metre-long path
+through the host is not a reference; the bridge crosstalk fix was local ground returns.)
 
-### Power (bench)
+**Already satisfied if the node runs from J1** — one GND net feeds both boards. The dedicated
+wire is what you need when each board has its own USB.
 
-USB-C into the WROOM DevKit powers and flashes it, independent of the S3's USB.
+### Power (WROOM)
+
+USB-C into the WROOM DevKit powers and flashes it, independent of the S3's USB. **Or** it takes
++5 V from **J1** with the S3 — one inlet, one 5 V net, one GND net. Do not do both: see the mux
+quirk under J1.
 
 ---
 
