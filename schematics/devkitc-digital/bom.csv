@@ -10,3 +10,5 @@ ref,item,key_spec,stage,qty_per_node,approx_unit_usd,example_source
 9,USB-C cable (data),S3 power+flash,A,1,2,generic
 10,ESP32-WROOM-32 DevKit,38-pin CP2102 USB-C 4MB-flash BT-Classic,B,1,8,AliExpress/generic
 11,USB-C cable (data),WROOM power+flash,B,1,1.5,generic
+12,Bulk cap amp VIN/GND,470uF (>=220uF min) 16V LOW-ESR (<=~100mohm@100kHz) alu-electrolytic or polymer; low-ESR is the spec not the uF; 16V not 6.3V (>=2x derate on 5V); across MAX98357A VIN/GND leads <=10mm; polarised stripe=GND,A,1,0.3,generic/FPV-low-ESR (FPV stock is 25-35V: works but oversized)
+13,Bench 5V supply,>=2A USB charger + short thick USB-C cable; not a hub/laptop-port/powerbank; fixes SUSTAINED sag which a cap cannot,A,1,5,generic

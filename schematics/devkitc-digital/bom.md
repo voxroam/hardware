@@ -44,12 +44,35 @@ power path). Battery, charge and protection are in the [production BOM](../produ
 | 9 | USB-C cable (data) | for S3 power + flashing | A | 1 | 2 | generic |
 | 10 | **ESP32-WROOM-32 DevKit** | 38-pin, CP2102, USB-C, 4 MB flash, **BT Classic** | B | 1 | 8 | AliExpress / generic |
 | 11 | USB-C cable (data) | for WROOM power + flashing | B | 1 | 1.5 | generic |
+| 12 | **Bulk cap — amp VIN/GND** | **470 µF (≥220 µF min), 16 V, LOW-ESR** (≤ ~100 mΩ @ 100 kHz) aluminium-electrolytic or polymer. **Low-ESR is the spec that matters — not the µF.** 16 V, *not* 6.3 V: derate ≥2× on a 5 V rail. Fit **across the MAX98357A module's VIN/GND, leads ≤ 10 mm.** Polarised: stripe = GND. | A | 1 | 0.3 | generic / **an FPV low-ESR cap is the right part** (they exist for exactly this job) — but check the rating: FPV stock is usually 25–35 V for 4–6S, which works but is needlessly large |
+| 13 | **Bench 5 V supply** (see note) | **≥2 A** USB charger + a **short, thick** USB-C cable — *not* a hub, not a laptop port, not the flaky powerbank. This is what a cap cannot substitute for. | A | 1 | 5 | generic |
 
-**Stage A subtotal ≈ $26/node · Stage B adds ≈ $10/node · full node ≈ $36 · pair ≈ $72.**
+**Stage A subtotal ≈ $31/node · Stage B adds ≈ $10/node · full node ≈ $41 · pair ≈ $82.**
+(#12 + #13 add ≈ $5/node; the 5 V supply is one-per-bench in practice, not per node.)
 Prices are indicative (module-grade parts vary widely; local marketplaces are often cheaper
 than Mouser/DigiKey, which carry the authentic ESP32 boards).
 
 ## Notes that affect what you order
+
+### The bulk cap (#12) and the supply (#13) fix DIFFERENT things — do not conflate them
+
+Recorded because the project spent two days calling the cap the fix for quiet output, and the
+arithmetic does not support it:
+
+| Timescale | Who fixes it |
+|---|---|
+| **~300 kHz class-D switching bursts** | **the cap.** `C ≈ 1 A × 3.3 µs / 0.05 V ≈ 66 µF` — 220–470 µF covers it comfortably. Real, and worth fitting. |
+| **Audio-rate envelope (ms) and sustained loud passages** | **the supply.** Holding 1 A for a 10 ms bass note inside 0.1 V of droop needs `C = I·t/ΔV ≈ 100,000 µF`. **No practical cap does this.** |
+
+The measured 2026-07-14 symptom was *"dense audio sagged the 5 V rail and clipped"* — **dense =
+sustained**, i.e. the supply cannot deliver the **average** current (a MAX98357A wants ~1 A peak
+at 3.2 W/4 Ω; a laptop port plus a thin cable often will not). **A capacitor cannot create
+energy.** So: fit the cap because switching ripple is real and it keeps that noise out of the
+mic/AEC — but expect **#13, not #12**, to be what lets `OMI_LIM_CEIL` come up.
+
+**Settle it by measurement, not by shopping:** meter the 5 V rail at the amp while playing dense
+audio. Sags only on peaks ⇒ cap. Sags and stays down ⇒ supply. Both ⇒ both. Until that is
+measured, treat "the cap will fix the volume" as an assumption, not a plan.
 
 - **Two different ESP32 chips on purpose.** The ESP32-S3 has **no Bluetooth Classic** (BLE
   only), so it cannot be an A2DP/HFP sink. The classic **ESP32-WROOM-32** handles the
