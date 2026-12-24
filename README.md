@@ -11,10 +11,16 @@ side-by-side checkout and 404s on GitHub.)
 
 ## Status
 
-Specification stage. No committed hardware yet. The SoC/radio platform is an open decision
-(trade study in the firmware README) — ESP32-S3 is the recommended default, and the
-firmware's bounded port layer keeps it swappable, so a board revision is not locked to one
-SoC.
+**Looking for contributors.** Active development paused in 2026-07: the author currently
+has little time for it, and the repositories are published so others can carry the work
+forward. Open work and how to get involved are in the
+[firmware README](https://github.com/voxroam/firmware#picking-this-up).
+
+One variant has been built: `devkitc-digital`, two hand-wired bench units (ESP32-S3 DevKitC
+plus a classic ESP32 for the phone link, I2S MEMS mic, MAX98357A amplifier). Every other
+variant, the production board, and the PCB are paper: nothing procured, assembled, or
+measured. The enclosure is a placeholder model. Current draw, SPL, and wind noise are
+unmeasured. See [`schematics/README.md`](schematics/README.md) for the per-variant state.
 
 ## Layout
 

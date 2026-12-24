@@ -96,8 +96,8 @@ the documented fallback. Only one test can overturn it, and it is named below.
   this build to diagnose.
 - **Its one structural weakness does not bite here.** Digital's limit is cable length, and the
   run is ~15–20 cm (left-cheek module → left mouth corner). See [`harness.md`](harness.md).
-- **Fewer parts, least RF risk, and it is the validated path** — mesh voice + AEC already work
-  on it. The analog track is paper. Burden of proof sits on analog.
+- **Fewer parts, least RF risk, and it is the only built path** — two-node mesh voice works on
+  it; the AEC runs but does not cancel real echo. The analog track is paper. Burden of proof sits on analog.
 - The analog variant's "swappable COTS harness" edge is **weaker than it reads**: J4 is a
   connector too, so the digital mic is also swappable — just a fatter cable and a second plug.
 
